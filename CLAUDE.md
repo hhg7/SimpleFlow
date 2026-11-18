@@ -179,11 +179,14 @@ defects, `t/05.features.t` the tests for the options added in 0.19,
 not, `t/08.fixes.t` is the regression suite for the defects fixed in 0.191
 (its header says 0.20, the number that release was planned under), and
 `t/09.fixes.t` the regression suite for the 0.192 defects, those of the
-independent review of 0.191, and `t/10.ignored.signals.t` checks that a signal
+independent review of 0.191, `t/11.flow.t` the tests for `report()`'s flow
+diagram, added in 0.196, `t/12.fixes.t` the regression suite for the
+`report()` defects of an outside review of 0.196 before it shipped, and
+`t/10.ignored.signals.t` checks that a signal
 the caller ignores stays ignored, holds the regression test for the 0.194
 `parallel()` defect, then re-runs every other file with HUP, INT,
 QUIT, TERM and TSTP inherited ignored (see "The suite must pass on a bare
-smoker" below). All eleven pass under `prove -Ilib t/`; the re-run makes the
+smoker" below). All thirteen pass under `prove -Ilib t/`; the re-run makes the
 suite take about twice as long.
 
 The tests capture output with `capture {}` from `t/lib/CaptureStd.pm`, not
@@ -330,8 +333,8 @@ oldest supported perl for anything touching `lib/SimpleFlow.pm`:
     /home/con/perl5/perlbrew/perls/perl-5.10.1/bin/perl -Ilib \
         -MTest::Harness -e 'runtests(glob "t/*.t")'
 
-As of 2026-10-07 that passes all 210 tests, as does the same command with
-`perl-5.42.3`, and `prove -Ilib t/` on 5.44.0.
+As of 2026-11-18 that passes all 234 tests, as does the same command with
+`perl-5.42.3` and `perl-5.12.5`, and `prove -Ilib t/` on 5.44.0.
 
 ## Compatibility of the interface itself
 

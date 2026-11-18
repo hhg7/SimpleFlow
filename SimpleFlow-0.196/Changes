@@ -1,6 +1,66 @@
 Revision history for SimpleFlow
 
 
+0.196 2026-11-17 (Claude Opus 5.5 helped)
+
+ [Added]
+
+ - **`report()` draws the pipeline's flow diagram,** as Snakemake's `--dag`
+     and Nextflow's `-with-dag` do: a box for each task, colored by its
+     status, and an arrow from a task to each later one that reads a file or
+     directory it declared as an output, or a file in a directory it
+     declared. Names are compared as absolute paths made from each record's
+     `dir`. The new `svg` option writes the diagram as a standalone SVG image,
+     and the HTML page shows it below the table whenever at least one task
+     uses another's output. Like the page, the image follows the reader's
+     light or dark setting and needs no scripts. `t/11.flow.t` tests it.
+
+ [Changed]
+
+ - **`report()` no longer requires `html`:** it needs `html`, `svg` or
+     both, and with neither it dies saying so. The message for a missing
+     `html` changed from `report() needs "html", a file name` to
+     `report() needs "html" or "svg", a file name to write`.
+ - **`report()` refuses a trace line whose `input_files`, `output_files`,
+     `input_dirs` or `output_dirs` is not a list of names, or whose `dir` is
+     not a single value,** naming the line, as it already did for a bad time
+     or command. Every trace `task()` writes passes; only a hand-made or
+     damaged one can fail.
+ - **`report()` writes its files under temporary names and renames them into
+     place once all are written in full,** so that one that dies leaves the
+     page and the diagram as they were. Until 0.196 the page was written in
+     place, and a page cut short by a full disk replaced the whole one before
+     it. A file `report()` replaces keeps its permissions, and a new one gets
+     0666 less the umask, as before; a symbolic link at the page's name is
+     now replaced by the page, where it used to be written through.
+
+ [Fixed]
+
+ - **The page's summary left out any status other than the four `task()`
+     writes,** counting it but not showing it, so that a hand-made trace
+     with a `will.do` of `yes`, or none, was summed up as
+     `3 tasks: 1 done, 0 skipped, 0 failed`. Each other status is now counted
+     after the four under its own name, a missing one as `unknown`, as the
+     table already showed them.
+ - **A quick task near the end of the run had a timeline bar that stuck out
+     past the end of its lane,** by up to half a percent of its width: the
+     bar's minimum width of 0.5% was added to where it started. Such a bar
+     now ends at the lane's end.
+ - **The summary said "1 tasks" and "1 dry runs";** each is now singular
+     for one.
+ - **A task with a status other than `done` or `FAILED` that had run, from
+     a hand-made trace, had a timeline bar with no color,** and so could not
+     be seen. Such a bar is now gray, as a skipped task's status is.
+     `t/12.fixes.t` tests these four, and each test fails against 0.195.
+
+ [Packaging]
+
+ - **`read.me.pod` is gone, from the repository and the distribution.** It
+     was a copy of the POD that `md2pod.pl` wrote for the maintainer to paste
+     into the module by hand, and 0.194 and 0.195 shipped it beside the
+     module; the copy lagged, and 0.195's POD said "version 0.194".
+     `md2pod.pl` now writes the POD into `lib/SimpleFlow.pm` itself again.
+
 0.195 2026-10-07 (Claude Opus 5.5 helped)
 
  [Tests]

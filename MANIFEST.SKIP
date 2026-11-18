@@ -29,3 +29,8 @@
 # refers to either.
 ^cover\.sh$
 ^dzil\.sh$
+
+# The sample pipeline behind report()'s screenshots, and its stand-in tool and
+# output. Author-only: it needs symbolic links and writes into the tree.
+^pipeline\.pl$
+^example/

@@ -382,11 +382,6 @@ push @header, ('=head1 DESCRIPTION', '') if (scalar @pod > 0) && ($pod[0] !~ /^=
 
 unshift @pod, @header;
 
-say 'Writing read.me.pod from README.md, which must be copied into lib/SimpleFlow.pm';
-open my $fh, '>', 'read.me.pod';
-say $fh join ("\n", @pod);
-close $fh;
-
 my $lib = file2string('lib/SimpleFlow.pm');
 my @lib = split /\n/, $lib;
 my $line = first_index {$_ eq '1;'} @lib;
@@ -402,9 +397,14 @@ if ($line == -1) {
 splice @lib, $line + 1;
 push @lib, '', @pod;   # blank line so the POD '=' directive is recognised
 
-#open my $out_fh, '>', 'lib/SimpleFlow.pm';
-#say $out_fh join ("\n", @lib);
-#close $out_fh;
+# The POD goes straight into the module. From 0.194 to 0.196 it went to
+# read.me.pod instead, to be copied into the module by hand, and the copy
+# lagged: 0.195's module said "version 0.194". The maintainer removed
+# read.me.pod on 2026-11-17.
+say 'Writing the POD from README.md into lib/SimpleFlow.pm, after its "1;"';
+open my $out_fh, '>', 'lib/SimpleFlow.pm' or die "cannot write lib/SimpleFlow.pm: $!";
+say $out_fh join ("\n", @lib);
+close $out_fh or die "cannot write lib/SimpleFlow.pm: $!";
 
 pod_file_ok( 'lib/SimpleFlow.pm' );
 
@@ -413,7 +413,7 @@ pod_file_ok( 'lib/SimpleFlow.pm' );
 # inside a =head section and match "<Package> - <abstract>"
 # (Module::CPANTS::Kwalitee::Pod 1.03, _parse_abstract) -- rather than trust
 # that the header was emitted.
-foreach my $generated ('lib/SimpleFlow.pm') {#, 'read.me.pod') {
+foreach my $generated ('lib/SimpleFlow.pm') {
 	like(
 		file2string($generated),
 		qr/^=head1 NAME\n\n\Q$package\E\s+-+\s+\S/m,
