@@ -198,7 +198,7 @@ execution-only fields simply hold their empty values (`exit` and `signal` are
 | `duration`         | Wall-clock seconds the command took (`0` for skips/dry runs). With [retries](#retries), the last attempt's. |
 | `attempts`         | How many times the command was run: `0` for a skip or a dry run, `1` without retries. |
 | `start.time`       | When the last attempt started, in epoch seconds with a fractional part; `0` if none did. |
-| `cpu.user`, `cpu.system` | CPU seconds the command, and everything it waited for, spent in user and system mode. The clock counts in ticks of 1/100 s on Linux. Not known to be filled in on Windows. |
+| `cpu.user`, `cpu.system` | CPU seconds the command, and everything it waited for, spent in user and system mode. The clock counts in ticks of 1/100 s on Linux. Not known to be filled in on Windows, and `0` on GNU/Hurd unless its glibc was built to count a finished child's time. |
 | `exit`             | Exit code of the command, or `-1` if it could not be launched at all (`stderr` then says why). |
 | `signal`           | Signal number if the command process was killed by a signal, else `0`. A non-zero `signal` makes the step `"FAILED"`, even though `exit` is then `0`. Always `0` on Windows (no POSIX signals). |
 | `timed.out`        | `1` if the command was killed for exceeding its `timeout`, else `0`. |
@@ -439,7 +439,8 @@ Re-running such a step over its outputs, with `overwrite` or `stale`, is then
 refused with a message naming them, instead of failing inside the command with
 an error that does not say why the file is read-only. Remove them, or make them
 writable, to run it again. Symbolic links are left alone. `root` can write to a
-read-only file, so for `root` this protects nothing.
+read-only file, so for `root` this protects nothing, and nor, under Cygwin, for
+a Windows administrator, whose backup and restore privileges do the same.
 
 ## Tracing
 
@@ -789,7 +790,10 @@ task that reads what it wrote: an input file or directory is linked to the
 most recent earlier task that declared it as an output, or declared a directory
 it is in. Names are compared as absolute paths, each relative to the `dir` its
 step ran in, so `a.txt` and `./a.txt` are the same file, and the same name in
-two directories is two; `..` is not resolved, so `x/../a.txt` is not `a.txt`.
+two directories is two. Each is then resolved, as far as it exists when
+`report` runs, through symbolic links and `..`, so a file named through a link
+to its directory, such as `/tmp` on macOS, is the file its real path names;
+`x/../a.txt` is `a.txt` while `x` exists, and otherwise is not.
 The flow runs left to right, each task one column to the right of the furthest
 of its sources. Hovering over a box shows the whole command, the note and the
 names, and over an arrow, the names that link the two tasks. A pipeline run

@@ -26,7 +26,7 @@ BEGIN {
 
 # Quoted, not the bare number: a numeric version is stringified through %g,
 # so 0.20 would become "0.2" and compare as older than "0.15" on CPAN.
-our $VERSION = '0.196';
+our $VERSION = '0.1961';
 
 use Cwd 'getcwd';
 use Digest::MD5 'md5_hex';
@@ -2568,9 +2568,16 @@ sub _flow_svg {
 # each directory above it, nearest first: the keys an input is looked up by.
 # A trace written before 0.19 has no "dir", and its names are compared as
 # they are.
+#
+# The path is resolved through any symbolic links, as far as it still
+# exists, because "dir" is recorded with getcwd(), which gives the real path:
+# a step run in "dir" => '/tmp/x' records /private/tmp/x on macOS, where /tmp
+# is a link, and until 0.196 its output "a" was not the "/tmp/x/a" another
+# step read.
 sub _flow_keys {
 	my ($name, $dir) = @_;
 	my $key = File::Spec->canonpath((defined $dir) && ($dir ne '') ? File::Spec->rel2abs($name, $dir) : $name);
+	$key = _resolved($key) if File::Spec->file_name_is_absolute($key);
 	my @keys = ($key);
 	while (1) {
 		my ($volume, $dirs) = File::Spec->splitpath($keys[-1]);
@@ -2579,6 +2586,25 @@ sub _flow_keys {
 		push @keys, $up;
 	}
 	return @keys;
+}
+# An absolute path with its longest existing head replaced by that head's
+# real path, and the names after it, which do not exist (yet, or any more),
+# kept as they are. Unchanged when nothing of it exists or the head cannot be
+# resolved, as for a trace read on another machine.
+sub _resolved {
+	my $path = shift;
+	my @tail;
+	my $head = $path;
+	while (not -e $head) {
+		my ($volume, $dirs, $last) = File::Spec->splitpath($head);
+		my $up = File::Spec->canonpath(File::Spec->catpath($volume, $dirs, ''));
+		return $path if ($up eq '') || ($up eq $head);
+		unshift @tail, $last;
+		$head = $up;
+	}
+	my $real = _realpath($head);
+	return $path if not defined $real;
+	return (scalar @tail > 0) ? File::Spec->catfile($real, @tail) : File::Spec->canonpath($real);
 }
 # Text for XML: _html, after replacing what XML 1.0 cannot hold even escaped,
 # the control characters other than tab, newline and return, with U+FFFD. An
@@ -2740,7 +2766,7 @@ SimpleFlow - easy, simple workflow manager (and logger); for keeping track of an
 
 =head1 VERSION
 
-version 0.196
+version 0.1961
 
 =head1 DESCRIPTION
 
@@ -3708,7 +3734,7 @@ C<0>, C<stdout> and C<stderr> are C<''>, C<duration> is C<0>).
 </tr>
 <tr>
   <td><code>cpu.user</code>, <code>cpu.system</code></td>
-  <td>CPU seconds the command, and everything it waited for, spent in user and system mode. The clock counts in ticks of 1/100 s on Linux. Not known to be filled in on Windows.</td>
+  <td>CPU seconds the command, and everything it waited for, spent in user and system mode. The clock counts in ticks of 1/100 s on Linux. Not known to be filled in on Windows, and <code>0</code> on GNU/Hurd unless its glibc was built to count a finished child's time.</td>
 </tr>
 <tr>
   <td><code>exit</code></td>
@@ -3813,7 +3839,7 @@ When the last attempt started, in epoch seconds with a fractional part; C<0> if 
 
 =item C<cpu.user>, C<cpu.system>
 
-CPU seconds the command, and everything it waited for, spent in user and system mode. The clock counts in ticks of 1/100 s on Linux. Not known to be filled in on Windows.
+CPU seconds the command, and everything it waited for, spent in user and system mode. The clock counts in ticks of 1/100 s on Linux. Not known to be filled in on Windows, and C<0> on GNU/Hurd unless its glibc was built to count a finished child's time.
 
 =item C<exit>
 
@@ -3917,7 +3943,7 @@ When the last attempt started, in epoch seconds with a fractional part; C<0> if 
 
 =item C<cpu.user>, C<cpu.system>
 
-CPU seconds the command, and everything it waited for, spent in user and system mode. The clock counts in ticks of 1/100 s on Linux. Not known to be filled in on Windows.
+CPU seconds the command, and everything it waited for, spent in user and system mode. The clock counts in ticks of 1/100 s on Linux. Not known to be filled in on Windows, and C<0> on GNU/Hurd unless its glibc was built to count a finished child's time.
 
 =item C<exit>
 
@@ -4212,7 +4238,8 @@ Re-running such a step over its outputs, with C<overwrite> or C<stale>, is then
 refused with a message naming them, instead of failing inside the command with
 an error that does not say why the file is read-only. Remove them, or make them
 writable, to run it again. Symbolic links are left alone. C<root> can write to a
-read-only file, so for C<root> this protects nothing.
+read-only file, so for C<root> this protects nothing, and nor, under Cygwin, for
+a Windows administrator, whose backup and restore privileges do the same.
 
 =head2 Tracing
 
@@ -4562,7 +4589,10 @@ task that reads what it wrote: an input file or directory is linked to the
 most recent earlier task that declared it as an output, or declared a directory
 it is in. Names are compared as absolute paths, each relative to the C<dir> its
 step ran in, so C<a.txt> and C<./a.txt> are the same file, and the same name in
-two directories is two; C<..> is not resolved, so C<x/../a.txt> is not C<a.txt>.
+two directories is two. Each is then resolved, as far as it exists when
+C<report> runs, through symbolic links and C<..>, so a file named through a link
+to its directory, such as C</tmp> on macOS, is the file its real path names;
+C<x/../a.txt> is C<a.txt> while C<x> exists, and otherwise is not.
 The flow runs left to right, each task one column to the right of the furthest
 of its sources. Hovering over a box shows the whole command, the note and the
 names, and over an arrow, the names that link the two tasks. A pipeline run

@@ -181,12 +181,14 @@ not, `t/08.fixes.t` is the regression suite for the defects fixed in 0.191
 `t/09.fixes.t` the regression suite for the 0.192 defects, those of the
 independent review of 0.191, `t/11.flow.t` the tests for `report()`'s flow
 diagram, added in 0.196, `t/12.fixes.t` the regression suite for the
-`report()` defects of an outside review of 0.196 before it shipped, and
+`report()` defects of an outside review of 0.196 before it shipped,
+`t/13.fixes.t` the regression suite for the 0.196 defects that CPAN testers
+reported, fixed in 0.1961, and
 `t/10.ignored.signals.t` checks that a signal
 the caller ignores stays ignored, holds the regression test for the 0.194
 `parallel()` defect, then re-runs every other file with HUP, INT,
 QUIT, TERM and TSTP inherited ignored (see "The suite must pass on a bare
-smoker" below). All thirteen pass under `prove -Ilib t/`; the re-run makes the
+smoker" below). All fourteen pass under `prove -Ilib t/`; the re-run makes the
 suite take about twice as long.
 
 The tests capture output with `capture {}` from `t/lib/CaptureStd.pm`, not
@@ -205,6 +207,13 @@ commands to `task()` should do the same. The check cannot see the other
 MSWin32 trap that 0.19 fell into: `exec` in a child perl ends that process at
 once there and leaves the new program running on its own, so a test wrapper
 runs its command with `system` and exits with its status instead.
+
+`t/lib/Platform.pm` asks the platform, without the module, for what a test
+needs and the platform may not give: `modes_ignored($mode)` whether this user
+gets past a file mode, and `children_cpu_unreported()` whether `times()`
+counts a finished child. `t/02.fixes.t` and `t/05.features.t` skip on its
+answers. Until 0.196 they guessed by uid 0 and `$^O`, and failed on a Cygwin
+administrator and on GNU/Hurd.
 
 ### A regression test must be shown to fail before the fix
 
@@ -333,7 +342,7 @@ oldest supported perl for anything touching `lib/SimpleFlow.pm`:
     /home/con/perl5/perlbrew/perls/perl-5.10.1/bin/perl -Ilib \
         -MTest::Harness -e 'runtests(glob "t/*.t")'
 
-As of 2026-11-18 that passes all 234 tests, as does the same command with
+As of 2026-11-18, with 0.1961, that passes all 237 tests, as does the same command with
 `perl-5.42.3` and `perl-5.12.5`, and `prove -Ilib t/` on 5.44.0.
 
 ## Compatibility of the interface itself
