@@ -152,6 +152,16 @@ not something a test run here will catch.
   pipeline, and killing only the shell leaves its children behind. In the
   child, `POSIX::_exit`, not `exit` — `exit` runs END blocks and flushes the
   parent's buffers a second time.
+- **Hold the interrupts back across every `fork`.** Block HUP, INT, QUIT and
+  TERM with `POSIX::sigprocmask` before the `fork`. Unblock them in the parent
+  only once the child's pid is recorded wherever the handler looks for it.
+  Unblock them in the child only once the code that handles them there is in
+  place. Either gap loses a signal that arrives in it. 0.1961 shipped both gaps
+  in `parallel()`, and a loaded quadmath smoker hit one. `_run_forked` and
+  `parallel()` (with `$WORKER_MASK`) show the pattern. Timing alone will not
+  reproduce such a race (60 tries under full load here never lost one), so a
+  test has to send the signal from inside the window, as `t/08.fixes.t` and
+  `t/14.fixes.t` do.
 - **ANSI colour is disabled on the legacy Windows console** by the `BEGIN`
   block, unless Windows Terminal, ConEmu or ANSICON is detected. Anything new
   that colours output goes through `colored`, which honours
@@ -183,12 +193,17 @@ independent review of 0.191, `t/11.flow.t` the tests for `report()`'s flow
 diagram, added in 0.196, `t/12.fixes.t` the regression suite for the
 `report()` defects of an outside review of 0.196 before it shipped,
 `t/13.fixes.t` the regression suite for the 0.196 defects that CPAN testers
-reported, fixed in 0.1961, and
+reported, fixed in 0.1961, `t/14.fixes.t` the regression suite for the
+0.1961 defects that CPAN testers reported, fixed in 0.1962, `t/15.fixes.t` the
+regression suite for the 0.1962 defects that a review by Kimi K3.1 Pro and the
+probes after it found, fixed in 0.1963, `t/16.mutants.t` the tests of behavior
+that mutation testing showed nothing else covers, each of which fails on the
+fault it is for, and
 `t/10.ignored.signals.t` checks that a signal
 the caller ignores stays ignored, holds the regression test for the 0.194
 `parallel()` defect, then re-runs every other file with HUP, INT,
 QUIT, TERM and TSTP inherited ignored (see "The suite must pass on a bare
-smoker" below). All fourteen pass under `prove -Ilib t/`; the re-run makes the
+smoker" below). All seventeen pass under `prove -Ilib t/`; the re-run makes the
 suite take about twice as long.
 
 The tests capture output with `capture {}` from `t/lib/CaptureStd.pm`, not
@@ -332,18 +347,31 @@ comment; never lengthen one to make an intermittent failure go away.
 ### The perls installed here
 
 Under `/home/con/perl5/perlbrew/perls/`: `perl-5.44.0` (the default),
-`perl-5.42.3`, `perl-5.12.5`, `perl-5.10.1`, and `5.44.0-quadmath`. The module
-is pure Perl, so NV width is irrelevant; the *version* spread is what matters.
+`perl-5.42.3`, `perl-5.32.1`, `perl-5.18.4`, `perl-5.12.5`, `perl-5.10.1`,
+`5.16.3-thr-ld` (ithreads, long double), `5.44.0-debug`, `5.44.0-i686`,
+`5.44.0-i686-64int` and `5.44.0-quadmath`. The module is pure Perl, so NV
+width does not change what it computes, and the *version* spread matters most.
 
-Every prereq in `dist.ini`, runtime and test, is installed on `perl-5.10.1`,
-`perl-5.12.5` and `perl-5.42.3`, so each of them can run the suite. Check the
+NV width does change what it *prints*. Perl prints a float in as many digits as
+the NV needs, up to 34 for a `__float128`, so `duration`, `start.time` and the
+CPU times change width from run to run, and by much more on a quadmath perl.
+Never compare the length or size of output that holds such a number, and never
+give such a comparison a fixed slack. Mask the numbers and compare the text, as
+`quiet => 1` in `t/02.fixes.t` now does. Its 8-byte slack had never been
+measured. On 5.44.0-quadmath here the gap ranged from −8 to +10 bytes in 300
+runs, and a quadmath smoker failed 0.1961 at −9.
+
+Every prereq in `dist.ini`, runtime and test, is installed on all eleven
+(checked 2026-12-29), so each of them can run the suite. A twelfth,
+`5.12.5-debug`, lacks `Data::Printer`, `Devel::Confess` and `Devel::Size`, and
+`test.all.perls.pl` skips it. Check the
 oldest supported perl for anything touching `lib/SimpleFlow.pm`:
 
     /home/con/perl5/perlbrew/perls/perl-5.10.1/bin/perl -Ilib \
         -MTest::Harness -e 'runtests(glob "t/*.t")'
 
-As of 2026-11-18, with 0.1961, that passes all 237 tests, as does the same command with
-`perl-5.42.3` and `perl-5.12.5`, and `prove -Ilib t/` on 5.44.0.
+As of 2026-12-29, with 0.1963, that passes all 316 tests, as does
+`perl test.all.perls.pl` on all eleven perls.
 
 ## Compatibility of the interface itself
 
@@ -405,3 +433,8 @@ what CPANTS itself runs:
 Anything added to the repo root that should not ship — `CLAUDE.md` is the
 current example — needs a `MANIFEST.SKIP` entry, or `[@Basic]`'s GatherDir
 sweeps it into the distribution.
+
+`README.md` does not ship either; the maintainer excluded it on 2026-11-30. It
+is the source the POD is generated from, and the tarball carries that POD in
+`lib/SimpleFlow.pm` and the plain `README` that `[@Basic]` writes, which is
+what satisfies CPANTS's `has_readme`.

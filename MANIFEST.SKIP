@@ -12,6 +12,10 @@
 # Not part of the distribution
 ^CLAUDE\.md$
 
+# The source of the POD in lib/SimpleFlow.pm, which md2pod.pl generates from
+# it; the tarball carries that POD and the plain README [@Basic] writes.
+^README\.md$
+
 # Author-only helper, like md2pod.pl above: it hardcodes a perlbrew layout,
 # uses modern perl, and tests lib/ rather than anything shipped.
 ^test\.all\.perls\.pl$
@@ -35,6 +39,14 @@
 ^pipeline\.pl$
 ^example/
 
+# A debugging kit sent to the GNU/Hurd tester for the 0.1962 hang in
+# t/06.pipeline.t, and its tarball. Nothing that ships refers to them.
+^hurd-debug
+
 # Author-only: a script that charts the CPAN Testers reports for a release,
 # and the charts it writes. Nothing that ships refers to them.
 ^cpantesters\.
+
+# Author-only: the script that has Kimi review the module and runs mutants of
+# it on trillian, and its reports. Nothing that ships refers to them.
+^simpleflow\.kimi3\.1pro\.

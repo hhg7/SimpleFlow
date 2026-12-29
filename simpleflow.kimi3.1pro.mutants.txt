@@ -1,0 +1,699 @@
+Mutants of SimpleFlow, proposed by moonshotai/kimi-k3.1-pro; each effect and test is the model's claim, and was not run
+SimpleFlow 0.1962, /home/con/Scripts/SimpleFlow as it was at 2026-12-29 11:52
+4 request(s) at high effort: 203503 tokens in, 129757 out
+86 mutants: 2 did not compile, 40 killed, 43 survived, 1 timed out; 0 more were unusable
+Each was run against 15 test files until one failed.
+
+SURVIVED: no test failed. Each is a gap in the tests, or a change that no caller can see.
+
+1. line 116, in colored (92-122)
+   Original:    	return $text if $ENV{ANSI_COLORS_DISABLED};
+   Mutant:      	return $text if defined $ENV{ANSI_COLORS_DISABLED};
+   Effect:      With local $ENV{ANSI_COLORS_DISABLED} = 0, task(cmd => 'true') prints its command without ANSI colours. The original treats the explicit zero as false and still colours it.
+   Test:        use strict; use Test::More; use SimpleFlow ();
+                local $ENV{ANSI_COLORS_DISABLED} = 0;
+                like(SimpleFlow::colored(['red'], 'x'), qr/^\e\[31m/, 'zero does not disable colour');
+                done_testing;
+
+2. line 232, in _report (193-236)
+   Original:    		_flush(\*STDOUT); # the log and trace handles are autoflushed already
+   Mutant:      		_flush(\*STDERR); # the log and trace handles are autoflushed already
+   Effect:      With $SimpleFlow::REPORT_LOCK set and STDOUT redirected to a buffered file, _report({}, undef, 1, undef) leaves text already printed to STDOUT buffered. The original makes it visible in the file before releasing the report lock.
+   Test:        use strict; use Test::More; use SimpleFlow (); use File::Temp qw(tempdir);
+                my $d = tempdir(CLEANUP => 1);
+                open my $out, '>', "$d/out" or die $!;
+                {
+                	local *STDOUT = $out;
+                	print STDOUT 'pending' or die $!;
+                	local $SimpleFlow::REPORT_LOCK = "$d/report.lock";
+                	SimpleFlow::_report({}, undef, 1, undef);
+                }
+                open my $in, '<', "$d/out" or die $!;
+                my $got = do { local $/; <$in> };
+                is($got, 'pending', 'locked reporting flushes STDOUT');
+                done_testing;
+
+3. line 268, in _json (260-275)
+   Original:    		return '{' . join(',', map {
+                			_json_string($_) . ':' . _json($value->{$_},
+                				($number || $TRACE_NUMBER{$_} || /\.size\z/) ? 1 : 0)
+                		} sort keys %$value) . '}';
+   Mutant:      		return '{' . join(',', map {
+                			_json_string($_) . ':' . _json($value->{$_},
+                				($TRACE_NUMBER{$_} || /\.size\z/) ? 1 : 0)
+                		} sort keys %$value) . '}';
+   Effect:      For a traced task with input_files, the byte counts inside input_file.size become JSON strings instead of numbers. For example, an input of seven bytes is traced as {"a":"7"} rather than {"a":7}.
+   Test:        use strict; use Test::More; use SimpleFlow ();
+                is(SimpleFlow::_json({ 'input_file.size' => { a => 7 } }, 0), '{"input_file.size":{"a":7}}', 'nested sizes stay numeric');
+                done_testing;
+
+4. line 289, in _json_string (276-293)
+   Original:    	utf8::encode($string);
+   Mutant:      	utf8::encode($string) if not utf8::is_utf8($string);
+   Effect:      A task whose note contains a character such as "caf\x{e9}" no longer has that note encoded to UTF-8 by _trace_line. A raw trace handle can consequently die on a wide-character print or receive text that is not the promised UTF-8 JSON.
+   Test:        use strict; use Test::More; use SimpleFlow ();
+                is(SimpleFlow::_json_string("caf\x{e9}"), "\"caf\xc3\xa9\"", 'character strings are encoded as UTF-8');
+                done_testing;
+
+5. line 305, in _secret_names (294-306)
+   Original:    	return sort grep { (defined $_) && (ref $_ eq '') && (not $seen{$_}++) } @$names;
+   Mutant:      	return sort grep { (defined $_) && (ref $_ eq '') && (not $seen{$_}) } @$names;
+   Effect:      task(cmd => 'true', env_secret => ['TOKEN', 'TOKEN'], dry_run => 1) returns env_secret containing TOKEN twice. The original record contains each secret name once.
+   Test:        use strict; use Test::More; use SimpleFlow ();
+                is_deeply([SimpleFlow::_secret_names({ env_secret => ['B', 'A', 'B'] })], ['A', 'B'], 'secret names are unique');
+                done_testing;
+
+6. line 317, in _shown_args (307-322)
+   Original:    			$env{$name} = $SECRET_SHOWN if defined $env{$name}; # undef, removing one, gives nothing away
+   Mutant:      			$env{$name} = $SECRET_SHOWN; # undef, removing one, gives nothing away
+   Effect:      task(cmd => 'true', env => { OBSOLETE => undef }, env_secret => ['OBSOLETE'], dry_run => 1) reports env->{OBSOLETE} as '(secret)'. The original leaves it undef, accurately recording that the variable is removed from the command's environment.
+   Test:        use strict; use Test::More; use SimpleFlow ();
+                my $shown = SimpleFlow::_shown_args({ env => { A => undef }, env_secret => ['A'] });
+                ok(!defined $shown->{env}{A}, 'an undefined secret remains an environment removal');
+                done_testing;
+
+7. line 416, in _normalise_files (402-449)
+   Original:    	if ((defined $args->{$single}) && (defined $args->{$plural})) {
+   Mutant:      	if ((exists $args->{$single}) && (defined $args->{$plural})) {
+   Effect:      task(input_file => undef, input_files => ['in'], cmd => 'true') now dies claiming that the singular and plural forms were both given. The original treats the undefined singular option as absent and uses 'in'.
+   Test:        use strict; use Test::More; use SimpleFlow ();
+                my @f = SimpleFlow::_normalise_files({ input_file => undef, input_files => ['in'] }, 'input');
+                is_deeply(\@f, ['in'], 'an undefined singular option does not conflict');
+                done_testing;
+
+8. line 441, in _normalise_files (402-449)
+   Original:    	my @bad = grep { (not defined $files[$_]) || (length $files[$_] == 0) } 0 .. $#files;
+   Mutant:      	my @bad = grep { (not defined $files[$_]) || (not $files[$_]) } 0 .. $#files;
+   Effect:      A legitimate file named '0' is rejected as an undefined or zero-length filename. Thus task(input_files => ['0'], cmd => 'true') dies during argument validation even when ./0 exists and is readable.
+   Test:        use strict; use Test::More; use SimpleFlow ();
+                my @f = SimpleFlow::_normalise_files({ input_files => ['0'] }, 'input');
+                is_deeply(\@f, ['0'], 'the filename zero is valid');
+                done_testing;
+
+9. line 472, in _move_aside (450-497)
+   Original:    	my @unique = grep { not $seen{_canonical($_)}++ } grep { -e $_ } @_;
+   Mutant:      	my @unique = grep { not $seen{$_}++ } grep { -e $_ } @_;
+   Effect:      A failing task declaring output_files => ['out', './out'] processes the same file twice. The second pass can unlink the .failed file made by the first and then fail to rename the now-missing output, losing the partial result that the original preserves.
+   Test:        use strict; use Test::More; use SimpleFlow (); use File::Temp qw(tempdir); use Cwd qw(getcwd);
+                my $d = tempdir(CLEANUP => 1); my $old = getcwd(); chdir $d or die $!;
+                open my $fh, '>', 'out' or die $!; print $fh 'partial'; close $fh;
+                SimpleFlow::_move_aside('out', './out');
+                open my $in, '<', 'out.failed'; my $got = $in ? do { local $/; <$in> } : undef;
+                is($got, 'partial', 'two spellings of one output are moved only once');
+                chdir $old or die $!; done_testing;
+
+10. line 511, in _is_within (504-515)
+   Original:    	foreach my $i (0 .. $#dir) {
+   Mutant:      	foreach my $i (0 .. ($#dir - 1)) {
+   Effect:      A path in sibling directory d2 is treated as inside directory d when their other components agree. A failed task with output_dirs => ['d'] and output_files => ['d2/f'] therefore leaves d2/f in place, allowing the next run to mistake it for a successful output.
+   Test:        use strict; use Test::More; use SimpleFlow (); use File::Temp qw(tempdir); use File::Spec ();
+                my $d = tempdir(CLEANUP => 1);
+                my $dir = File::Spec->catdir($d, 'd');
+                my $sibling = File::Spec->catfile($d, 'd2', 'f');
+                ok(!SimpleFlow::_is_within($sibling, $dir), 'a sibling directory is not within d');
+                done_testing;
+
+11. line 537, in _protect (516-555)
+   Original:    			File::Find::find({ no_chdir => 1, wanted => sub { push @paths, $File::Find::name } }, $output);
+   Mutant:      			File::Find::find({ no_chdir => 1, wanted => sub { push @paths, $File::Find::name if -f $File::Find::name } }, $output);
+   Effect:      task(output_dirs => ['result'], protect => 1, ...) makes files below result read-only but leaves nested subdirectories writable. Callers can consequently add or remove entries in those subdirectories despite the successful protected step.
+   Test:        use strict; use Test::More; use SimpleFlow (); use File::Temp qw(tempdir);
+                my $d = tempdir(CLEANUP => 1); my $sub = "$d/a/b"; mkdir "$d/a" or die $!; mkdir $sub or die $!;
+                chmod 0777, $sub or die $!;
+                SimpleFlow::_protect($d);
+                my $mode = (stat $sub)[2];
+                is($mode & 0222, 0, 'nested directories are protected too');
+                done_testing;
+
+12. line 566, in _metadata_dir (556-572)
+   Original:    	if ((not -d $dir) && (not mkdir $dir) && (not -d $dir)) { # another run may make it first
+   Mutant:      	if ((not -e $dir) && (not -d $dir) && (not mkdir $dir) && (not -d $dir)) { # another run may make it first
+   Effect:      _metadata_dir($path, 'locks') returns successfully when $path is an existing regular file. The original refuses it immediately; the mutant falsely reports that usable metadata directory setup succeeded and defers failure to a later file operation.
+   Test:        use strict; use Test::More; use SimpleFlow (); use File::Temp qw(tempdir);
+                my $d = tempdir(CLEANUP => 1); my $f = "$d/not-a-directory";
+                open my $fh, '>', $f or die $!; close $fh;
+                ok(!eval { SimpleFlow::_metadata_dir($f, 'locks'); 1 }, 'a regular file is refused as metadata directory');
+                done_testing;
+
+13. line 770, in _run_forked (650-875)
+   Original:    		_restore_alarm($caller_alarm, $started);
+   Mutant:      		# The launch-error path leaves the caller's alarm cancelled.
+   Effect:      After _run_forked(['/no/such/program'], 20, 0) returns its launch error, a pending alarm belonging to the caller has been lost; other launch paths restore it.
+   Test:        use Test::More;
+                use SimpleFlow;
+                alarm 10;
+                my @got = SimpleFlow::_run_forked(["/no/such/simpleflow-command-$$"], 20, 0);
+                my $left = alarm 0;
+                is($got[0], -1, 'launch failed');
+                cmp_ok($left, '>', 0, "the caller's alarm survives a failed launch");
+                done_testing();
+
+14. line 934, in _flush (927-938)
+   Original:    	$| = 1;
+                	$| = $autoflush;
+                	select $previously_selected;
+   Mutant:      	$| = 1;
+                	select $previously_selected;
+                	$| = $autoflush;
+   Effect:      If another handle was selected, _flush(STDOUT) restores STDOUT's old autoflush value onto that other handle and leaves STDOUT autoflushing. Subsequent caller output has different buffering.
+   Test:        use Test::More;
+                use SimpleFlow;
+                use File::Spec;
+                sub autoflush_of {
+                	my $fh = shift;
+                	my $old = select $fh;
+                	my $value = $|;
+                	select $old;
+                	return $value;
+                }
+                open my $selected, '>', File::Spec->devnull or die $!;
+                open my $other, '>', File::Spec->devnull or die $!;
+                select $selected;
+                SimpleFlow::_flush($other);
+                my $other_autoflush = autoflush_of($other);
+                select STDOUT;
+                is($other_autoflush, 0, 'flushing does not change the handle\'s autoflush setting');
+                done_testing();
+
+15. line 950, in _slurp_into (939-963)
+   Original:    	my @translating = grep { /^(?:crlf|utf8|encoding\(.*\))$/ } @$layers;
+   Mutant:      	my @translating = grep { /^(?:crlf|utf8)$/ } @$layers;
+   Effect:      With STDOUT on an :encoding(UTF-16LE) layer, task() returns the command's captured bytes rather than decoding them through the caller's layer, so the record's stdout is different.
+   Test:        use Test::More;
+                use SimpleFlow;
+                use File::Temp ();
+                my $fh = File::Temp->new;
+                binmode $fh;
+                print {$fh} "h\0i\0\n\0" or die $!;
+                my $out;
+                SimpleFlow::_slurp_into($fh, ['encoding(UTF-16LE)'], \$out);
+                is($out, "hi\n", 'an encoding layer is applied while reading a capture');
+                done_testing();
+
+16. line 1044, in _capture (964-1052)
+   Original:    		POSIX::dup2($saved{$fd}, $fd);
+   Mutant:      		POSIX::dup2($saved{$fd}, $fd) if $ok;
+   Effect:      If the command setup dies, for example because fork fails, _capture leaves descriptors 1 and 2 on its temporary files. A caller that catches the exception loses subsequent terminal output instead of regaining its original STDOUT and STDERR.
+   Test:        use Test::More;
+                use SimpleFlow;
+                use File::Temp ();
+                my $capture = File::Temp->new;
+                open my $saved, '>&', \*STDOUT or die $!;
+                open STDOUT, '>&', $capture or die $!;
+                my ($out, $err);
+                eval { SimpleFlow::_capture(\$out, \$err, sub { die "boom\n" }) };
+                print STDOUT 'after';
+                close STDOUT;
+                open STDOUT, '>&', $saved or die $!;
+                seek $capture, 0, 0 or die $!;
+                local $/;
+                my $got = <$capture>;
+                is($got, 'after', 'STDOUT is restored when the captured code dies');
+                done_testing();
+
+17. line 1047, in _capture (964-1052)
+   Original:    	POSIX::close($_) foreach @plugs;
+   Mutant:      	if ($ok) { POSIX::close($_) foreach @plugs; }
+   Effect:      When fd 0 was closed and the captured code dies, its null-device plug is left open. The caller catches the error and finds descriptor 0 open rather than closed, also leaking the plug on every such failure.
+   Test:        use Test::More;
+                use SimpleFlow;
+                SKIP: {
+                	skip 'STDIN is not descriptor 0', 1 unless (fileno STDIN // -1) == 0;
+                	open my $saved, '<&', \*STDIN or die $!;
+                	close STDIN;
+                	my ($out, $err);
+                	eval { SimpleFlow::_capture(\$out, \$err, sub { die "boom\n" }) };
+                	my $probe = POSIX::dup(0);
+                	my $was_closed = !defined $probe;
+                	if (defined $probe) {
+                		POSIX::close($probe);
+                		POSIX::close(0);
+                	}
+                	open STDIN, '<&', $saved or die $!;
+                	ok($was_closed, 'a closed descriptor stays closed after a capture error');
+                }
+                done_testing();
+
+18. line 1099, in _run_once (1053-1223)
+   Original:    		if ($null != 0) { # 0 itself when fd 0 was closed, as the lowest free descriptor
+                			defined POSIX::dup2($null, 0) or die 'cannot point descriptor 0 at ' . File::Spec->devnull . ": $!";
+                			POSIX::close($null);
+                		}
+   Mutant:      		if ($null != 0) { # 0 itself when fd 0 was closed, as the lowest free descriptor
+                			defined POSIX::dup2($null, 0) or die 'cannot point descriptor 0 at ' . File::Spec->devnull . ": $!";
+                		}
+                		POSIX::close($null);
+   Effect:      With an in-memory STDIN and real descriptor 0 closed, the null device is opened as fd 0 and then immediately closed. The command consequently starts with a closed stdin instead of a readable end-of-file stream and can fail with EBADF.
+   Test:        use Test::More;
+                use SimpleFlow qw(task);
+                open my $saved, '<&', \*STDIN or die $!;
+                close STDIN;
+                my $r;
+                {
+                	local *STDIN;
+                	my $input = '';
+                	open STDIN, '<', \$input or die $!;
+                	my $code = 'use POSIX (); print((defined POSIX::dup(0)) ? "open" : "closed");';
+                	$r = task(cmd => [$^X, '-e', $code], die => 0, quiet => 1);
+                }
+                open STDIN, '<&', $saved or die $!;
+                is($r->{stdout}, 'open', 'devnull gives the command an open fd 0 even when the caller\'s was closed');
+                done_testing();
+
+19. line 1108, in _run_once (1053-1223)
+   Original:    	local %ENV = %ENV if (scalar keys %$env > 0) || ($r->{threads} > 0);
+   Mutant:      	local %ENV = %ENV if scalar keys %$env > 0;
+   Effect:      task(cmd => ..., threads => 2) with no env option writes SIMPLEFLOW_THREADS=2 into the caller's real %ENV and leaves it there, overwriting any value the caller had.
+   Test:        use Test::More;
+                use SimpleFlow qw(task);
+                {
+                	local $ENV{SIMPLEFLOW_THREADS} = 'caller';
+                	task(cmd => [$^X, '-e', '0'], threads => 2, quiet => 1);
+                	is($ENV{SIMPLEFLOW_THREADS}, 'caller', 'threads does not permanently change the caller environment');
+                }
+                done_testing();
+
+20. line 1230, in _is_empty_dir (1224-1233)
+   Original:    	my @entries = grep { !/\A\.\.?\z/ } readdir $dh;
+   Mutant:      	my @entries = grep { !/\A\./ } readdir $dh;
+   Effect:      An output directory containing only a real hidden result such as .keep is reported as empty, producing a false warning after an otherwise successful task.
+   Test:        use Test::More;
+                use SimpleFlow;
+                use File::Temp ();
+                my $dir = File::Temp::tempdir(CLEANUP => 1);
+                open my $fh, '>', "$dir/.keep" or die $!;
+                close $fh;
+                ok(!SimpleFlow::_is_empty_dir($dir), 'a hidden file makes a directory non-empty');
+                done_testing();
+
+21. line 1279, in _wrapped_cmd (1234-1285)
+   Original:    			(($r->{'conda_env'} =~ m{[/\\]}) ? '-p' : '-n'), $r->{'conda_env'};
+   Mutant:      			(($r->{'conda_env'} =~ m{/}) ? '-p' : '-n'), $r->{'conda_env'};
+   Effect:      On Windows, task(conda_env => 'C:\\conda\\env', ...) invokes conda run -n with a filesystem prefix instead of -p, so conda looks for an environment by that name and the command is not launched in the requested prefix.
+   Test:        use Test::More;
+                use SimpleFlow;
+                my $r = { executor => 'local', container => '', conda_env => 'C:\\conda\\env', wrapper => [] };
+                my $cmd = SimpleFlow::_wrapped_cmd($r, 'true');
+                is($cmd->[3], '-p', 'a backslash-containing conda prefix uses -p');
+                done_testing();
+
+22. line 1305, in _command_signature (1286-1317)
+   Original:    	push @parts, 'env', map { (defined $r->{env}{$_}) ? "$_=$r->{env}{$_}" : $_ } sort keys %{ $r->{env} };
+   Mutant:      	push @parts, 'env', map { "$_=" . ($r->{env}{$_} // '') } sort keys %{ $r->{env} };
+   Effect:      stale_cmd gives env => {FOO => undef} and env => {FOO => ''} the same signature. Changing from an empty FOO to removing FOO therefore skips a step whose command can distinguish those environments.
+   Test:        use Test::More;
+                use SimpleFlow;
+                sub signature_for_env {
+                	my $value = shift;
+                	my $r = { env => { FOO => $value }, 'wrapped.cmd' => '', threads => 0, executor => 'local' };
+                	return SimpleFlow::_command_signature($r, 'true', ['true']);
+                }
+                isnt(signature_for_env(undef), signature_for_env(''), 'removing a variable differs from setting it empty');
+                done_testing();
+
+23. line 1311, in _command_signature (1286-1317)
+   Original:    		push @parts, 'layers', @layers if grep { / / } @layers;
+   Mutant:      		push @parts, 'layers', @layers if ((ref $cmd eq 'ARRAY') && (grep { / / } @layers));
+   Effect:      For a string command, wrappers ['w', 'a b'] and ['w', 'a', 'b'] again have the same stale_cmd digest. Changing between them can leave old outputs in place even though the command actually run has changed.
+   Test:        use Test::More;
+                use SimpleFlow;
+                my $r = { env => {}, 'wrapped.cmd' => 'w a b /bin/sh -c echo hi', threads => 0, executor => 'local' };
+                my $one = ['w', 'a b', '/bin/sh', '-c', 'echo hi'];
+                my $two = ['w', 'a', 'b', '/bin/sh', '-c', 'echo hi'];
+                isnt(SimpleFlow::_command_signature($r, 'echo hi', $one), SimpleFlow::_command_signature($r, 'echo hi', $two), 'spaced wrapper words remain distinct for string commands');
+                done_testing();
+
+24. line 1322, in _signature_file (1318-1326)
+   Original:    	my @absolute = sort map { File::Spec->rel2abs($_) } @_;
+   Mutant:      	my @absolute = map { File::Spec->rel2abs($_) } @_;
+   Effect:      The command record is now keyed by output order. Reordering output_files makes stale_cmd miss the existing signature, so a subsequent command change can be treated as having no changed command on record and be skipped.
+   Test:        use Test::More;
+                use SimpleFlow;
+                is(SimpleFlow::_signature_file('/tmp/simpleflow-b', '/tmp/simpleflow-a'), SimpleFlow::_signature_file('/tmp/simpleflow-a', '/tmp/simpleflow-b'), 'one output set has one signature filename regardless of declaration order');
+                done_testing();
+
+25. line 1334, in _read_signature (1327-1340)
+   Original:    	sysopen(my $fh, $file, Fcntl::O_RDONLY() | $O_NOFOLLOW) or return undef; # none on record
+   Mutant:      	sysopen(my $fh, $file, Fcntl::O_RDONLY()) or return undef; # none on record
+   Effect:      A symbolic link at the per-output signature filename is followed. stale_cmd can consequently trust a signature planted outside .simpleflow/cmd and skip a command that should have been rerun.
+   Test:        use Test::More;
+                use SimpleFlow;
+                use File::Temp ();
+                use Cwd 'getcwd';
+                use Fcntl ();
+                my $dir = File::Temp::tempdir(CLEANUP => 1);
+                my $old = getcwd();
+                chdir $dir or die $!;
+                mkdir '.simpleflow' or die $!;
+                mkdir '.simpleflow/cmd' or die $!;
+                open my $fh, '>', "$dir/target" or die $!;
+                print {$fh} "abc\n";
+                close $fh;
+                my $linked = eval { symlink("$dir/target", '.simpleflow/cmd/sig') };
+                my $nofollow = eval { Fcntl::O_NOFOLLOW() };
+                SKIP: {
+                	skip 'symlinks or O_NOFOLLOW unavailable', 1 unless $linked && $nofollow;
+                	is(SimpleFlow::_read_signature('.simpleflow/cmd/sig'), undef, 'a signature symlink is not followed');
+                }
+                chdir $old or die $!;
+                done_testing();
+
+26. line 1390, in _stderr_tail (1364-1395)
+   Original:    	my @lines = grep { /\S/ } split /\r?\n/, $text;
+   Mutant:      	my @lines = grep { /./ } split /\r?\n/, $text;
+   Effect:      When a failing command prints its real error followed by six whitespace-only lines, the six-line tail consists entirely of those blank lines. The task failure therefore omits the actual error line that the original code reports.
+   Test:        use Test::More;
+                use SimpleFlow;
+                my $r = { stderr => "fatal: compiler failed\n" . (" \n" x 6), stderr_file => '' };
+                my @tail = SimpleFlow::_stderr_tail($r);
+                is_deeply(\@tail, ['fatal: compiler failed'], 'whitespace-only lines do not displace the real error');
+                done_testing();
+
+27. line 1519, in task (1421-2022)
+   Original:    	my $args = { %$given };
+   Mutant:      	my $args = $given;
+   Effect:      task($hashref) with defaults enabled writes the resolved defaults into the caller's hash. For example, a default retries => 2 unexpectedly leaves $hashref->{retries} set after the call.
+   Test:        use Test::More;
+                use SimpleFlow qw(task);
+                local %SimpleFlow::DEFAULTS = (retries => 2, dry_run => 1, quiet => 1);
+                my $given = {cmd => 'ignored'};
+                task($given);
+                ok(!exists $given->{retries}, 'resolving defaults does not modify the caller hash');
+                done_testing();
+
+28. line 1758, in task (1421-2022)
+   Original:    	%input_file_size = map { $_ => -s $_ } @input_files; # undef for an input a dry run is missing
+   Mutant:      	%input_file_size = map { (-e $_) ? ($_ => -s $_) : () } @input_files; # undef for an input a dry run is missing
+   Effect:      A dry run with a permitted missing input omits that input from input_file.size entirely. The original record contains the input name with an undef size, so callers using exists or iterating the expected input names get a different record.
+   Test:        use Test::More;
+                use SimpleFlow qw(task);
+                use File::Temp qw(tempdir);
+                my $d = tempdir(CLEANUP => 1); chdir $d;
+                my $r = task({cmd => 'ignored', input_file => 'not-yet', dry_run => 1, quiet => 1});
+                my $sizes = $r->{'input_file.size'};
+                ok((exists $sizes->{'not-yet'}) && !defined($sizes->{'not-yet'}), 'a missing dry-run input retains its size entry');
+                done_testing();
+
+29. line 1849, in task (1421-2022)
+   Original:    		_write_signature($signature_file, $signature)
+                			if $r{'stale_cmd'} && (defined $signature) && (not defined $recorded_signature) && (!$r{'dry_run'});
+   Mutant:      		_write_signature($signature_file, $signature)
+                			if $r{'stale_cmd'} && (defined $signature) && (not defined $recorded_signature);
+   Effect:      A dry run with stale_cmd whose outputs already exist but have no signature now creates .simpleflow/cmd and records a command. The original recognizes the completed step without writing any metadata during the dry run.
+   Test:        use Test::More;
+                use SimpleFlow qw(task);
+                use File::Temp qw(tempdir);
+                my $d = tempdir(CLEANUP => 1); chdir $d;
+                open my $f, '>', 'out'; print {$f} 'x'; close $f;
+                task({cmd => 'ignored', output_file => 'out', stale_cmd => 1, dry_run => 1, quiet => 1});
+                ok(!-e '.simpleflow', 'a stale_cmd dry run writes no command record');
+                done_testing();
+
+30. line 1879, in task (1421-2022)
+   Original:    		$r{'output_file.size'} = { map {$_ => -s $_} @output_files };
+   Mutant:      		$r{'output_file.size'} = { map {(-e $_) ? ($_ => -s $_) : ()} @output_files };
+   Effect:      For a dry run declaring a not-yet-existing output, output_file.size lacks the output's key instead of mapping it to undef. Callers examining all declared outputs therefore receive a differently shaped size table.
+   Test:        use Test::More;
+                use SimpleFlow qw(task);
+                use File::Temp qw(tempdir);
+                my $d = tempdir(CLEANUP => 1); chdir $d;
+                my $r = task({cmd => 'ignored', output_file => 'future', dry_run => 1, quiet => 1});
+                my $sizes = $r->{'output_file.size'};
+                ok((exists $sizes->{future}) && !defined($sizes->{future}), 'a missing dry-run output retains its size entry');
+                done_testing();
+
+31. line 1897, in task (1421-2022)
+   Original:    	foreach my $path (grep { $_ ne '' } $r{'stdout_file'}, $r{'stderr_file'}) {
+   Mutant:      	foreach my $path (grep { ($_ ne '') && !$r{overwrite} } $r{'stdout_file'}, $r{'stderr_file'}) {
+   Effect:      With overwrite => 1 and stdout_file => 'log', an existing log is not emptied before the command appends to it. The caller gets the previous run's output followed by the new output instead of only this call's output.
+   Test:        use Test::More;
+                use SimpleFlow qw(task);
+                use File::Temp qw(tempdir);
+                my $d = tempdir(CLEANUP => 1); chdir $d;
+                open my $old, '>', 'log'; print {$old} "old\n"; close $old;
+                my $cmd = [$^X, '-e', 'print "new\n"; open my $f, ">", "out"; print {$f} "x"; close $f'];
+                task({cmd => $cmd, stdout_file => 'log', output_file => 'out', overwrite => 1, quiet => 1});
+                my $got = do {open my $f, '<', 'log'; local $/; <$f>};
+                is($got, "new\n", 'overwrite also starts the capture file afresh');
+                done_testing();
+
+32. line 1950, in task (1421-2022)
+   Original:    			$r{'failed.outputs'} = [sort keys %moved];
+   Mutant:      			$r{'failed.outputs'} = [sort @moved_now];
+   Effect:      After retries that produce different partial outputs, failed.outputs lists only the last attempt's moved files. Files moved after earlier attempts still exist on disk but disappear from the returned cleanup record.
+   Test:        use Test::More;
+                use SimpleFlow qw(task);
+                use File::Temp qw(tempdir);
+                my $d = tempdir(CLEANUP => 1); chdir $d;
+                my $code = 'my $n = (-e "state") ? "out2" : "out1"; open my $s, ">>", "state"; close $s; open my $f, ">", $n; print {$f} "x"; close $f; exit 1';
+                my $r = task({cmd => [$^X, '-e', $code], output_files => ['out1', 'out2'], retries => 1, die => 0, quiet => 1});
+                is_deeply($r->{'failed.outputs'}, ['out1.failed', 'out2.failed'], 'the record accumulates moved outputs from every attempt');
+                done_testing();
+
+33. line 1968, in task (1421-2022)
+   Original:    		my $clipped_args = _clipped(_shown_args($args));
+   Mutant:      		my $clipped_args = _clipped($args);
+   Effect:      When a command finishes without a declared output, the missing-output diagnostic dumps the raw arguments. With env_secret and log_fh, the secret environment value is consequently written to STDERR and the log instead of being replaced by '(secret)'.
+   Test:        use Test::More;
+                use SimpleFlow qw(task);
+                use File::Temp qw(tempdir);
+                my $d = tempdir(CLEANUP => 1); chdir $d;
+                open my $log, '>', 'log';
+                task({cmd => [$^X, '-e', 'exit 0'], output_file => 'absent', env => {TOKEN => 'VERYSECRETVALUE'}, env_secret => ['TOKEN'], log_fh => $log, die => 0, quiet => 1});
+                close $log;
+                my $text = do {open my $f, '<', 'log'; local $/; <$f>};
+                unlike($text, qr/VERYSECRETVALUE/, 'the missing-output dump hides environment secrets');
+                done_testing();
+
+34. line 1994, in task (1421-2022)
+   Original:    	_write_signature($signature_file, $signature) if (defined $signature) && ($r{'will.do'} eq 'done');
+   Mutant:      	_write_signature($signature_file, $signature) if defined $signature;
+   Effect:      A failed stale_cmd attempt records its command despite making no output. If A fails and an output is then supplied externally, a later stale_cmd task B sees a bogus recorded A signature and reruns over that output; the original has no record and skips B as documented.
+   Test:        use Test::More;
+                use SimpleFlow qw(task);
+                use File::Temp qw(tempdir);
+                my $d = tempdir(CLEANUP => 1); chdir $d;
+                task({cmd => [$^X, '-e', 'exit 3'], output_file => 'out', stale_cmd => 1, die => 0, quiet => 1});
+                open my $seed, '>', 'out'; print {$seed} 'seed'; close $seed;
+                my $b = [$^X, '-e', 'open my $f, ">", "out"; print {$f} "B"; close $f'];
+                task({cmd => $b, output_file => 'out', stale_cmd => 1, quiet => 1});
+                my $got = do {open my $f, '<', 'out'; local $/; <$f>};
+                is($got, 'seed', 'a failed attempt does not invent a command record for an output');
+                done_testing();
+
+35. line 2004, in task (1421-2022)
+   Original:    	kill $interrupted, $$ if defined $interrupted;
+   Mutant:      	kill $interrupted, $$ if (defined $interrupted) && ($r{'will.do'} eq 'FAILED');
+   Effect:      If a command ignores a TERM passed on to it and exits successfully, task() no longer re-raises the TERM to the caller. The caller's handler is not invoked and a scheduler or user interrupt is silently lost merely because the step's status is done.
+   Test:        use Test::More;
+                use SimpleFlow qw(task);
+                if ($^O eq 'MSWin32') {plan skip_all => 'POSIX signal test'} else {plan tests => 1}
+                my $hits = 0;
+                local $SIG{TERM} = sub {$hits++};
+                my $cmd = [$^X, '-e', '$SIG{TERM} = "IGNORE"; kill "TERM", getppid(); exit 0'];
+                task({cmd => $cmd, quiet => 1});
+                is($hits, 1, 'an interrupt is re-raised even when the command exits successfully');
+
+36. line 2012, in task (1421-2022)
+   Original:    	$hook{'on_failure'}->(\%r) if defined $hook{'on_failure'};
+   Mutant:      	$hook{'on_failure'}->(\%r) if (defined $hook{'on_failure'}) && $r{'die'};
+   Effect:      task(die => 0, on_failure => $hook) never invokes the failure hook. The hook runs only for the default dying mode, so non-dying pipelines lose the callback and any cleanup or accounting it performs.
+   Test:        use Test::More;
+                use SimpleFlow qw(task);
+                my $calls = 0;
+                task({cmd => [$^X, '-e', 'exit 9'], die => 0, quiet => 1, on_failure => sub {$calls++}});
+                is($calls, 1, 'on_failure also runs when die => 0');
+                done_testing();
+
+37. line 2086, in parallel (2023-2193)
+   Original:    	my %handles = map { ($_ => $_) } grep { defined openhandle($_) } \*STDOUT, \*STDERR,
+                		map { ($_->{'log_fh'}, $_->{'trace_fh'}) } @tasks, \%DEFAULTS;
+                	_flush($_) foreach values %handles;
+   Mutant:      	my %handles = map { ($_ => $_) } grep { defined openhandle($_) } \*STDOUT, \*STDERR;
+                	_flush($_) foreach values %handles;
+   Effect:      If a caller prints 'seed' to a buffered log_fh and then passes it to two tasks in parallel(jobs => 2), the original flushes it once before forking. The mutant inherits the buffer in both workers and the parent, so the line is written three times.
+   Test:        use Test::More;
+                use SimpleFlow;
+                use File::Temp qw(tempdir);
+                plan skip_all => 'needs fork' if $^O eq 'MSWin32';
+                my $d = tempdir(CLEANUP => 1);
+                my $path = "$d/log";
+                open my $log, '>', $path or die $!;
+                print {$log} "seed\n";
+                my @r = SimpleFlow::parallel(jobs => 2, tasks => [
+                	{cmd => 'x', dry_run => 1, quiet => 1, log_fh => $log},
+                	{cmd => 'y', dry_run => 1, quiet => 1, log_fh => $log},
+                ]);
+                close $log;
+                open my $in, '<', $path or die $!;
+                my $text = do {local $/; <$in>};
+                my $count = grep {$_ eq 'seed'} split /\n/, $text;
+                is($count, 1, 'pre-fork log output is not duplicated');
+                done_testing();
+
+38. line 2109, in parallel (2023-2193)
+   Original:    	my @interrupts = grep { not ((defined $SIG{$_}) && ($SIG{$_} eq 'IGNORE')) } qw(HUP INT QUIT TERM);
+   Mutant:      	my @interrupts = qw(HUP INT QUIT TERM);
+   Effect:      With $SIG{TERM} ignored, parallel(jobs => 2) given three half-second tasks originally ignores TERM and runs all three. The mutant treats TERM as an interruption and silently returns records for only the two tasks already running.
+   Test:        use Test::More;
+                use SimpleFlow;
+                use Time::HiRes ();
+                use POSIX ();
+                plan skip_all => 'needs fork and signals' if $^O eq 'MSWin32';
+                local $SIG{TERM} = 'IGNORE';
+                my $sender = fork();
+                die $! unless defined $sender;
+                if ($sender == 0) {
+                	Time::HiRes::sleep(0.2);
+                	kill 'TERM', getppid();
+                	POSIX::_exit(0);
+                }
+                my @tasks = map {{cmd => [$^X, '-e', 'select(undef,undef,undef,0.5)'], quiet => 1}} 1 .. 3;
+                my @r = SimpleFlow::parallel(jobs => 2, tasks => \@tasks);
+                waitpid $sender, 0;
+                is(scalar @r, 3, 'an ignored TERM does not suppress the remaining task');
+                done_testing();
+
+39. line 2114, in parallel (2023-2193)
+   Original:    		local @SIG{@interrupts} = (sub {
+                			my $signal = shift;
+                			$interrupted //= $signal;
+                			kill $signal, keys %running;
+                		}) x @interrupts;
+   Mutant:      		local @SIG{@interrupts} = (sub {
+                			my $signal = shift;
+                			$interrupted = $signal;
+                			kill $signal, keys %running;
+                		}) x @interrupts;
+   Effect:      If INT and then TERM arrive while a signal-ignoring command runs, the original re-raises INT, the first interrupt, after parallel() returns control. The mutant re-raises TERM instead.
+   Test:        use Test::More;
+                use SimpleFlow;
+                use Time::HiRes ();
+                use POSIX ();
+                plan skip_all => 'needs fork and signals' if $^O eq 'MSWin32';
+                my @seen;
+                my $handler = sub {push @seen, $_[0]};
+                local @SIG{'INT', 'TERM'} = ($handler, $handler);
+                my $sender = fork();
+                die $! unless defined $sender;
+                if ($sender == 0) {
+                	Time::HiRes::sleep(0.2);
+                	kill 'INT', getppid();
+                	Time::HiRes::sleep(0.2);
+                	kill 'TERM', getppid();
+                	POSIX::_exit(0);
+                }
+                my @r = SimpleFlow::parallel(jobs => 2, tasks => [{
+                	cmd => [$^X, '-e', '$SIG{INT}=$SIG{TERM}="IGNORE"; sleep 1'], quiet => 1,
+                }]);
+                waitpid $sender, 0;
+                is_deeply(\@seen, ['INT'], 'the first interrupt is the one re-raised');
+                done_testing();
+
+40. line 2406, in _write_utf8 (2367-2417)
+   Original:    		if (rename $name, $file) {
+                			$partial[$k] = undef;
+   Mutant:      		if (rename $name, $file) {
+                			$partial[$k] = [$file, $file, $noun];
+   Effect:      If the HTML rename succeeds but the SVG target is a directory, the original leaves the new HTML in place, as documented for a later rename failure. The mutant's cleanup unlinks that newly installed HTML, losing the report entirely.
+   Test:        use Test::More;
+                use SimpleFlow;
+                use File::Temp qw(tempdir);
+                my $d = tempdir(CLEANUP => 1);
+                my ($html, $bad_svg) = ("$d/report.html", "$d/svg-target");
+                open my $out, '>', $html or die $!;
+                print {$out} 'old';
+                close $out;
+                mkdir $bad_svg or die $!;
+                eval {SimpleFlow::_write_utf8([$html, 'new', 'report'], [$bad_svg, '<svg/>', 'diagram'])};
+                my $got;
+                if (open my $in, '<', $html) {$got = do {local $/; <$in>}}
+                ok((defined $got) && ($got eq 'new'), 'a later rename failure does not delete an installed report');
+                done_testing();
+
+41. line 2413, in _write_utf8 (2367-2417)
+   Original:    		unlink map { $_->[0] } grep { defined } @partial;
+   Mutant:      		unlink $partial[-1][0] if scalar @partial > 0;
+   Effect:      When report(html => $directory, svg => $valid_file) fails on the first rename, the original removes both temporary files. The mutant removes only the SVG temporary file and leaves a partial-XXXXXXXX file beside the requested outputs.
+   Test:        use Test::More;
+                use SimpleFlow;
+                use File::Temp qw(tempdir);
+                my $d = tempdir(CLEANUP => 1);
+                my $bad = "$d/html-target";
+                mkdir $bad or die $!;
+                eval {SimpleFlow::_write_utf8([$bad, 'one', 'report'], ["$d/flow.svg", 'two', 'diagram'])};
+                my @left = glob("$d/partial-*");
+                is(scalar @left, 0, 'all partial files are removed after a rename failure');
+                done_testing();
+
+42. line 2706, in _json_decode (2688-2710)
+   Original:    	$text =~ /\G[ \t\n\r]*/gc;
+   Mutant:      	$text =~ /\G\s*/gc;
+   Effect:      The original rejects '{} ' followed by a vertical tab because JSON permits only four whitespace characters. The mutant's \s consumes the vertical tab and accepts the invalid trace line.
+   Test:        use Test::More;
+                use SimpleFlow;
+                my $ok = eval {SimpleFlow::_json_decode("{} \x0B"); 1};
+                ok(!$ok, 'non-JSON trailing whitespace is rejected');
+                done_testing();
+
+43. line 2719, in _json_value (2711-2753)
+   Original:    		die "the JSON nests deeper than $JSON_MAX_DEPTH, at character " . (pos($$t) // 0) . "\n"
+                			if $depth >= $JSON_MAX_DEPTH;
+   Mutant:      		die "the JSON nests deeper than $JSON_MAX_DEPTH, at character " . (pos($$t) // 0) . "\n"
+                			if ($depth >= $JSON_MAX_DEPTH) && ($1 eq '[');
+   Effect:      A value containing 513 nested objects originally exceeds the 512-level limit and is refused. The mutant enforces the limit only for arrays and successfully decodes the excessively nested object.
+   Test:        use Test::More;
+                use SimpleFlow;
+                my $json = ('{"a":' x 513) . '0' . ('}' x 513);
+                my $ok = eval {SimpleFlow::_json_decode($json); 1};
+                ok(!$ok, 'the nesting limit applies to objects as well as arrays');
+                done_testing();
+
+DID NOT COMPILE
+   line 257: : delete @line{'stdout'};
+   line 598: : $mode{$_} = Fcntl::LOCK_SH() if $_ ne $locked foreach _ancestors($locked);
+
+KILLED
+   line 156: t/02.fixes.t: my $previously_selected = select $fh;
+   line 351: t/more.coverage.t: $Devel::Confess::OLD_SIG{$name} = $handler;
+   line 370: t/04.fixes.t: my @stat = stat(shift);
+   line 374: t/05.features.t: my @mtimes = map { -d $_ ? _mtime($_) : _mtime($_) } grep { -e $_ } @_;
+   line 479: t/09.fixes.t: foreach my $file (sort @movable) {
+   line 610: t/09.fixes.t: my $bytes = $path;
+   line 630: t/09.fixes.t: my $real_parent = (-d $parent) ? $parent : undef;
+   line 648: t/09.fixes.t: return grep { $_ ne '' } map { File::Spec->catdir(@parts[0 .. $_ - 1]) } 1 .. ($#parts - 1);
+   line 718: t/09.fixes.t: # Rely on perl's default close-on-exec handling for the pipe.
+   line 808: t/09.fixes.t: $interrupted = $signal;
+   line 856: t/02.fixes.t: kill 'KILL', $pid; # only the shell is killed
+   line 881: t/14.fixes.t: return (defined $SIG{$name}) ? 1 : 0;
+   line 923: t/04.fixes.t: alarm 1;
+   line 1172: t/more.coverage.t: # STDIN is left open on the null device.
+   line 1247: t/05.features.t: push @layers, 'srun',
+   line 1257: t/07.coverage.t: (($r->{stdin} eq 'inherit') ? () : '-i'),
+   line 1261: t/07.coverage.t: ((grep { $r->{'container_engine'} eq $_ } qw(docker podman)) && ($^O ne 'MSWin32')
+   line 1313: t/09.fixes.t: push @parts, 'threads', $r->{threads} if ($r->{threads} > 0) && ($r->{executor} ne 'slurm') && ($r->{'wrapped.cmd'} ne '');
+   line 1416: t/04.fixes.t: if ((scalar @missing > 0) && ($r->{'exit'} == 0)) {
+   line 1507: t/05.features.t: my @bad_defaults = grep {
+   line 1527: t/09.fixes.t: if ((ref $DEFAULTS{'env_secret'} eq 'ARRAY') && (ref $given->{'env_secret'} eq 'ARRAY')) {
+   line 1785: t/02.fixes.t: say {$log_fh} "\@ $c[1] line $c[2] The command is:\n$cmd_string" if (defined $log_fh) && (not $r{quiet});
+   line 1790: t/05.features.t: my @locks = ($r{lock}) ? _lock_outputs($cmd_string, @outputs) : ();
+   line 1833: t/09.fixes.t: } elsif (($r{'stale_cmd'}) && (scalar @outputs > 0) && (-e _signature_file(@outputs))) {
+   line 1941: t/09.fixes.t: if ($retrying && ($r{'stdout_file'} eq '') && ($r{'stderr_file'} eq '')) {
+   line 1948: t/07.coverage.t: my @moved_now = ($r{'die'}) ? _move_aside(@to_move) : ();
+   line 1958: t/05.features.t: last if ($r{'will.do'} ne 'FAILED') || (not $retrying) || (not $r{'die'});
+   line 1980: t/01.t: my @files_with_zero_size = grep {
+   line 2155: t/14.fixes.t: POSIX::sigprocmask(POSIX::SIG_SETMASK(), $held); # one held meanwhile now reaches this task too
+   line 2241: t/09.fixes.t: if (not utf8::is_utf8($title)) {
+   line 2279: t/12.fixes.t: my @ran = @tasks;
+   line 2363: t/12.fixes.t: push @out, [$opt{svg}, qq{<?xml version="1.0" encoding="UTF-8"?>\n$flow}, 'diagram'] if (defined $opt{svg}) && ($links > 0);
+   line 2396: t/12.fixes.t: my $mode = (0666 & ~(umask() // 0)); # umask is undef where unimplemented
+   line 2458: t/11.flow.t: foreach my $j (0 .. $n - 1) {
+   line 2465: t/12.fixes.t: next if $seen{$name}++;
+   line 2616: t/11.flow.t: return $keys[0];
+   line 2635: t/12.fixes.t: return File::Spec->canonpath($real);
+   line 2661: t/11.flow.t: return "its \"$field\" is not a list of names"
+   line 2704: t/09.fixes.t: utf8::decode($text); # bytes of UTF-8 in, characters out
+   line 2772: t/06.pipeline.t: $code = hex $1;
+
+TIMED OUT
+   line 2169: t/09.fixes.t: my @finished = grep {

@@ -1,0 +1,4328 @@
+Mutants of SimpleFlow, made by PPI
+SimpleFlow 0.1962, /home/con/Scripts/SimpleFlow as it was at 2026-12-29 11:30
+2235 mutants: 26 did not compile, 1493 killed, 691 survived, 25 timed out; 0 more were unusable
+Each was run against 15 test files until one failed.
+NOTE: The first survivors were tested a second time with a check for test files that ended early; this is the merged result.
+
+SURVIVED: no test failed. Each is a gap in the tests, or a change that no caller can see.
+
+1. line 33, in new (26-73): 10 changed
+   Original:    use DDP {output => 'STDOUT', array_max => 10, show_memsize => 1};
+   Mutant:      use DDP {output => 'STDOUT', array_max => 11, show_memsize => 1};
+
+2. line 33, in new (26-73): 1 changed
+   Original:    use DDP {output => 'STDOUT', array_max => 10, show_memsize => 1};
+   Mutant:      use DDP {output => 'STDOUT', array_max => 10, show_memsize => 0};
+
+3. line 77, in DESTROY (74-78): deleted
+   Original:    	return;
+   Mutant:      ;
+
+4. line 86, in file-level code (79-91): 1 changed
+   Original:    	$ENV{ANSI_COLORS_DISABLED} = 1
+   Mutant:      	$ENV{ANSI_COLORS_DISABLED} = 0
+
+5. line 86, in file-level code (79-91): deleted
+   Original:    	$ENV{ANSI_COLORS_DISABLED} = 1
+                		if $^O eq 'MSWin32'
+                		&& !$ENV{WT_SESSION} # Windows Terminal
+                		&& !$ENV{ConEmuANSI} # ConEmu
+                		&& !$ENV{ANSICON};   # ANSICON
+   Mutant:      ;
+
+6. line 87, in file-level code (79-91): if -> unless
+   Original:    		if $^O eq 'MSWin32'
+   Mutant:      		unless $^O eq 'MSWin32'
+
+7. line 87, in file-level code (79-91): eq -> ne
+   Original:    		if $^O eq 'MSWin32'
+   Mutant:      		if $^O ne 'MSWin32'
+
+8. line 88, in file-level code (79-91): && -> ||
+   Original:    		&& !$ENV{WT_SESSION} # Windows Terminal
+   Mutant:      		|| !$ENV{WT_SESSION} # Windows Terminal
+
+9. line 88, in file-level code (79-91): ! dropped
+   Original:    		&& !$ENV{WT_SESSION} # Windows Terminal
+   Mutant:      		&& $ENV{WT_SESSION} # Windows Terminal
+
+10. line 89, in file-level code (79-91): && -> ||
+   Original:    		&& !$ENV{ConEmuANSI} # ConEmu
+   Mutant:      		|| !$ENV{ConEmuANSI} # ConEmu
+
+11. line 89, in file-level code (79-91): ! dropped
+   Original:    		&& !$ENV{ConEmuANSI} # ConEmu
+   Mutant:      		&& $ENV{ConEmuANSI} # ConEmu
+
+12. line 90, in file-level code (79-91): && -> ||
+   Original:    		&& !$ENV{ANSICON};   # ANSICON
+   Mutant:      		|| !$ENV{ANSICON};   # ANSICON
+
+13. line 90, in file-level code (79-91): ! dropped
+   Original:    		&& !$ENV{ANSICON};   # ANSICON
+   Mutant:      		&& $ENV{ANSICON};   # ANSICON
+
+14. line 99, in colored (92-122): 4096 changed
+   Original:    my $STRING_MAX_CAP = 4096;
+   Mutant:      my $STRING_MAX_CAP = 4097;
+
+15. line 105, in colored (92-122): 0 changed
+   Original:    	reset         =>   0,
+   Mutant:      	reset         =>   1,
+
+16. line 106, in colored (92-122): 30 changed
+   Original:    	black         =>  30,
+   Mutant:      	black         =>  31,
+
+17. line 107, in colored (92-122): 31 changed
+   Original:    	red           =>  31,
+   Mutant:      	red           =>  32,
+
+18. line 108, in colored (92-122): 32 changed
+   Original:    	green         =>  32,
+   Mutant:      	green         =>  33,
+
+19. line 109, in colored (92-122): 34 changed
+   Original:    	blue          =>  34,
+   Mutant:      	blue          =>  35,
+
+20. line 110, in colored (92-122): 40 changed
+   Original:    	on_black      =>  40,
+   Mutant:      	on_black      =>  41,
+
+21. line 111, in colored (92-122): 42 changed
+   Original:    	on_green      =>  42,
+   Mutant:      	on_green      =>  43,
+
+22. line 112, in colored (92-122): 101 changed
+   Original:    	on_bright_red => 101,
+   Mutant:      	on_bright_red => 102,
+
+23. line 116, in colored (92-122): if -> unless
+   Original:    	return $text if $ENV{ANSI_COLORS_DISABLED};
+   Mutant:      	return $text unless $ENV{ANSI_COLORS_DISABLED};
+
+24. line 116, in colored (92-122): deleted
+   Original:    	return $text if $ENV{ANSI_COLORS_DISABLED};
+   Mutant:      ;
+
+25. line 120, in colored (92-122): unless -> if
+   Original:    	return $text unless @codes;
+   Mutant:      	return $text if @codes;
+
+26. line 120, in colored (92-122): deleted
+   Original:    	return $text unless @codes;
+   Mutant:      ;
+
+27. line 121, in colored (92-122): deleted
+   Original:    	return "\e[" . join(';', @codes) . 'm' . $text . "\e[0m";
+   Mutant:      ;
+
+28. line 127, in say2 (123-144): deleted
+   Original:    	local $SIG{__WARN__} = $SIG{__WARN__};
+   Mutant:      ;
+
+29. line 128, in say2 (123-144): deleted
+   Original:    	local $Devel::Confess::OLD_SIG{__DIE__}  = $Devel::Confess::OLD_SIG{__DIE__};
+   Mutant:      ;
+
+30. line 129, in say2 (123-144): deleted
+   Original:    	local $Devel::Confess::OLD_SIG{__WARN__} = $Devel::Confess::OLD_SIG{__WARN__};
+   Mutant:      ;
+
+31. line 130, in say2 (123-144): deleted
+   Original:    	local $Devel::Confess::OPTIONS{color}    = $Devel::Confess::OPTIONS{color};
+   Mutant:      ;
+
+32. line 131, in say2 (123-144): deleted
+   Original:    	_confess_here();
+   Mutant:      ;
+
+33. line 133, in say2 (123-144): 3 changed
+   Original:    	my $current_sub = (split(/::/,(caller(0))[3]))[-1]; # https://stackoverflow.com/questions/2559792/how-can-i-get-the-name-of-the-current-subroutine-in-perl
+   Mutant:      	my $current_sub = (split(/::/,(caller(0))[4]))[-1]; # https://stackoverflow.com/questions/2559792/how-can-i-get-the-name-of-the-current-subroutine-in-perl
+
+34. line 137, in say2 (123-144): deleted
+   Original:    		die "the filehandle given to $current_sub with \"$msg\" from $c[1] line $c[2] isn't actually a filehandle";
+   Mutant:      ;
+
+35. line 159, in _autoflush (145-160): deleted
+   Original:    	return;
+   Mutant:      ;
+
+36. line 184, in _clipped (161-192): && -> ||
+   Original:    		my $dropped = ((defined $$value) && (ref $$value eq '')) # length undef is fatal here
+   Mutant:      		my $dropped = ((defined $$value) || (ref $$value eq '')) # length undef is fatal here
+
+37. line 187, in _clipped (161-192): 0 changed
+   Original:    		$clipped{$key} = ($dropped > 0)
+   Mutant:      		$clipped{$key} = ($dropped > 1)
+
+38. line 188, in _clipped (161-192): 0 changed
+   Original:    			? substr($$value, 0, $STRING_MAX_CAP) . "(...skipping $dropped chars...)"
+   Mutant:      			? substr($$value, 1, $STRING_MAX_CAP) . "(...skipping $dropped chars...)"
+
+39. line 232, in _report (193-236): deleted
+   Original:    		_flush(\*STDOUT); # the log and trace handles are autoflushed already
+   Mutant:      ;
+
+40. line 233, in _report (193-236): deleted
+   Original:    		close $lock; # and with it the lock
+   Mutant:      ;
+
+41. line 235, in _report (193-236): deleted
+   Original:    	return;
+   Mutant:      ;
+
+42. line 258, in _trace_line (237-259): 0 changed
+   Original:    	return _json(\%line, 0);
+   Mutant:      	return _json(\%line, 1);
+
+43. line 262, in _json (260-275): deleted
+   Original:    	return 'null' if not defined $value;
+   Mutant:      ;
+
+44. line 264, in _json (260-275): 0 changed
+   Original:    		return '[' . join(',', map { _json($_, 0) } @$value) . ']';
+   Mutant:      		return '[' . join(',', map { _json($_, 1) } @$value) . ']';
+
+45. line 270, in _json (260-275): 0 changed
+   Original:    				($number || $TRACE_NUMBER{$_} || /\.size\z/) ? 1 : 0)
+   Mutant:      				($number || $TRACE_NUMBER{$_} || /\.size\z/) ? 1 : 1)
+
+46. line 273, in _json (260-275): && -> ||
+   Original:    	return $value if $number && ($value =~ $JSON_NUMBER);
+   Mutant:      	return $value if $number || ($value =~ $JSON_NUMBER);
+
+47. line 285, in _json_string (276-293): if -> unless
+   Original:    	if (not utf8::is_utf8($string)) {
+   Mutant:      	unless (not utf8::is_utf8($string)) {
+
+48. line 285, in _json_string (276-293): not dropped
+   Original:    	if (not utf8::is_utf8($string)) {
+   Mutant:      	if ( utf8::is_utf8($string)) {
+
+49. line 287, in _json_string (276-293): if -> unless
+   Original:    		$string = $decoded if utf8::decode($decoded);
+   Mutant:      		$string = $decoded unless utf8::decode($decoded);
+
+50. line 287, in _json_string (276-293): deleted
+   Original:    		$string = $decoded if utf8::decode($decoded);
+   Mutant:      ;
+
+51. line 291, in _json_string (276-293): deleted
+   Original:    	$string =~ s/([\x00-\x1f])/sprintf('\\u%04x', ord $1)/ge;
+   Mutant:      ;
+
+52. line 305, in _secret_names (294-306): ++ -> --
+   Original:    	return sort grep { (defined $_) && (ref $_ eq '') && (not $seen{$_}++) } @$names;
+   Mutant:      	return sort grep { (defined $_) && (ref $_ eq '') && (not $seen{$_}--) } @$names;
+
+53. line 314, in _shown_args (307-322): > -> >=
+   Original:    	if ((ref $args->{env} eq 'HASH') && (scalar @secret > 0)) {
+   Mutant:      	if ((ref $args->{env} eq 'HASH') && (scalar @secret >= 0)) {
+
+54. line 329, in _dump_args (323-330): deleted
+   Original:    	return;
+   Mutant:      ;
+
+55. line 346, in _confess_here (331-356): && -> ||
+   Original:    	return if not ((defined &Devel::Confess::_die) && (defined &Devel::Confess::_warn));
+   Mutant:      	return if not ((defined &Devel::Confess::_die) || (defined &Devel::Confess::_warn));
+
+56. line 346, in _confess_here (331-356): deleted
+   Original:    	return if not ((defined &Devel::Confess::_die) && (defined &Devel::Confess::_warn));
+   Mutant:      ;
+
+57. line 350, in _confess_here (331-356): next -> last
+   Original:    		next if (defined $SIG{$name}) && ($SIG{$name} eq $handler);
+   Mutant:      		last if (defined $SIG{$name}) && ($SIG{$name} eq $handler);
+
+58. line 350, in _confess_here (331-356): deleted
+   Original:    		next if (defined $SIG{$name}) && ($SIG{$name} eq $handler);
+   Mutant:      ;
+
+59. line 354, in _confess_here (331-356): 1 changed
+   Original:    	$Devel::Confess::OPTIONS{color} = 1;
+   Mutant:      	$Devel::Confess::OPTIONS{color} = 0;
+
+60. line 354, in _confess_here (331-356): deleted
+   Original:    	$Devel::Confess::OPTIONS{color} = 1;
+   Mutant:      ;
+
+61. line 355, in _confess_here (331-356): deleted
+   Original:    	return;
+   Mutant:      ;
+
+62. line 375, in _newest_mtime (373-377): deleted
+   Original:    	return undef if scalar @mtimes == 0;
+   Mutant:      ;
+
+63. line 380, in _oldest_mtime (378-382): deleted
+   Original:    	return undef if scalar @mtimes == 0;
+   Mutant:      ;
+
+64. line 394, in _tree_mtime (383-401): 1 changed
+   Original:    		no_chdir => 1,
+   Mutant:      		no_chdir => 0,
+
+65. line 397, in _tree_mtime (383-401): && -> ||
+   Original:    			$newest = $mtime if (defined $mtime) && ($mtime > $newest);
+   Mutant:      			$newest = $mtime if (defined $mtime) || ($mtime > $newest);
+
+66. line 397, in _tree_mtime (383-401): > -> >=
+   Original:    			$newest = $mtime if (defined $mtime) && ($mtime > $newest);
+   Mutant:      			$newest = $mtime if (defined $mtime) && ($mtime >= $newest);
+
+67. line 417, in _normalise_files (402-449): deleted
+   Original:    		_dump_args($args);
+   Mutant:      ;
+
+68. line 429, in _normalise_files (402-449): deleted
+   Original:    			_dump_args($args);
+   Mutant:      ;
+
+69. line 433, in _normalise_files (402-449): deleted
+   Original:    		$given = $single;
+   Mutant:      ;
+
+70. line 436, in _normalise_files (402-449): deleted
+   Original:    			_dump_args($args);
+   Mutant:      ;
+
+71. line 443, in _normalise_files (402-449): deleted
+   Original:    		_dump_args($args);
+   Mutant:      ;
+
+72. line 472, in _move_aside (450-497): ++ -> --
+   Original:    	my @unique = grep { not $seen{_canonical($_)}++ } grep { -e $_ } @_;
+   Mutant:      	my @unique = grep { not $seen{_canonical($_)}-- } grep { -e $_ } @_;
+
+73. line 473, in _move_aside (450-497): && -> ||
+   Original:    	my @dirs = map { _canonical($_) } grep { (-d $_) && (not -l $_) } @unique;
+   Mutant:      	my @dirs = map { _canonical($_) } grep { (-d $_) || (not -l $_) } @unique;
+
+74. line 485, in _move_aside (450-497): && -> ||
+   Original:    		if ((-d $aside) && (not -l $aside)) {
+   Mutant:      		if ((-d $aside) || (not -l $aside)) {
+
+75. line 487, in _move_aside (450-497): || -> &&
+   Original:    		} elsif ((-e $aside) || (-l $aside)) {
+   Mutant:      		} elsif ((-e $aside) && (-l $aside)) {
+
+76. line 488, in _move_aside (450-497): deleted
+   Original:    			unlink $aside;
+   Mutant:      ;
+
+77. line 493, in _move_aside (450-497): deleted
+   Original:    			warn "cannot move \"$file\", an output of a failed step, to \"$aside\": $!; the next run will take it as done";
+   Mutant:      ;
+
+78. line 511, in _is_within (504-515): 0 changed
+   Original:    	foreach my $i (0 .. $#dir) {
+   Mutant:      	foreach my $i (1 .. $#dir) {
+
+79. line 512, in _is_within (504-515): 0 changed
+   Original:    		return 0 if $path[$i] ne $dir[$i];
+   Mutant:      		return 1 if $path[$i] ne $dir[$i];
+
+80. line 512, in _is_within (504-515): deleted
+   Original:    		return 0 if $path[$i] ne $dir[$i];
+   Mutant:      ;
+
+81. line 530, in _protect (516-555): // -> &&
+   Original:    my $O_NOFOLLOW = eval { Fcntl::O_NOFOLLOW() } // 0; # 0 = this system has none
+   Mutant:      my $O_NOFOLLOW = eval { Fcntl::O_NOFOLLOW() } && 0; # 0 = this system has none
+
+82. line 530, in _protect (516-555): 0 changed
+   Original:    my $O_NOFOLLOW = eval { Fcntl::O_NOFOLLOW() } // 0; # 0 = this system has none
+   Mutant:      my $O_NOFOLLOW = eval { Fcntl::O_NOFOLLOW() } // 1; # 0 = this system has none
+
+83. line 531, in _protect (516-555): // -> &&
+   Original:    my $O_NONBLOCK = eval { Fcntl::O_NONBLOCK() } // 0; # 0 = this system has none
+   Mutant:      my $O_NONBLOCK = eval { Fcntl::O_NONBLOCK() } && 0; # 0 = this system has none
+
+84. line 531, in _protect (516-555): 0 changed
+   Original:    my $O_NONBLOCK = eval { Fcntl::O_NONBLOCK() } // 0; # 0 = this system has none
+   Mutant:      my $O_NONBLOCK = eval { Fcntl::O_NONBLOCK() } // 1; # 0 = this system has none
+
+85. line 535, in _protect (516-555): && -> ||
+   Original:    		if ((-d $output) && (not -l $output)) {
+   Mutant:      		if ((-d $output) || (not -l $output)) {
+
+86. line 537, in _protect (516-555): 1 changed
+   Original:    			File::Find::find({ no_chdir => 1, wanted => sub { push @paths, $File::Find::name } }, $output);
+   Mutant:      			File::Find::find({ no_chdir => 0, wanted => sub { push @paths, $File::Find::name } }, $output);
+
+87. line 540, in _protect (516-555): if -> unless
+   Original:    			if (($^O ne 'MSWin32') && $O_NOFOLLOW
+   Mutant:      			unless (($^O ne 'MSWin32') && $O_NOFOLLOW
+
+88. line 540, in _protect (516-555): ne -> eq
+   Original:    			if (($^O ne 'MSWin32') && $O_NOFOLLOW
+   Mutant:      			if (($^O eq 'MSWin32') && $O_NOFOLLOW
+
+89. line 541, in _protect (516-555): | -> &
+   Original:    					&& (sysopen my $fh, $path, Fcntl::O_RDONLY() | $O_NOFOLLOW | $O_NONBLOCK)) {
+   Mutant:      					&& (sysopen my $fh, $path, Fcntl::O_RDONLY() & $O_NOFOLLOW | $O_NONBLOCK)) {
+
+90. line 541, in _protect (516-555): | -> &
+   Original:    					&& (sysopen my $fh, $path, Fcntl::O_RDONLY() | $O_NOFOLLOW | $O_NONBLOCK)) {
+   Mutant:      					&& (sysopen my $fh, $path, Fcntl::O_RDONLY() | $O_NOFOLLOW & $O_NONBLOCK)) {
+
+91. line 543, in _protect (516-555): & -> |
+   Original:    				chmod(($mode & 07777) & ~0222, $fh)
+   Mutant:      				chmod(($mode | 07777) & ~0222, $fh)
+
+92. line 544, in _protect (516-555): or -> and
+   Original:    					or warn "cannot make \"$path\" read-only for \"protect\": $!";
+   Mutant:      					and warn "cannot make \"$path\" read-only for \"protect\": $!";
+
+93. line 545, in _protect (516-555): deleted
+   Original:    				next;
+   Mutant:      ;
+
+94. line 547, in _protect (516-555): next -> last
+   Original:    			next if -l $path;
+   Mutant:      			last if -l $path;
+
+95. line 547, in _protect (516-555): if -> unless
+   Original:    			next if -l $path;
+   Mutant:      			next unless -l $path;
+
+96. line 547, in _protect (516-555): deleted
+   Original:    			next if -l $path;
+   Mutant:      ;
+
+97. line 548, in _protect (516-555): 2 changed
+   Original:    			my $mode = (stat $path)[2];
+   Mutant:      			my $mode = (stat $path)[3];
+
+98. line 549, in _protect (516-555): next -> last
+   Original:    			next if not defined $mode;
+   Mutant:      			last if not defined $mode;
+
+99. line 549, in _protect (516-555): if -> unless
+   Original:    			next if not defined $mode;
+   Mutant:      			next unless not defined $mode;
+
+100. line 549, in _protect (516-555): not dropped
+   Original:    			next if not defined $mode;
+   Mutant:      			next if  defined $mode;
+
+101. line 549, in _protect (516-555): deleted
+   Original:    			next if not defined $mode;
+   Mutant:      ;
+
+102. line 550, in _protect (516-555): & -> |
+   Original:    			chmod(($mode & 07777) & ~0222, $path)
+   Mutant:      			chmod(($mode | 07777) & ~0222, $path)
+
+103. line 550, in _protect (516-555): 07777 changed
+   Original:    			chmod(($mode & 07777) & ~0222, $path)
+   Mutant:      			chmod(($mode & 7778) & ~0222, $path)
+
+104. line 550, in _protect (516-555): & -> |
+   Original:    			chmod(($mode & 07777) & ~0222, $path)
+   Mutant:      			chmod(($mode & 07777) | ~0222, $path)
+
+105. line 550, in _protect (516-555): 0222 changed
+   Original:    			chmod(($mode & 07777) & ~0222, $path)
+   Mutant:      			chmod(($mode & 07777) & ~223, $path)
+
+106. line 550, in _protect (516-555): deleted
+   Original:    			chmod(($mode & 07777) & ~0222, $path)
+                				or warn "cannot make \"$path\" read-only for \"protect\": $!";
+   Mutant:      ;
+
+107. line 551, in _protect (516-555): or -> and
+   Original:    				or warn "cannot make \"$path\" read-only for \"protect\": $!";
+   Mutant:      				and warn "cannot make \"$path\" read-only for \"protect\": $!";
+
+108. line 554, in _protect (516-555): deleted
+   Original:    	return;
+   Mutant:      ;
+
+109. line 566, in _metadata_dir (556-572): not dropped
+   Original:    	if ((not -d $dir) && (not mkdir $dir) && (not -d $dir)) { # another run may make it first
+   Mutant:      	if ((not -d $dir) && ( mkdir $dir) && (not -d $dir)) { # another run may make it first
+
+110. line 566, in _metadata_dir (556-572): && -> ||
+   Original:    	if ((not -d $dir) && (not mkdir $dir) && (not -d $dir)) { # another run may make it first
+   Mutant:      	if ((not -d $dir) && (not mkdir $dir) || (not -d $dir)) { # another run may make it first
+
+111. line 566, in _metadata_dir (556-572): not dropped
+   Original:    	if ((not -d $dir) && (not mkdir $dir) && (not -d $dir)) { # another run may make it first
+   Mutant:      	if ((not -d $dir) && (not mkdir $dir) && ( -d $dir)) { # another run may make it first
+
+112. line 567, in _metadata_dir (556-572): deleted
+   Original:    		die "cannot make \"$dir\" in " . getcwd() . " for $what: $!";
+   Mutant:      ;
+
+113. line 571, in _metadata_dir (556-572): deleted
+   Original:    	return;
+   Mutant:      ;
+
+114. line 598, in _lock_outputs (573-622): //= -> =
+   Original:    		$mode{$_} //= Fcntl::LOCK_SH() foreach _ancestors($locked);
+   Mutant:      		$mode{$_} = Fcntl::LOCK_SH() foreach _ancestors($locked);
+
+115. line 600, in _lock_outputs (573-622): 0 changed
+   Original:    	return () if scalar keys %mode == 0;
+   Mutant:      	return () if scalar keys %mode == 1;
+
+116. line 600, in _lock_outputs (573-622): deleted
+   Original:    	return () if scalar keys %mode == 0;
+   Mutant:      ;
+
+117. line 613, in _lock_outputs (573-622): | -> &
+   Original:    		sysopen(my $fh, $lock_file, Fcntl::O_WRONLY() | Fcntl::O_APPEND() | Fcntl::O_CREAT() | $O_NOFOLLOW)
+   Mutant:      		sysopen(my $fh, $lock_file, Fcntl::O_WRONLY() & Fcntl::O_APPEND() | Fcntl::O_CREAT() | $O_NOFOLLOW)
+
+118. line 634, in _lock_names (623-637): if -> unless
+   Original:    		push @names, $target if (defined $target) && ($target ne $names[0]);
+   Mutant:      		push @names, $target unless (defined $target) && ($target ne $names[0]);
+
+119. line 634, in _lock_names (623-637): && -> ||
+   Original:    		push @names, $target if (defined $target) && ($target ne $names[0]);
+   Mutant:      		push @names, $target if (defined $target) || ($target ne $names[0]);
+
+120. line 634, in _lock_names (623-637): ne -> eq
+   Original:    		push @names, $target if (defined $target) && ($target ne $names[0]);
+   Mutant:      		push @names, $target if (defined $target) && ($target eq $names[0]);
+
+121. line 634, in _lock_names (623-637): 0 changed
+   Original:    		push @names, $target if (defined $target) && ($target ne $names[0]);
+   Mutant:      		push @names, $target if (defined $target) && ($target ne $names[1]);
+
+122. line 634, in _lock_names (623-637): deleted
+   Original:    		push @names, $target if (defined $target) && ($target ne $names[0]);
+   Mutant:      ;
+
+123. line 648, in _ancestors (645-649): '' -> 'x'
+   Original:    	return grep { $_ ne '' } map { File::Spec->catdir(@parts[0 .. $_ - 1]) } 1 .. $#parts;
+   Mutant:      	return grep { $_ ne 'x' } map { File::Spec->catdir(@parts[0 .. $_ - 1]) } 1 .. $#parts;
+
+124. line 648, in _ancestors (645-649): 1 changed
+   Original:    	return grep { $_ ne '' } map { File::Spec->catdir(@parts[0 .. $_ - 1]) } 1 .. $#parts;
+   Mutant:      	return grep { $_ ne '' } map { File::Spec->catdir(@parts[0 .. $_ - 0]) } 1 .. $#parts;
+
+125. line 648, in _ancestors (645-649): 1 changed
+   Original:    	return grep { $_ ne '' } map { File::Spec->catdir(@parts[0 .. $_ - 1]) } 1 .. $#parts;
+   Mutant:      	return grep { $_ ne '' } map { File::Spec->catdir(@parts[0 .. $_ - 1]) } 0 .. $#parts;
+
+126. line 705, in _run_forked (650-875): 0 changed
+   Original:    	my $caller_alarm = $timed ? alarm(0) : 0;
+   Mutant:      	my $caller_alarm = $timed ? alarm(1) : 0;
+
+127. line 710, in _run_forked (650-875): && -> ||
+   Original:    	$foreground = ($foreground && _is_foreground($tty)) ? 1 : 0;
+   Mutant:      	$foreground = ($foreground || _is_foreground($tty)) ? 1 : 0;
+
+128. line 710, in _run_forked (650-875): 1 changed
+   Original:    	$foreground = ($foreground && _is_foreground($tty)) ? 1 : 0;
+   Mutant:      	$foreground = ($foreground && _is_foreground($tty)) ? 0 : 0;
+
+129. line 710, in _run_forked (650-875): 0 changed
+   Original:    	$foreground = ($foreground && _is_foreground($tty)) ? 1 : 0;
+   Mutant:      	$foreground = ($foreground && _is_foreground($tty)) ? 1 : 1;
+
+130. line 710, in _run_forked (650-875): deleted
+   Original:    	$foreground = ($foreground && _is_foreground($tty)) ? 1 : 0;
+   Mutant:      ;
+
+131. line 733, in _run_forked (650-875): deleted
+   Original:    		POSIX::sigprocmask(POSIX::SIG_SETMASK(), $caller_mask);
+   Mutant:      ;
+
+132. line 734, in _run_forked (650-875): deleted
+   Original:    		_restore_alarm($caller_alarm, $started);
+   Mutant:      ;
+
+133. line 735, in _run_forked (650-875): deleted
+   Original:    		die "fork() failed, so the command cannot be run: $error";
+   Mutant:      ;
+
+134. line 738, in _run_forked (650-875): deleted
+   Original:    		close $exec_failed_read;
+   Mutant:      ;
+
+135. line 740, in _run_forked (650-875): if -> unless
+   Original:    		_take_terminal($tty, $$) if $foreground;
+   Mutant:      		_take_terminal($tty, $$) unless $foreground;
+
+136. line 740, in _run_forked (650-875): deleted
+   Original:    		_take_terminal($tty, $$) if $foreground;
+   Mutant:      ;
+
+137. line 754, in _run_forked (650-875): + -> -
+   Original:    		syswrite $exec_failed_write, ($! + 0);
+   Mutant:      		syswrite $exec_failed_write, ($! - 0);
+
+138. line 755, in _run_forked (650-875): 127 changed
+   Original:    		POSIX::_exit(127); # 127 is the shell's own "command not found" status
+   Mutant:      		POSIX::_exit(128); # 127 is the shell's own "command not found" status
+
+139. line 760, in _run_forked (650-875): if -> unless
+   Original:    	_take_terminal($tty, $pid) if $foreground;
+   Mutant:      	_take_terminal($tty, $pid) unless $foreground;
+
+140. line 760, in _run_forked (650-875): deleted
+   Original:    	_take_terminal($tty, $pid) if $foreground;
+   Mutant:      ;
+
+141. line 764, in _run_forked (650-875): 16 changed
+   Original:    	my $got = sysread $exec_failed_read, my $errno, 16;
+   Mutant:      	my $got = sysread $exec_failed_read, my $errno, 17;
+
+142. line 765, in _run_forked (650-875): deleted
+   Original:    	close $exec_failed_read;
+   Mutant:      ;
+
+143. line 767, in _run_forked (650-875): 0 changed
+   Original:    		waitpid $pid, 0;
+   Mutant:      		waitpid $pid, 1;
+
+144. line 767, in _run_forked (650-875): deleted
+   Original:    		waitpid $pid, 0;
+   Mutant:      ;
+
+145. line 769, in _run_forked (650-875): if -> unless
+   Original:    		_take_terminal($tty, getpgrp()) if $has_terminal;
+   Mutant:      		_take_terminal($tty, getpgrp()) unless $has_terminal;
+
+146. line 769, in _run_forked (650-875): deleted
+   Original:    		_take_terminal($tty, getpgrp()) if $has_terminal;
+   Mutant:      ;
+
+147. line 770, in _run_forked (650-875): deleted
+   Original:    		_restore_alarm($caller_alarm, $started);
+   Mutant:      ;
+
+148. line 771, in _run_forked (650-875): + -> -
+   Original:    		local $! = $errno + 0;
+   Mutant:      		local $! = $errno - 0;
+
+149. line 772, in _run_forked (650-875): 0 changed
+   Original:    		return (-1, 0, "$!", undef);
+   Mutant:      		return (-1, 1, "$!", undef);
+
+150. line 779, in _run_forked (650-875): 0 changed
+   Original:    	my $cut_short = 0; # 1 = the wait was ended by one of the two dies below
+   Mutant:      	my $cut_short = 1; # 1 = the wait was ended by one of the two dies below
+
+151. line 787, in _run_forked (650-875): 0 changed
+   Original:    		my $left = $timed ? Time::HiRes::alarm(0) : 0;
+   Mutant:      		my $left = $timed ? Time::HiRes::alarm(1) : 0;
+
+152. line 787, in _run_forked (650-875): 0 changed
+   Original:    		my $left = $timed ? Time::HiRes::alarm(0) : 0;
+   Mutant:      		my $left = $timed ? Time::HiRes::alarm(0) : 1;
+
+153. line 788, in _run_forked (650-875): if -> unless
+   Original:    		_take_terminal($tty, getpgrp()) if $has_terminal;
+   Mutant:      		_take_terminal($tty, getpgrp()) unless $has_terminal;
+
+154. line 788, in _run_forked (650-875): deleted
+   Original:    		_take_terminal($tty, getpgrp()) if $has_terminal;
+   Mutant:      ;
+
+155. line 789, in _run_forked (650-875): 0 changed
+   Original:    		$has_terminal = 0;
+   Mutant:      		$has_terminal = 1;
+
+156. line 789, in _run_forked (650-875): deleted
+   Original:    		$has_terminal = 0;
+   Mutant:      ;
+
+157. line 790, in _run_forked (650-875): deleted
+   Original:    		kill 'STOP', $$;
+   Mutant:      ;
+
+158. line 791, in _run_forked (650-875): if -> unless
+   Original:    		if ($wants_terminal && _is_foreground($tty)) {
+   Mutant:      		unless ($wants_terminal && _is_foreground($tty)) {
+
+159. line 791, in _run_forked (650-875): && -> ||
+   Original:    		if ($wants_terminal && _is_foreground($tty)) {
+   Mutant:      		if ($wants_terminal || _is_foreground($tty)) {
+
+160. line 792, in _run_forked (650-875): deleted
+   Original:    			_take_terminal($tty, $pid);
+   Mutant:      ;
+
+161. line 793, in _run_forked (650-875): 1 changed
+   Original:    			$has_terminal = 1;
+   Mutant:      			$has_terminal = 0;
+
+162. line 793, in _run_forked (650-875): deleted
+   Original:    			$has_terminal = 1;
+   Mutant:      ;
+
+163. line 795, in _run_forked (650-875): - -> +
+   Original:    		kill 'CONT', -$pid;
+   Mutant:      		kill 'CONT', +$pid;
+
+164. line 795, in _run_forked (650-875): deleted
+   Original:    		kill 'CONT', -$pid;
+   Mutant:      ;
+
+165. line 796, in _run_forked (650-875): if -> unless
+   Original:    		Time::HiRes::alarm($left) if $left > 0;
+   Mutant:      		Time::HiRes::alarm($left) unless $left > 0;
+
+166. line 796, in _run_forked (650-875): > -> >=
+   Original:    		Time::HiRes::alarm($left) if $left > 0;
+   Mutant:      		Time::HiRes::alarm($left) if $left >= 0;
+
+167. line 796, in _run_forked (650-875): 0 changed
+   Original:    		Time::HiRes::alarm($left) if $left > 0;
+   Mutant:      		Time::HiRes::alarm($left) if $left > 1;
+
+168. line 796, in _run_forked (650-875): deleted
+   Original:    		Time::HiRes::alarm($left) if $left > 0;
+   Mutant:      ;
+
+169. line 813, in _run_forked (650-875): - -> +
+   Original:    		local $SIG{TSTP} = sub { kill 'STOP', -$pid; $suspend->($has_terminal) } if not _ignored('TSTP');
+   Mutant:      		local $SIG{TSTP} = sub { kill 'STOP', +$pid; $suspend->($has_terminal) } if not _ignored('TSTP');
+
+170. line 813, in _run_forked (650-875): if -> unless
+   Original:    		local $SIG{TSTP} = sub { kill 'STOP', -$pid; $suspend->($has_terminal) } if not _ignored('TSTP');
+   Mutant:      		local $SIG{TSTP} = sub { kill 'STOP', -$pid; $suspend->($has_terminal) } unless not _ignored('TSTP');
+
+171. line 813, in _run_forked (650-875): not dropped
+   Original:    		local $SIG{TSTP} = sub { kill 'STOP', -$pid; $suspend->($has_terminal) } if not _ignored('TSTP');
+   Mutant:      		local $SIG{TSTP} = sub { kill 'STOP', -$pid; $suspend->($has_terminal) } if  _ignored('TSTP');
+
+172. line 813, in _run_forked (650-875): deleted
+   Original:    		local $SIG{TSTP} = sub { kill 'STOP', -$pid; $suspend->($has_terminal) } if not _ignored('TSTP');
+   Mutant:      ;
+
+173. line 820, in _run_forked (650-875): == -> !=
+   Original:    			last if not (($waited == $pid) && POSIX::WIFSTOPPED(${^CHILD_ERROR_NATIVE}));
+   Mutant:      			last if not (($waited != $pid) && POSIX::WIFSTOPPED(${^CHILD_ERROR_NATIVE}));
+
+174. line 824, in _run_forked (650-875): next -> last
+   Original:    			next if $stop == POSIX::SIGSTOP();
+   Mutant:      			last if $stop == POSIX::SIGSTOP();
+
+175. line 824, in _run_forked (650-875): if -> unless
+   Original:    			next if $stop == POSIX::SIGSTOP();
+   Mutant:      			next unless $stop == POSIX::SIGSTOP();
+
+176. line 824, in _run_forked (650-875): == -> !=
+   Original:    			next if $stop == POSIX::SIGSTOP();
+   Mutant:      			next if $stop != POSIX::SIGSTOP();
+
+177. line 824, in _run_forked (650-875): deleted
+   Original:    			next if $stop == POSIX::SIGSTOP();
+   Mutant:      ;
+
+178. line 825, in _run_forked (650-875): == -> !=
+   Original:    			my $wants_terminal = (($stop == POSIX::SIGTTIN()) || ($stop == POSIX::SIGTTOU())) ? 1 : 0;
+   Mutant:      			my $wants_terminal = (($stop != POSIX::SIGTTIN()) || ($stop == POSIX::SIGTTOU())) ? 1 : 0;
+
+179. line 825, in _run_forked (650-875): || -> &&
+   Original:    			my $wants_terminal = (($stop == POSIX::SIGTTIN()) || ($stop == POSIX::SIGTTOU())) ? 1 : 0;
+   Mutant:      			my $wants_terminal = (($stop == POSIX::SIGTTIN()) && ($stop == POSIX::SIGTTOU())) ? 1 : 0;
+
+180. line 825, in _run_forked (650-875): == -> !=
+   Original:    			my $wants_terminal = (($stop == POSIX::SIGTTIN()) || ($stop == POSIX::SIGTTOU())) ? 1 : 0;
+   Mutant:      			my $wants_terminal = (($stop == POSIX::SIGTTIN()) || ($stop != POSIX::SIGTTOU())) ? 1 : 0;
+
+181. line 825, in _run_forked (650-875): 1 changed
+   Original:    			my $wants_terminal = (($stop == POSIX::SIGTTIN()) || ($stop == POSIX::SIGTTOU())) ? 1 : 0;
+   Mutant:      			my $wants_terminal = (($stop == POSIX::SIGTTIN()) || ($stop == POSIX::SIGTTOU())) ? 0 : 0;
+
+182. line 825, in _run_forked (650-875): 0 changed
+   Original:    			my $wants_terminal = (($stop == POSIX::SIGTTIN()) || ($stop == POSIX::SIGTTOU())) ? 1 : 0;
+   Mutant:      			my $wants_terminal = (($stop == POSIX::SIGTTIN()) || ($stop == POSIX::SIGTTOU())) ? 1 : 1;
+
+183. line 826, in _run_forked (650-875): if -> unless
+   Original:    			if ($wants_terminal && _is_foreground($tty)) { # perl has it to give, as "fg" would
+   Mutant:      			unless ($wants_terminal && _is_foreground($tty)) { # perl has it to give, as "fg" would
+
+184. line 826, in _run_forked (650-875): && -> ||
+   Original:    			if ($wants_terminal && _is_foreground($tty)) { # perl has it to give, as "fg" would
+   Mutant:      			if ($wants_terminal || _is_foreground($tty)) { # perl has it to give, as "fg" would
+
+185. line 827, in _run_forked (650-875): deleted
+   Original:    				_take_terminal($tty, $pid);
+   Mutant:      ;
+
+186. line 828, in _run_forked (650-875): 1 changed
+   Original:    				$has_terminal = 1;
+   Mutant:      				$has_terminal = 0;
+
+187. line 828, in _run_forked (650-875): deleted
+   Original:    				$has_terminal = 1;
+   Mutant:      ;
+
+188. line 829, in _run_forked (650-875): - -> +
+   Original:    				kill 'CONT', -$pid;
+   Mutant:      				kill 'CONT', +$pid;
+
+189. line 829, in _run_forked (650-875): deleted
+   Original:    				kill 'CONT', -$pid;
+   Mutant:      ;
+
+190. line 830, in _run_forked (650-875): next -> last
+   Original:    				next;
+   Mutant:      				last;
+
+191. line 830, in _run_forked (650-875): deleted
+   Original:    				next;
+   Mutant:      ;
+
+192. line 834, in _run_forked (650-875): || -> &&
+   Original:    			$suspend->($wants_terminal || $has_terminal);
+   Mutant:      			$suspend->($wants_terminal && $has_terminal);
+
+193. line 834, in _run_forked (650-875): deleted
+   Original:    			$suspend->($wants_terminal || $has_terminal);
+   Mutant:      ;
+
+194. line 836, in _run_forked (650-875): if -> unless
+   Original:    		alarm 0 if $timed;
+   Mutant:      		alarm 0 unless $timed;
+
+195. line 841, in _run_forked (650-875): if -> unless
+   Original:    		alarm 0 if $timed;
+   Mutant:      		alarm 0 unless $timed;
+
+196. line 841, in _run_forked (650-875): deleted
+   Original:    		alarm 0 if $timed;
+   Mutant:      ;
+
+197. line 850, in _run_forked (650-875): 0 changed
+   Original:    			$timed_out = 0;
+   Mutant:      			$timed_out = 1;
+
+198. line 850, in _run_forked (650-875): deleted
+   Original:    			$timed_out = 0;
+   Mutant:      ;
+
+199. line 851, in _run_forked (650-875): deleted
+   Original:    			$status    = $reaped_status;
+   Mutant:      ;
+
+200. line 853, in _run_forked (650-875): 0 changed
+   Original:    			$timed_out = 0;
+   Mutant:      			$timed_out = 1;
+
+201. line 853, in _run_forked (650-875): deleted
+   Original:    			$timed_out = 0;
+   Mutant:      ;
+
+202. line 854, in _run_forked (650-875): deleted
+   Original:    			$status    = $?;
+   Mutant:      ;
+
+203. line 859, in _run_forked (650-875): deleted
+   Original:    			$timed_out = 0 if defined $interrupted; # it was the interrupt that killed it
+   Mutant:      ;
+
+204. line 867, in _run_forked (650-875): if -> unless
+   Original:    			_take_terminal($tty, getpgrp()) if $has_terminal;
+   Mutant:      			_take_terminal($tty, getpgrp()) unless $has_terminal;
+
+205. line 867, in _run_forked (650-875): deleted
+   Original:    			_take_terminal($tty, getpgrp()) if $has_terminal;
+   Mutant:      ;
+
+206. line 868, in _run_forked (650-875): deleted
+   Original:    			_restore_alarm($caller_alarm, $started);
+   Mutant:      ;
+
+207. line 869, in _run_forked (650-875): deleted
+   Original:    			die $error;
+   Mutant:      ;
+
+208. line 872, in _run_forked (650-875): if -> unless
+   Original:    	_take_terminal($tty, getpgrp()) if $has_terminal;
+   Mutant:      	_take_terminal($tty, getpgrp()) unless $has_terminal;
+
+209. line 872, in _run_forked (650-875): deleted
+   Original:    	_take_terminal($tty, getpgrp()) if $has_terminal;
+   Mutant:      ;
+
+210. line 881, in _ignored (876-882): 1 changed
+   Original:    	return ((defined $SIG{$name}) && ($SIG{$name} eq 'IGNORE')) ? 1 : 0;
+   Mutant:      	return ((defined $SIG{$name}) && ($SIG{$name} eq 'IGNORE')) ? 0 : 0;
+
+211. line 888, in _controlling_terminal (883-892): if -> unless
+   Original:    	return undef if $^O eq 'MSWin32';
+   Mutant:      	return undef unless $^O eq 'MSWin32';
+
+212. line 888, in _controlling_terminal (883-892): eq -> ne
+   Original:    	return undef if $^O eq 'MSWin32';
+   Mutant:      	return undef if $^O ne 'MSWin32';
+
+213. line 888, in _controlling_terminal (883-892): deleted
+   Original:    	return undef if $^O eq 'MSWin32';
+   Mutant:      ;
+
+214. line 890, in _controlling_terminal (883-892): or -> and
+   Original:    	fcntl($tty, Fcntl::F_SETFD(), Fcntl::FD_CLOEXEC()) or return undef;
+   Mutant:      	fcntl($tty, Fcntl::F_SETFD(), Fcntl::FD_CLOEXEC()) and return undef;
+
+215. line 890, in _controlling_terminal (883-892): deleted
+   Original:    	fcntl($tty, Fcntl::F_SETFD(), Fcntl::FD_CLOEXEC()) or return undef;
+   Mutant:      ;
+
+216. line 891, in _controlling_terminal (883-892): deleted
+   Original:    	return $tty;
+   Mutant:      ;
+
+217. line 897, in _is_foreground (893-899): 0 changed
+   Original:    	return 0 if not defined $tty;
+   Mutant:      	return 1 if not defined $tty;
+
+218. line 897, in _is_foreground (893-899): if -> unless
+   Original:    	return 0 if not defined $tty;
+   Mutant:      	return 0 unless not defined $tty;
+
+219. line 897, in _is_foreground (893-899): not dropped
+   Original:    	return 0 if not defined $tty;
+   Mutant:      	return 0 if  defined $tty;
+
+220. line 897, in _is_foreground (893-899): deleted
+   Original:    	return 0 if not defined $tty;
+   Mutant:      ;
+
+221. line 898, in _is_foreground (893-899): == -> !=
+   Original:    	return (POSIX::tcgetpgrp(fileno $tty) == getpgrp()) ? 1 : 0;
+   Mutant:      	return (POSIX::tcgetpgrp(fileno $tty) != getpgrp()) ? 1 : 0;
+
+222. line 898, in _is_foreground (893-899): 1 changed
+   Original:    	return (POSIX::tcgetpgrp(fileno $tty) == getpgrp()) ? 1 : 0;
+   Mutant:      	return (POSIX::tcgetpgrp(fileno $tty) == getpgrp()) ? 0 : 0;
+
+223. line 898, in _is_foreground (893-899): 0 changed
+   Original:    	return (POSIX::tcgetpgrp(fileno $tty) == getpgrp()) ? 1 : 0;
+   Mutant:      	return (POSIX::tcgetpgrp(fileno $tty) == getpgrp()) ? 1 : 1;
+
+224. line 898, in _is_foreground (893-899): deleted
+   Original:    	return (POSIX::tcgetpgrp(fileno $tty) == getpgrp()) ? 1 : 0;
+   Mutant:      ;
+
+225. line 907, in _take_terminal (900-911): if -> unless
+   Original:    	return if not defined $tty;
+   Mutant:      	return unless not defined $tty;
+
+226. line 907, in _take_terminal (900-911): not dropped
+   Original:    	return if not defined $tty;
+   Mutant:      	return if  defined $tty;
+
+227. line 907, in _take_terminal (900-911): deleted
+   Original:    	return if not defined $tty;
+   Mutant:      ;
+
+228. line 908, in _take_terminal (900-911): deleted
+   Original:    	local $SIG{TTOU} = 'IGNORE';
+   Mutant:      ;
+
+229. line 909, in _take_terminal (900-911): deleted
+   Original:    	POSIX::tcsetpgrp(fileno $tty, $pgrp);
+   Mutant:      ;
+
+230. line 910, in _take_terminal (900-911): deleted
+   Original:    	return;
+   Mutant:      ;
+
+231. line 920, in _restore_alarm (912-926): > -> >=
+   Original:    	if ($left > 0) {
+   Mutant:      	if ($left >= 0) {
+
+232. line 920, in _restore_alarm (912-926): 0 changed
+   Original:    	if ($left > 0) {
+   Mutant:      	if ($left > 1) {
+
+233. line 925, in _restore_alarm (912-926): deleted
+   Original:    	return;
+   Mutant:      ;
+
+234. line 935, in _flush (927-938): deleted
+   Original:    	$| = $autoflush;
+   Mutant:      ;
+
+235. line 937, in _flush (927-938): deleted
+   Original:    	return;
+   Mutant:      ;
+
+236. line 947, in _slurp_into (939-963): deleted
+   Original:    	binmode $fh; # :raw, then only the layers that translate text
+   Mutant:      ;
+
+237. line 951, in _slurp_into (939-963): > -> >=
+   Original:    	binmode $fh, ':' . join(':', @translating) if scalar @translating > 0;
+   Mutant:      	binmode $fh, ':' . join(':', @translating) if scalar @translating >= 0;
+
+238. line 951, in _slurp_into (939-963): 0 changed
+   Original:    	binmode $fh, ':' . join(':', @translating) if scalar @translating > 0;
+   Mutant:      	binmode $fh, ':' . join(':', @translating) if scalar @translating > 1;
+
+239. line 952, in _slurp_into (939-963): deleted
+   Original:    	$$into = '';
+   Mutant:      ;
+
+240. line 956, in _slurp_into (939-963): 65536 changed
+   Original:    	my $chunk = max(-s $fh, 65536);
+   Mutant:      	my $chunk = max(-s $fh, 65537);
+
+241. line 959, in _slurp_into (939-963): deleted
+   Original:    		die "cannot read a capture file: $!" if not defined $got;
+   Mutant:      ;
+
+242. line 962, in _slurp_into (939-963): deleted
+   Original:    	return;
+   Mutant:      ;
+
+243. line 988, in _capture (964-1052): deleted
+   Original:    	$to_file //= {};
+   Mutant:      ;
+
+244. line 995, in _capture (964-1052): 0 changed
+   Original:    	foreach my $fd (0 .. 2) {
+   Mutant:      	foreach my $fd (1 .. 2) {
+
+245. line 995, in _capture (964-1052): 2 changed
+   Original:    	foreach my $fd (0 .. 2) {
+   Mutant:      	foreach my $fd (0 .. 3) {
+
+246. line 998, in _capture (964-1052): deleted
+   Original:    			POSIX::close($probe);
+   Mutant:      ;
+
+247. line 999, in _capture (964-1052): next -> last
+   Original:    			next;
+   Mutant:      			last;
+
+248. line 999, in _capture (964-1052): deleted
+   Original:    			next;
+   Mutant:      ;
+
+249. line 1002, in _capture (964-1052): deleted
+   Original:    		die "cannot plug closed descriptor $fd with " . File::Spec->devnull . ": $!" if not defined $plug;
+   Mutant:      ;
+
+250. line 1006, in _capture (964-1052): 1 changed
+   Original:    		1 => [PerlIO::get_layers(\*STDOUT, output => 1)],
+   Mutant:      		1 => [PerlIO::get_layers(\*STDOUT, output => 0)],
+
+251. line 1007, in _capture (964-1052): 2 changed
+   Original:    		2 => [PerlIO::get_layers(\*STDERR, output => 1)],
+   Mutant:      		3 => [PerlIO::get_layers(\*STDERR, output => 1)],
+
+252. line 1007, in _capture (964-1052): 1 changed
+   Original:    		2 => [PerlIO::get_layers(\*STDERR, output => 1)],
+   Mutant:      		2 => [PerlIO::get_layers(\*STDERR, output => 0)],
+
+253. line 1018, in _capture (964-1052): == -> !=
+   Original:    				or die "cannot open \"$path\" for the command's " . (($fd == 1) ? 'stdout' : 'stderr') . ": $!";
+   Mutant:      				or die "cannot open \"$path\" for the command's " . (($fd != 1) ? 'stdout' : 'stderr') . ": $!";
+
+254. line 1018, in _capture (964-1052): 1 changed
+   Original:    				or die "cannot open \"$path\" for the command's " . (($fd == 1) ? 'stdout' : 'stderr') . ": $!";
+   Mutant:      				or die "cannot open \"$path\" for the command's " . (($fd == 0) ? 'stdout' : 'stderr') . ": $!";
+
+255. line 1025, in _capture (964-1052): deleted
+   Original:    	_flush(\*STDERR);
+   Mutant:      ;
+
+256. line 1031, in _capture (964-1052): deleted
+   Original:    			die "cannot save descriptor $fd: $!" if not defined $saved{$fd};
+   Mutant:      ;
+
+257. line 1036, in _capture (964-1052): deleted
+   Original:    		1;
+   Mutant:      ;
+
+258. line 1041, in _capture (964-1052): deleted
+   Original:    	_flush(\*STDOUT);
+   Mutant:      ;
+
+259. line 1042, in _capture (964-1052): deleted
+   Original:    	_flush(\*STDERR);
+   Mutant:      ;
+
+260. line 1045, in _capture (964-1052): deleted
+   Original:    		POSIX::close($saved{$fd});
+   Mutant:      ;
+
+261. line 1048, in _capture (964-1052): deleted
+   Original:    	die $error if not $ok;
+   Mutant:      ;
+
+262. line 1050, in _capture (964-1052): 2 changed
+   Original:    	_slurp_into($file{2}, $layers{2}, $stderr) if not defined $to_file->{2};
+   Mutant:      	_slurp_into($file{2}, $layers{3}, $stderr) if not defined $to_file->{2};
+
+263. line 1084, in _run_once (1053-1223): 0 changed
+   Original:    	my $stdin_is_fd0 = ((not defined $stdin_fd) || ($stdin_fd == 0)) ? 1 : 0; # 1 = reopen the glob
+   Mutant:      	my $stdin_is_fd0 = ((not defined $stdin_fd) || ($stdin_fd == 1)) ? 1 : 0; # 1 = reopen the glob
+
+264. line 1084, in _run_once (1053-1223): 1 changed
+   Original:    	my $stdin_is_fd0 = ((not defined $stdin_fd) || ($stdin_fd == 0)) ? 1 : 0; # 1 = reopen the glob
+   Mutant:      	my $stdin_is_fd0 = ((not defined $stdin_fd) || ($stdin_fd == 0)) ? 0 : 0; # 1 = reopen the glob
+
+265. line 1096, in _run_once (1053-1223): 0 changed
+   Original:    		$saved_fd0 = POSIX::dup(0);
+   Mutant:      		$saved_fd0 = POSIX::dup(1);
+
+266. line 1096, in _run_once (1053-1223): deleted
+   Original:    		$saved_fd0 = POSIX::dup(0);
+   Mutant:      ;
+
+267. line 1098, in _run_once (1053-1223): deleted
+   Original:    		die 'cannot open ' . File::Spec->devnull . " for the command's stdin: $!" if not defined $null;
+   Mutant:      ;
+
+268. line 1099, in _run_once (1053-1223): if -> unless
+   Original:    		if ($null != 0) { # 0 itself when fd 0 was closed, as the lowest free descriptor
+   Mutant:      		unless ($null != 0) { # 0 itself when fd 0 was closed, as the lowest free descriptor
+
+269. line 1099, in _run_once (1053-1223): != -> ==
+   Original:    		if ($null != 0) { # 0 itself when fd 0 was closed, as the lowest free descriptor
+   Mutant:      		if ($null == 0) { # 0 itself when fd 0 was closed, as the lowest free descriptor
+
+270. line 1099, in _run_once (1053-1223): 0 changed
+   Original:    		if ($null != 0) { # 0 itself when fd 0 was closed, as the lowest free descriptor
+   Mutant:      		if ($null != 1) { # 0 itself when fd 0 was closed, as the lowest free descriptor
+
+271. line 1100, in _run_once (1053-1223): 0 changed
+   Original:    			defined POSIX::dup2($null, 0) or die 'cannot point descriptor 0 at ' . File::Spec->devnull . ": $!";
+   Mutant:      			defined POSIX::dup2($null, 1) or die 'cannot point descriptor 0 at ' . File::Spec->devnull . ": $!";
+
+272. line 1100, in _run_once (1053-1223): or -> and
+   Original:    			defined POSIX::dup2($null, 0) or die 'cannot point descriptor 0 at ' . File::Spec->devnull . ": $!";
+   Mutant:      			defined POSIX::dup2($null, 0) and die 'cannot point descriptor 0 at ' . File::Spec->devnull . ": $!";
+
+273. line 1100, in _run_once (1053-1223): deleted
+   Original:    			defined POSIX::dup2($null, 0) or die 'cannot point descriptor 0 at ' . File::Spec->devnull . ": $!";
+   Mutant:      ;
+
+274. line 1101, in _run_once (1053-1223): deleted
+   Original:    			POSIX::close($null);
+   Mutant:      ;
+
+275. line 1108, in _run_once (1053-1223): > -> >=
+   Original:    	local %ENV = %ENV if (scalar keys %$env > 0) || ($r->{threads} > 0);
+   Mutant:      	local %ENV = %ENV if (scalar keys %$env >= 0) || ($r->{threads} > 0);
+
+276. line 1108, in _run_once (1053-1223): 0 changed
+   Original:    	local %ENV = %ENV if (scalar keys %$env > 0) || ($r->{threads} > 0);
+   Mutant:      	local %ENV = %ENV if (scalar keys %$env > 1) || ($r->{threads} > 0);
+
+277. line 1108, in _run_once (1053-1223): > -> >=
+   Original:    	local %ENV = %ENV if (scalar keys %$env > 0) || ($r->{threads} > 0);
+   Mutant:      	local %ENV = %ENV if (scalar keys %$env > 0) || ($r->{threads} >= 0);
+
+278. line 1108, in _run_once (1053-1223): 0 changed
+   Original:    	local %ENV = %ENV if (scalar keys %$env > 0) || ($r->{threads} > 0);
+   Mutant:      	local %ENV = %ENV if (scalar keys %$env > 0) || ($r->{threads} > 1);
+
+279. line 1118, in _run_once (1053-1223): > -> >=
+   Original:    	$ENV{SIMPLEFLOW_THREADS} = $r->{threads} if $r->{threads} > 0;
+   Mutant:      	$ENV{SIMPLEFLOW_THREADS} = $r->{threads} if $r->{threads} >= 0;
+
+280. line 1118, in _run_once (1053-1223): 0 changed
+   Original:    	$ENV{SIMPLEFLOW_THREADS} = $r->{threads} if $r->{threads} > 0;
+   Mutant:      	$ENV{SIMPLEFLOW_THREADS} = $r->{threads} if $r->{threads} > 1;
+
+281. line 1134, in _run_once (1053-1223): eq -> ne
+   Original:    				(($r->{stdin} eq 'inherit') && (-t STDIN)) ? 1 : 0) if $^O ne 'MSWin32';
+   Mutant:      				(($r->{stdin} ne 'inherit') && (-t STDIN)) ? 1 : 0) if $^O ne 'MSWin32';
+
+282. line 1134, in _run_once (1053-1223): && -> ||
+   Original:    				(($r->{stdin} eq 'inherit') && (-t STDIN)) ? 1 : 0) if $^O ne 'MSWin32';
+   Mutant:      				(($r->{stdin} eq 'inherit') || (-t STDIN)) ? 1 : 0) if $^O ne 'MSWin32';
+
+283. line 1134, in _run_once (1053-1223): 1 changed
+   Original:    				(($r->{stdin} eq 'inherit') && (-t STDIN)) ? 1 : 0) if $^O ne 'MSWin32';
+   Mutant:      				(($r->{stdin} eq 'inherit') && (-t STDIN)) ? 0 : 0) if $^O ne 'MSWin32';
+
+284. line 1134, in _run_once (1053-1223): 0 changed
+   Original:    				(($r->{stdin} eq 'inherit') && (-t STDIN)) ? 1 : 0) if $^O ne 'MSWin32';
+   Mutant:      				(($r->{stdin} eq 'inherit') && (-t STDIN)) ? 1 : 1) if $^O ne 'MSWin32';
+
+285. line 1146, in _run_once (1053-1223): eq -> ne
+   Original:    			my $raw_status = ($cmd_ref eq 'ARRAY')
+   Mutant:      			my $raw_status = ($cmd_ref ne 'ARRAY')
+
+286. line 1147, in _run_once (1053-1223): 0 changed
+   Original:    				? system({ $cmd->[0] } @{ $cmd })
+   Mutant:      				? system({ $cmd->[1] } @{ $cmd })
+
+287. line 1151, in _run_once (1053-1223): 0 changed
+   Original:    			return ($raw_status, 0, ($raw_status == -1) ? "$!" : '');
+   Mutant:      			return ($raw_status, 1, ($raw_status == -1) ? "$!" : '');
+
+288. line 1151, in _run_once (1053-1223): == -> !=
+   Original:    			return ($raw_status, 0, ($raw_status == -1) ? "$!" : '');
+   Mutant:      			return ($raw_status, 0, ($raw_status != -1) ? "$!" : '');
+
+289. line 1151, in _run_once (1053-1223): '' -> 'x'
+   Original:    			return ($raw_status, 0, ($raw_status == -1) ? "$!" : '');
+   Mutant:      			return ($raw_status, 0, ($raw_status == -1) ? "$!" : 'x');
+
+290. line 1151, in _run_once (1053-1223): deleted
+   Original:    			return ($raw_status, 0, ($raw_status == -1) ? "$!" : '');
+   Mutant:      ;
+
+291. line 1153, in _run_once (1053-1223): deleted
+   Original:    		1;
+   Mutant:      ;
+
+292. line 1160, in _run_once (1053-1223): 0 changed
+   Original:    			defined POSIX::dup2($saved_fd0, 0)
+   Mutant:      			defined POSIX::dup2($saved_fd0, 1)
+
+293. line 1160, in _run_once (1053-1223): deleted
+   Original:    			defined POSIX::dup2($saved_fd0, 0)
+                				or die "cannot restore descriptor 0 after running \"$cmd_string\": $!";
+   Mutant:      ;
+
+294. line 1161, in _run_once (1053-1223): or -> and
+   Original:    				or die "cannot restore descriptor 0 after running \"$cmd_string\": $!";
+   Mutant:      				and die "cannot restore descriptor 0 after running \"$cmd_string\": $!";
+
+295. line 1162, in _run_once (1053-1223): deleted
+   Original:    			POSIX::close($saved_fd0);
+   Mutant:      ;
+
+296. line 1164, in _run_once (1053-1223): 0 changed
+   Original:    			POSIX::close(0); # it was closed when we were called; leave it that way
+   Mutant:      			POSIX::close(1); # it was closed when we were called; leave it that way
+
+297. line 1164, in _run_once (1053-1223): deleted
+   Original:    			POSIX::close(0); # it was closed when we were called; leave it that way
+   Mutant:      ;
+
+298. line 1170, in _run_once (1053-1223): deleted
+   Original:    			close $saved_stdin;
+   Mutant:      ;
+
+299. line 1175, in _run_once (1053-1223): deleted
+   Original:    	die $run_error if not $run_ok;
+   Mutant:      ;
+
+300. line 1176, in _run_once (1053-1223): deleted
+   Original:    	$r->{duration} = $t1 - $t0;
+   Mutant:      ;
+
+301. line 1182, in _run_once (1053-1223): - -> +
+   Original:    	$r->{'cpu.user'}   = sprintf('%.3f', $cpu_after[2] - $cpu_before[2]) + 0;
+   Mutant:      	$r->{'cpu.user'}   = sprintf('%.3f', $cpu_after[2] + $cpu_before[2]) + 0;
+
+302. line 1182, in _run_once (1053-1223): + -> -
+   Original:    	$r->{'cpu.user'}   = sprintf('%.3f', $cpu_after[2] - $cpu_before[2]) + 0;
+   Mutant:      	$r->{'cpu.user'}   = sprintf('%.3f', $cpu_after[2] - $cpu_before[2]) - 0;
+
+303. line 1182, in _run_once (1053-1223): 0 changed
+   Original:    	$r->{'cpu.user'}   = sprintf('%.3f', $cpu_after[2] - $cpu_before[2]) + 0;
+   Mutant:      	$r->{'cpu.user'}   = sprintf('%.3f', $cpu_after[2] - $cpu_before[2]) + 1;
+
+304. line 1183, in _run_once (1053-1223): - -> +
+   Original:    	$r->{'cpu.system'} = sprintf('%.3f', $cpu_after[3] - $cpu_before[3]) + 0;
+   Mutant:      	$r->{'cpu.system'} = sprintf('%.3f', $cpu_after[3] + $cpu_before[3]) + 0;
+
+305. line 1183, in _run_once (1053-1223): + -> -
+   Original:    	$r->{'cpu.system'} = sprintf('%.3f', $cpu_after[3] - $cpu_before[3]) + 0;
+   Mutant:      	$r->{'cpu.system'} = sprintf('%.3f', $cpu_after[3] - $cpu_before[3]) - 0;
+
+306. line 1183, in _run_once (1053-1223): 0 changed
+   Original:    	$r->{'cpu.system'} = sprintf('%.3f', $cpu_after[3] - $cpu_before[3]) + 0;
+   Mutant:      	$r->{'cpu.system'} = sprintf('%.3f', $cpu_after[3] - $cpu_before[3]) + 1;
+
+307. line 1183, in _run_once (1053-1223): deleted
+   Original:    	$r->{'cpu.system'} = sprintf('%.3f', $cpu_after[3] - $cpu_before[3]) + 0;
+   Mutant:      ;
+
+308. line 1188, in _run_once (1053-1223): '' -> 'x'
+   Original:    	$launch_error //= '';
+   Mutant:      	$launch_error //= 'x';
+
+309. line 1188, in _run_once (1053-1223): deleted
+   Original:    	$launch_error //= '';
+   Mutant:      ;
+
+310. line 1198, in _run_once (1053-1223): 0 changed
+   Original:    		$r->{signal}   = 0;
+   Mutant:      		$r->{signal}   = 1;
+
+311. line 1198, in _run_once (1053-1223): deleted
+   Original:    		$r->{signal}   = 0;
+   Mutant:      ;
+
+312. line 1200, in _run_once (1053-1223): 0 changed
+   Original:    		$r->{signal}   = 0;
+   Mutant:      		$r->{signal}   = 1;
+
+313. line 1200, in _run_once (1053-1223): deleted
+   Original:    		$r->{signal}   = 0;
+   Mutant:      ;
+
+314. line 1201, in _run_once (1053-1223): >> -> <<
+   Original:    		$r->{'exit'}   = $status >> 8;
+   Mutant:      		$r->{'exit'}   = $status << 8;
+
+315. line 1201, in _run_once (1053-1223): 8 changed
+   Original:    		$r->{'exit'}   = $status >> 8;
+   Mutant:      		$r->{'exit'}   = $status >> 9;
+
+316. line 1201, in _run_once (1053-1223): deleted
+   Original:    		$r->{'exit'}   = $status >> 8;
+   Mutant:      ;
+
+317. line 1214, in _run_once (1053-1223): > -> >=
+   Original:    		$end-- while ($end > 0) && (substr($r->{$std}, $end - 1, 1) =~ /\s/);
+   Mutant:      		$end-- while ($end >= 0) && (substr($r->{$std}, $end - 1, 1) =~ /\s/);
+
+318. line 1214, in _run_once (1053-1223): 0 changed
+   Original:    		$end-- while ($end > 0) && (substr($r->{$std}, $end - 1, 1) =~ /\s/);
+   Mutant:      		$end-- while ($end > 1) && (substr($r->{$std}, $end - 1, 1) =~ /\s/);
+
+319. line 1214, in _run_once (1053-1223): 1 changed
+   Original:    		$end-- while ($end > 0) && (substr($r->{$std}, $end - 1, 1) =~ /\s/);
+   Mutant:      		$end-- while ($end > 0) && (substr($r->{$std}, $end - 0, 1) =~ /\s/);
+
+320. line 1214, in _run_once (1053-1223): 1 changed
+   Original:    		$end-- while ($end > 0) && (substr($r->{$std}, $end - 1, 1) =~ /\s/);
+   Mutant:      		$end-- while ($end > 0) && (substr($r->{$std}, $end - 1, 0) =~ /\s/);
+
+321. line 1214, in _run_once (1053-1223): deleted
+   Original:    		$end-- while ($end > 0) && (substr($r->{$std}, $end - 1, 1) =~ /\s/);
+   Mutant:      ;
+
+322. line 1215, in _run_once (1053-1223): deleted
+   Original:    		substr($r->{$std}, $end) = '';
+   Mutant:      ;
+
+323. line 1229, in _is_empty_dir (1224-1233): 0 changed
+   Original:    	opendir(my $dh, $path) or return 0;
+   Mutant:      	opendir(my $dh, $path) or return 1;
+
+324. line 1231, in _is_empty_dir (1224-1233): deleted
+   Original:    	closedir $dh;
+   Mutant:      ;
+
+325. line 1232, in _is_empty_dir (1224-1233): 0 changed
+   Original:    	return (scalar @entries == 0) ? 1 : 0;
+   Mutant:      	return (scalar @entries == 0) ? 1 : 1;
+
+326. line 1232, in _is_empty_dir (1224-1233): deleted
+   Original:    	return (scalar @entries == 0) ? 1 : 0;
+   Mutant:      ;
+
+327. line 1248, in _wrapped_cmd (1234-1285): 0 changed
+   Original:    			(($r->{threads} > 0) ? "--cpus-per-task=$r->{threads}" : ()),
+   Mutant:      			(($r->{threads} > 1) ? "--cpus-per-task=$r->{threads}" : ()),
+
+328. line 1261, in _wrapped_cmd (1234-1285): ne -> eq
+   Original:    				(($r->{'container_engine'} eq 'docker') && ($^O ne 'MSWin32')
+   Mutant:      				(($r->{'container_engine'} eq 'docker') && ($^O eq 'MSWin32')
+
+329. line 1262, in _wrapped_cmd (1234-1285): 0 changed
+   Original:    					? ('--user', $> . ':' . (split ' ', $))[0]) : ()),
+   Mutant:      					? ('--user', $> . ':' . (split ' ', $))[1]) : ()),
+
+330. line 1268, in _wrapped_cmd (1234-1285): > -> >=
+   Original:    				(($r->{threads} > 0) ? ('-e', 'SIMPLEFLOW_THREADS') : ()),
+   Mutant:      				(($r->{threads} >= 0) ? ('-e', 'SIMPLEFLOW_THREADS') : ()),
+
+331. line 1268, in _wrapped_cmd (1234-1285): 0 changed
+   Original:    				(($r->{threads} > 0) ? ('-e', 'SIMPLEFLOW_THREADS') : ()),
+   Mutant:      				(($r->{threads} > 1) ? ('-e', 'SIMPLEFLOW_THREADS') : ()),
+
+332. line 1306, in _command_signature (1286-1317): deleted
+   Original:    	push @parts, 'wrapped', $r->{'wrapped.cmd'};
+   Mutant:      ;
+
+333. line 1307, in _command_signature (1286-1317): '' -> 'x'
+   Original:    	if ($r->{'wrapped.cmd'} ne '') {
+   Mutant:      	if ($r->{'wrapped.cmd'} ne 'x') {
+
+334. line 1309, in _command_signature (1286-1317): eq -> ne
+   Original:    		my $own_words = (ref $cmd eq 'ARRAY') ? scalar @$cmd : 1;
+   Mutant:      		my $own_words = (ref $cmd ne 'ARRAY') ? scalar @$cmd : 1;
+
+335. line 1309, in _command_signature (1286-1317): 1 changed
+   Original:    		my $own_words = (ref $cmd eq 'ARRAY') ? scalar @$cmd : 1;
+   Mutant:      		my $own_words = (ref $cmd eq 'ARRAY') ? scalar @$cmd : 0;
+
+336. line 1310, in _command_signature (1286-1317): 0 changed
+   Original:    		my @layers = @{ $run_cmd }[0 .. $#$run_cmd - $own_words];
+   Mutant:      		my @layers = @{ $run_cmd }[1 .. $#$run_cmd - $own_words];
+
+337. line 1313, in _command_signature (1286-1317): > -> >=
+   Original:    	push @parts, 'threads', $r->{threads} if ($r->{threads} > 0) && ($r->{executor} ne 'slurm');
+   Mutant:      	push @parts, 'threads', $r->{threads} if ($r->{threads} >= 0) && ($r->{executor} ne 'slurm');
+
+338. line 1313, in _command_signature (1286-1317): 0 changed
+   Original:    	push @parts, 'threads', $r->{threads} if ($r->{threads} > 0) && ($r->{executor} ne 'slurm');
+   Mutant:      	push @parts, 'threads', $r->{threads} if ($r->{threads} > 1) && ($r->{executor} ne 'slurm');
+
+339. line 1313, in _command_signature (1286-1317): && -> ||
+   Original:    	push @parts, 'threads', $r->{threads} if ($r->{threads} > 0) && ($r->{executor} ne 'slurm');
+   Mutant:      	push @parts, 'threads', $r->{threads} if ($r->{threads} > 0) || ($r->{executor} ne 'slurm');
+
+340. line 1315, in _command_signature (1286-1317): if -> unless
+   Original:    	utf8::encode($joined) if utf8::is_utf8($joined); # md5_hex takes bytes
+   Mutant:      	utf8::encode($joined) unless utf8::is_utf8($joined); # md5_hex takes bytes
+
+341. line 1315, in _command_signature (1286-1317): deleted
+   Original:    	utf8::encode($joined) if utf8::is_utf8($joined); # md5_hex takes bytes
+   Mutant:      ;
+
+342. line 1331, in _read_signature (1327-1340): deleted
+   Original:    		die "\"$dir\" in " . getcwd() . ' is a symbolic link, which is not followed for the command records of "stale_cmd"; make it a directory'
+                			if -l $dir;
+   Mutant:      ;
+
+343. line 1334, in _read_signature (1327-1340): | -> &
+   Original:    	sysopen(my $fh, $file, Fcntl::O_RDONLY() | $O_NOFOLLOW) or return undef; # none on record
+   Mutant:      	sysopen(my $fh, $file, Fcntl::O_RDONLY() & $O_NOFOLLOW) or return undef; # none on record
+
+344. line 1336, in _read_signature (1327-1340): deleted
+   Original:    	close $fh;
+   Mutant:      ;
+
+345. line 1337, in _read_signature (1327-1340): deleted
+   Original:    	return undef if not defined $signature;
+   Mutant:      ;
+
+346. line 1354, in _write_signature (1341-1363): 0 changed
+   Original:    	my $partial = File::Temp->new(DIR => $dir, TEMPLATE => 'partial-XXXXXXXX', UNLINK => 0);
+   Mutant:      	my $partial = File::Temp->new(DIR => $dir, TEMPLATE => 'partial-XXXXXXXX', UNLINK => 1);
+
+347. line 1359, in _write_signature (1341-1363): deleted
+   Original:    		unlink $partial_name;
+   Mutant:      ;
+
+348. line 1360, in _write_signature (1341-1363): deleted
+   Original:    		die "cannot record the command for \"stale_cmd\" in \"$file\": $error";
+   Mutant:      ;
+
+349. line 1362, in _write_signature (1341-1363): deleted
+   Original:    	return;
+   Mutant:      ;
+
+350. line 1376, in _stderr_tail (1364-1395): 300 changed
+   Original:    my $STDERR_TAIL_WIDTH = 300;
+   Mutant:      my $STDERR_TAIL_WIDTH = 301;
+
+351. line 1381, in _stderr_tail (1364-1395): '' -> 'x'
+   Original:    		$text = '';
+   Mutant:      		$text = 'x';
+
+352. line 1381, in _stderr_tail (1364-1395): deleted
+   Original:    		$text = '';
+   Mutant:      ;
+
+353. line 1384, in _stderr_tail (1364-1395): > -> >=
+   Original:    			seek $fh, (($size > 65536) ? $size - 65536 : 0), 0;
+   Mutant:      			seek $fh, (($size >= 65536) ? $size - 65536 : 0), 0;
+
+354. line 1384, in _stderr_tail (1364-1395): 65536 changed
+   Original:    			seek $fh, (($size > 65536) ? $size - 65536 : 0), 0;
+   Mutant:      			seek $fh, (($size > 65537) ? $size - 65536 : 0), 0;
+
+355. line 1384, in _stderr_tail (1364-1395): - -> +
+   Original:    			seek $fh, (($size > 65536) ? $size - 65536 : 0), 0;
+   Mutant:      			seek $fh, (($size > 65536) ? $size + 65536 : 0), 0;
+
+356. line 1384, in _stderr_tail (1364-1395): 65536 changed
+   Original:    			seek $fh, (($size > 65536) ? $size - 65536 : 0), 0;
+   Mutant:      			seek $fh, (($size > 65536) ? $size - 65537 : 0), 0;
+
+357. line 1384, in _stderr_tail (1364-1395): 0 changed
+   Original:    			seek $fh, (($size > 65536) ? $size - 65536 : 0), 0;
+   Mutant:      			seek $fh, (($size > 65536) ? $size - 65536 : 0), 1;
+
+358. line 1384, in _stderr_tail (1364-1395): deleted
+   Original:    			seek $fh, (($size > 65536) ? $size - 65536 : 0), 0;
+   Mutant:      ;
+
+359. line 1386, in _stderr_tail (1364-1395): '' -> 'x'
+   Original:    			$text = <$fh> // '';
+   Mutant:      			$text = <$fh> // 'x';
+
+360. line 1387, in _stderr_tail (1364-1395): deleted
+   Original:    			close $fh;
+   Mutant:      ;
+
+361. line 1391, in _stderr_tail (1364-1395): > -> >=
+   Original:    	@lines = @lines[-$STDERR_TAIL_LINES .. -1] if scalar @lines > $STDERR_TAIL_LINES;
+   Mutant:      	@lines = @lines[-$STDERR_TAIL_LINES .. -1] if scalar @lines >= $STDERR_TAIL_LINES;
+
+362. line 1393, in _stderr_tail (1364-1395): > -> >=
+   Original:    		(length $_ > $STDERR_TAIL_WIDTH) ? substr($_, 0, $STDERR_TAIL_WIDTH) . '...' : $_
+   Mutant:      		(length $_ >= $STDERR_TAIL_WIDTH) ? substr($_, 0, $STDERR_TAIL_WIDTH) . '...' : $_
+
+363. line 1393, in _stderr_tail (1364-1395): 0 changed
+   Original:    		(length $_ > $STDERR_TAIL_WIDTH) ? substr($_, 0, $STDERR_TAIL_WIDTH) . '...' : $_
+   Mutant:      		(length $_ > $STDERR_TAIL_WIDTH) ? substr($_, 1, $STDERR_TAIL_WIDTH) . '...' : $_
+
+364. line 1412, in _why_failed (1396-1420): ne -> eq
+   Original:    		push @why, 'exited -1: it could not be launched' . (($launch_error ne '') ? " ($launch_error)" : '');
+   Mutant:      		push @why, 'exited -1: it could not be launched' . (($launch_error eq '') ? " ($launch_error)" : '');
+
+365. line 1412, in _why_failed (1396-1420): '' -> 'x'
+   Original:    		push @why, 'exited -1: it could not be launched' . (($launch_error ne '') ? " ($launch_error)" : '');
+   Mutant:      		push @why, 'exited -1: it could not be launched' . (($launch_error ne 'x') ? " ($launch_error)" : '');
+
+366. line 1412, in _why_failed (1396-1420): '' -> 'x'
+   Original:    		push @why, 'exited -1: it could not be launched' . (($launch_error ne '') ? " ($launch_error)" : '');
+   Mutant:      		push @why, 'exited -1: it could not be launched' . (($launch_error ne '') ? " ($launch_error)" : 'x');
+
+367. line 1412, in _why_failed (1396-1420): deleted
+   Original:    		push @why, 'exited -1: it could not be launched' . (($launch_error ne '') ? " ($launch_error)" : '');
+   Mutant:      ;
+
+368. line 1416, in _why_failed (1396-1420): > -> >=
+   Original:    	if (scalar @missing > 0) {
+   Mutant:      	if (scalar @missing >= 0) {
+
+369. line 1427, in task (1421-2022): deleted
+   Original:    	local $Devel::Confess::OLD_SIG{__DIE__}  = $Devel::Confess::OLD_SIG{__DIE__};
+   Mutant:      ;
+
+370. line 1428, in task (1421-2022): deleted
+   Original:    	local $Devel::Confess::OLD_SIG{__WARN__} = $Devel::Confess::OLD_SIG{__WARN__};
+   Mutant:      ;
+
+371. line 1429, in task (1421-2022): deleted
+   Original:    	local $Devel::Confess::OPTIONS{color}    = $Devel::Confess::OPTIONS{color};
+   Mutant:      ;
+
+372. line 1431, in task (1421-2022): 3 changed
+   Original:    	my $current_sub = (split(/::/,(caller(0))[3]))[-1];
+   Mutant:      	my $current_sub = (split(/::/,(caller(0))[4]))[-1];
+
+373. line 1436, in task (1421-2022): && -> ||
+   Original:    	if (@_ == 1 && ref $_[0] eq 'HASH') {
+   Mutant:      	if (@_ == 1 || ref $_[0] eq 'HASH') {
+
+374. line 1441, in task (1421-2022): deleted
+   Original:    		die "args to $current_sub must be a hash ref (e.g. $current_sub({ cmd => ... })) or a flat key/value list (e.g. $current_sub(cmd => ...)); got an odd-length list";
+   Mutant:      ;
+
+375. line 1450, in task (1421-2022): 0 changed
+   Original:    	if (scalar @undef_args > 0) {
+   Mutant:      	if (scalar @undef_args > 1) {
+
+376. line 1451, in task (1421-2022): deleted
+   Original:    		p @undef_args, output => 'STDERR';
+   Mutant:      ;
+
+377. line 1452, in task (1421-2022): deleted
+   Original:    		die 'the above args are necessary, but were not defined.';
+   Mutant:      ;
+
+378. line 1503, in task (1421-2022): deleted
+   Original:    		say STDERR "the above arguments are not recognized by $current_sub";
+   Mutant:      ;
+
+379. line 1504, in task (1421-2022): deleted
+   Original:    		p @defined_args, array_max => scalar @defined_args, output => 'STDERR';
+   Mutant:      ;
+
+380. line 1512, in task (1421-2022): deleted
+   Original:    		_dump_args(\%DEFAULTS);
+   Mutant:      ;
+
+381. line 1532, in task (1421-2022): deleted
+   Original:    			_dump_args($args);
+   Mutant:      ;
+
+382. line 1533, in task (1421-2022): deleted
+   Original:    			die "the \"$key\" given to $current_sub isn't actually a filehandle";
+   Mutant:      ;
+
+383. line 1535, in task (1421-2022): if -> unless
+   Original:    		_autoflush($args->{$key}) if defined $args->{$key};
+   Mutant:      		_autoflush($args->{$key}) unless defined $args->{$key};
+
+384. line 1535, in task (1421-2022): deleted
+   Original:    		_autoflush($args->{$key}) if defined $args->{$key};
+   Mutant:      ;
+
+385. line 1545, in task (1421-2022): deleted
+   Original:    		_dump_args($args);
+   Mutant:      ;
+
+386. line 1550, in task (1421-2022): deleted
+   Original:    			_dump_args($args);
+   Mutant:      ;
+
+387. line 1553, in task (1421-2022): 0 changed
+   Original:    		my @undefined_words = grep { not defined $args->{cmd}[$_] } 0 .. $#{ $args->{cmd} };
+   Mutant:      		my @undefined_words = grep { not defined $args->{cmd}[$_] } 1 .. $#{ $args->{cmd} };
+
+388. line 1555, in task (1421-2022): deleted
+   Original:    			_dump_args($args);
+   Mutant:      ;
+
+389. line 1559, in task (1421-2022): deleted
+   Original:    		_dump_args($args);
+   Mutant:      ;
+
+390. line 1576, in task (1421-2022): > -> >=
+   Original:    		if (($args->{timeout} > 0) && ($^O eq 'MSWin32')) {
+   Mutant:      		if (($args->{timeout} >= 0) && ($^O eq 'MSWin32')) {
+
+391. line 1576, in task (1421-2022): 0 changed
+   Original:    		if (($args->{timeout} > 0) && ($^O eq 'MSWin32')) {
+   Mutant:      		if (($args->{timeout} > 1) && ($^O eq 'MSWin32')) {
+
+392. line 1577, in task (1421-2022): deleted
+   Original:    			_dump_args($args);
+   Mutant:      ;
+
+393. line 1578, in task (1421-2022): deleted
+   Original:    			die '"timeout" is not supported on MSWin32: it needs fork() and POSIX process groups to kill the command';
+   Mutant:      ;
+
+394. line 1582, in task (1421-2022): deleted
+   Original:    		_dump_args($args);
+   Mutant:      ;
+
+395. line 1586, in task (1421-2022): deleted
+   Original:    		_dump_args($args);
+   Mutant:      ;
+
+396. line 1591, in task (1421-2022): deleted
+   Original:    			_dump_args($args);
+   Mutant:      ;
+
+397. line 1597, in task (1421-2022): deleted
+   Original:    			_dump_args($args);
+   Mutant:      ;
+
+398. line 1598, in task (1421-2022): deleted
+   Original:    			die '"env" must be a hash ref of variable names and values';
+   Mutant:      ;
+
+399. line 1602, in task (1421-2022): '' -> 'x'
+   Original:    		my @bad_names  = grep { ($_ eq '') || /[=\0]/ } sort keys %{ $args->{env} };
+   Mutant:      		my @bad_names  = grep { ($_ eq 'x') || /[=\0]/ } sort keys %{ $args->{env} };
+
+400. line 1605, in task (1421-2022): deleted
+   Original:    			_dump_args($args);
+   Mutant:      ;
+
+401. line 1613, in task (1421-2022): deleted
+   Original:    			_dump_args($args);
+   Mutant:      ;
+
+402. line 1619, in task (1421-2022): deleted
+   Original:    			_dump_args($args);
+   Mutant:      ;
+
+403. line 1627, in task (1421-2022): eq -> ne
+   Original:    				|| (($key eq 'wrapper') && (scalar @$list == 0))
+   Mutant:      				|| (($key ne 'wrapper') && (scalar @$list == 0))
+
+404. line 1631, in task (1421-2022): '' -> 'x'
+   Original:    				. (($key eq 'wrapper') ? ', at least one, the program that runs the command' : '');
+   Mutant:      				. (($key eq 'wrapper') ? ', at least one, the program that runs the command' : 'x');
+
+405. line 1647, in task (1421-2022): deleted
+   Original:    			_dump_args($args);
+   Mutant:      ;
+
+406. line 1674, in task (1421-2022): deleted
+   Original:    			_dump_args($args);
+   Mutant:      ;
+
+407. line 1748, in task (1421-2022): && -> ||
+   Original:    	my @missing_inputs = ((grep {not -f -r $_ } @input_files), (grep { not ((-d $_) && (-r $_)) } @input_dirs));
+   Mutant:      	my @missing_inputs = ((grep {not -f -r $_ } @input_files), (grep { not ((-d $_) || (-r $_)) } @input_dirs));
+
+408. line 1751, in task (1421-2022): deleted
+   Original:    			say STDERR 'this list of arguments:';
+   Mutant:      ;
+
+409. line 1752, in task (1421-2022): deleted
+   Original:    			_dump_args($args);
+   Mutant:      ;
+
+410. line 1754, in task (1421-2022): deleted
+   Original:    			p @missing_inputs, output => 'STDERR';
+   Mutant:      ;
+
+411. line 1764, in task (1421-2022): 0 changed
+   Original:    	$r{'exit'}      = 0;
+   Mutant:      	$r{'exit'}      = 1;
+
+412. line 1765, in task (1421-2022): 0 changed
+   Original:    	$r{signal}      = 0;
+   Mutant:      	$r{signal}      = 1;
+
+413. line 1768, in task (1421-2022): 0 changed
+   Original:    	$r{'timed.out'} = 0;
+   Mutant:      	$r{'timed.out'} = 1;
+
+414. line 1771, in task (1421-2022): 0 changed
+   Original:    	$r{'cpu.user'}   = 0;
+   Mutant:      	$r{'cpu.user'}   = 1;
+
+415. line 1772, in task (1421-2022): 0 changed
+   Original:    	$r{'cpu.system'} = 0;
+   Mutant:      	$r{'cpu.system'} = 1;
+
+416. line 1773, in task (1421-2022): 0 changed
+   Original:    	$r{'start.time'} = 0; # epoch seconds when the last attempt started; 0 = none did
+   Mutant:      	$r{'start.time'} = 1; # epoch seconds when the last attempt started; 0 = none did
+
+417. line 1776, in task (1421-2022): deleted
+   Original:    	$r{'will.do'} = 'yes';
+   Mutant:      ;
+
+418. line 1778, in task (1421-2022): > -> >=
+   Original:    	if (scalar @input_files > 0) {
+   Mutant:      	if (scalar @input_files >= 0) {
+
+419. line 1784, in task (1421-2022): deleted
+   Original:    	say $msg unless $r{quiet};
+   Mutant:      ;
+
+420. line 1785, in task (1421-2022): deleted
+   Original:    	say {$log_fh} "\@ $c[1] line $c[2] The command is:\n$cmd_string" if defined $log_fh;
+   Mutant:      ;
+
+421. line 1803, in task (1421-2022): > -> >=
+   Original:    	if (($r{stale}) && (scalar(@input_files) + scalar(@input_dirs) > 0) && (scalar @outputs > 0)) {
+   Mutant:      	if (($r{stale}) && (scalar(@input_files) + scalar(@input_dirs) >= 0) && (scalar @outputs > 0)) {
+
+422. line 1803, in task (1421-2022): > -> >=
+   Original:    	if (($r{stale}) && (scalar(@input_files) + scalar(@input_dirs) > 0) && (scalar @outputs > 0)) {
+   Mutant:      	if (($r{stale}) && (scalar(@input_files) + scalar(@input_dirs) > 0) && (scalar @outputs >= 0)) {
+
+423. line 1809, in task (1421-2022): > -> >=
+   Original:    				($newest_input > $oldest_output)
+   Mutant:      				($newest_input >= $oldest_output)
+
+424. line 1828, in task (1421-2022): > -> >=
+   Original:    	if (($r{'stale_cmd'}) && (scalar @outputs > 0)) {
+   Mutant:      	if (($r{'stale_cmd'}) && (scalar @outputs >= 0)) {
+
+425. line 1833, in task (1421-2022): > -> >=
+   Original:    	} elsif ((scalar @outputs > 0) && (-e _signature_file(@outputs))) {
+   Mutant:      	} elsif ((scalar @outputs >= 0) && (-e _signature_file(@outputs))) {
+
+426. line 1833, in task (1421-2022): && -> ||
+   Original:    	} elsif ((scalar @outputs > 0) && (-e _signature_file(@outputs))) {
+   Mutant:      	} elsif ((scalar @outputs > 0) || (-e _signature_file(@outputs))) {
+
+427. line 1847, in task (1421-2022): unless -> if
+   Original:    		say colored(['black on_green'], "\"$cmd_string\"\n") . ' has been done before' unless $r{quiet};
+   Mutant:      		say colored(['black on_green'], "\"$cmd_string\"\n") . ' has been done before' if $r{quiet};
+
+428. line 1847, in task (1421-2022): deleted
+   Original:    		say colored(['black on_green'], "\"$cmd_string\"\n") . ' has been done before' unless $r{quiet};
+   Mutant:      ;
+
+429. line 1848, in task (1421-2022): deleted
+   Original:    		$r{'output_file.size'} = { map {$_ => -s $_} @output_files };
+   Mutant:      ;
+
+430. line 1850, in task (1421-2022): && -> ||
+   Original:    			if $r{'stale_cmd'} && (defined $signature) && (not defined $recorded_signature) && (!$r{'dry_run'});
+   Mutant:      			if $r{'stale_cmd'} || (defined $signature) && (not defined $recorded_signature) && (!$r{'dry_run'});
+
+431. line 1866, in task (1421-2022): deleted
+   Original:    			say "\@ $c[1] line $c[2] in $r{dir} the command was going to be:";
+   Mutant:      ;
+
+432. line 1867, in task (1421-2022): deleted
+   Original:    			say colored(['red on_black'], "\"$cmd_string\"");
+   Mutant:      ;
+
+433. line 1868, in task (1421-2022): '' -> 'x'
+   Original:    			say "run as: $r{'wrapped.cmd'}" if $r{'wrapped.cmd'} ne '';
+   Mutant:      			say "run as: $r{'wrapped.cmd'}" if $r{'wrapped.cmd'} ne 'x';
+
+434. line 1869, in task (1421-2022): deleted
+   Original:    			say 'But this is a dry run';
+   Mutant:      ;
+
+435. line 1871, in task (1421-2022): > -> >=
+   Original:    		if (scalar @missing_inputs > 0) {
+   Mutant:      		if (scalar @missing_inputs >= 0) {
+
+436. line 1881, in task (1421-2022): deleted
+   Original:    		say '-------------' unless $r{quiet};
+   Mutant:      ;
+
+437. line 1890, in task (1421-2022): deleted
+   Original:    			p @protected, output => 'STDERR';
+   Mutant:      ;
+
+438. line 1899, in task (1421-2022): deleted
+   Original:    		close $fh;
+   Mutant:      ;
+
+439. line 1942, in task (1421-2022): '' -> 'x'
+   Original:    				my @streams = map { _canonical($_) } grep { $_ ne '' } $r{'stdout_file'}, $r{'stderr_file'};
+   Mutant:      				my @streams = map { _canonical($_) } grep { $_ ne 'x' } $r{'stdout_file'}, $r{'stderr_file'};
+
+440. line 1949, in task (1421-2022): 1 changed
+   Original:    			$moved{$_} = 1 foreach @moved_now;
+   Mutant:      			$moved{$_} = 0 foreach @moved_now;
+
+441. line 1951, in task (1421-2022): if -> unless
+   Original:    			if (scalar @moved_now > 0) {
+   Mutant:      			unless (scalar @moved_now > 0) {
+
+442. line 1951, in task (1421-2022): > -> >=
+   Original:    			if (scalar @moved_now > 0) {
+   Mutant:      			if (scalar @moved_now >= 0) {
+
+443. line 1951, in task (1421-2022): 0 changed
+   Original:    			if (scalar @moved_now > 0) {
+   Mutant:      			if (scalar @moved_now > 1) {
+
+444. line 1954, in task (1421-2022): deleted
+   Original:    				say STDERR $moved;
+   Mutant:      ;
+
+445. line 1955, in task (1421-2022): deleted
+   Original:    				say {$log_fh} $moved if defined $log_fh;
+   Mutant:      ;
+
+446. line 1961, in task (1421-2022): > -> >=
+   Original:    			. (($r{'retry_delay'} > 0) ? " in $r{'retry_delay'}s" : '');
+   Mutant:      			. (($r{'retry_delay'} >= 0) ? " in $r{'retry_delay'}s" : '');
+
+447. line 1961, in task (1421-2022): 0 changed
+   Original:    			. (($r{'retry_delay'} > 0) ? " in $r{'retry_delay'}s" : '');
+   Mutant:      			. (($r{'retry_delay'} > 1) ? " in $r{'retry_delay'}s" : '');
+
+448. line 1961, in task (1421-2022): '' -> 'x'
+   Original:    			. (($r{'retry_delay'} > 0) ? " in $r{'retry_delay'}s" : '');
+   Mutant:      			. (($r{'retry_delay'} > 0) ? " in $r{'retry_delay'}s" : 'x');
+
+449. line 1963, in task (1421-2022): deleted
+   Original:    		say {$log_fh} $retry if defined $log_fh;
+   Mutant:      ;
+
+450. line 1964, in task (1421-2022): > -> >=
+   Original:    		Time::HiRes::sleep($r{'retry_delay'}) if $r{'retry_delay'} > 0;
+   Mutant:      		Time::HiRes::sleep($r{'retry_delay'}) if $r{'retry_delay'} >= 0;
+
+451. line 1967, in task (1421-2022): 0 changed
+   Original:    	if (scalar @missing_outputs > 0) {
+   Mutant:      	if (scalar @missing_outputs > 1) {
+
+452. line 1969, in task (1421-2022): deleted
+   Original:    		say STDERR "this input to $current_sub:";
+   Mutant:      ;
+
+453. line 1970, in task (1421-2022): deleted
+   Original:    		p $clipped_args, output => 'STDERR';
+   Mutant:      ;
+
+454. line 1971, in task (1421-2022): deleted
+   Original:    		say {$log_fh} "this input to $current_sub:" if defined $log_fh;
+   Mutant:      ;
+
+455. line 1972, in task (1421-2022): 0 changed
+   Original:    		p($clipped_args, output => $log_fh, string_max => 0) if defined $log_fh;
+   Mutant:      		p($clipped_args, output => $log_fh, string_max => 1) if defined $log_fh;
+
+456. line 1972, in task (1421-2022): if -> unless
+   Original:    		p($clipped_args, output => $log_fh, string_max => 0) if defined $log_fh;
+   Mutant:      		p($clipped_args, output => $log_fh, string_max => 0) unless defined $log_fh;
+
+457. line 1972, in task (1421-2022): deleted
+   Original:    		p($clipped_args, output => $log_fh, string_max => 0) if defined $log_fh;
+   Mutant:      ;
+
+458. line 1973, in task (1421-2022): deleted
+   Original:    		say STDERR 'has these output files missing:';
+   Mutant:      ;
+
+459. line 1974, in task (1421-2022): deleted
+   Original:    		say {$log_fh} 'has these output files missing:' if defined $log_fh;
+   Mutant:      ;
+
+460. line 1975, in task (1421-2022): deleted
+   Original:    		p @missing_outputs, output => 'STDERR';
+   Mutant:      ;
+
+461. line 1976, in task (1421-2022): if -> unless
+   Original:    		p(@missing_outputs, output => $log_fh) if defined $log_fh;
+   Mutant:      		p(@missing_outputs, output => $log_fh) unless defined $log_fh;
+
+462. line 1976, in task (1421-2022): deleted
+   Original:    		p(@missing_outputs, output => $log_fh) if defined $log_fh;
+   Mutant:      ;
+
+463. line 1984, in task (1421-2022): deleted
+   Original:    		p @files_with_zero_size, output => 'STDERR';
+   Mutant:      ;
+
+464. line 1987, in task (1421-2022): && -> ||
+   Original:    	my @empty_dirs = grep { (-d $_) && _is_empty_dir($_) } @output_dirs;
+   Mutant:      	my @empty_dirs = grep { (-d $_) || _is_empty_dir($_) } @output_dirs;
+
+465. line 1989, in task (1421-2022): deleted
+   Original:    		p @empty_dirs, output => 'STDERR';
+   Mutant:      ;
+
+466. line 2014, in task (1421-2022): > -> >=
+   Original:    		. (($r{attempts} > 1) ? " (after $r{attempts} attempts)" : '')
+   Mutant:      		. (($r{attempts} >= 1) ? " (after $r{attempts} attempts)" : '')
+
+467. line 2014, in task (1421-2022): 1 changed
+   Original:    		. (($r{attempts} > 1) ? " (after $r{attempts} attempts)" : '')
+   Mutant:      		. (($r{attempts} > 0) ? " (after $r{attempts} attempts)" : '')
+
+468. line 2036, in parallel (2023-2193): deleted
+   Original:    	local $SIG{__WARN__} = $SIG{__WARN__};
+   Mutant:      ;
+
+469. line 2037, in parallel (2023-2193): deleted
+   Original:    	local $Devel::Confess::OLD_SIG{__DIE__}  = $Devel::Confess::OLD_SIG{__DIE__};
+   Mutant:      ;
+
+470. line 2038, in parallel (2023-2193): deleted
+   Original:    	local $Devel::Confess::OLD_SIG{__WARN__} = $Devel::Confess::OLD_SIG{__WARN__};
+   Mutant:      ;
+
+471. line 2039, in parallel (2023-2193): deleted
+   Original:    	local $Devel::Confess::OPTIONS{color}    = $Devel::Confess::OPTIONS{color};
+   Mutant:      ;
+
+472. line 2040, in parallel (2023-2193): deleted
+   Original:    	_confess_here();
+   Mutant:      ;
+
+473. line 2064, in parallel (2023-2193): > -> >=
+   Original:    	if (($opt{jobs} > 1) && ($^O eq 'MSWin32')) {
+   Mutant:      	if (($opt{jobs} >= 1) && ($^O eq 'MSWin32')) {
+
+474. line 2064, in parallel (2023-2193): 1 changed
+   Original:    	if (($opt{jobs} > 1) && ($^O eq 'MSWin32')) {
+   Mutant:      	if (($opt{jobs} > 0) && ($^O eq 'MSWin32')) {
+
+475. line 2065, in parallel (2023-2193): deleted
+   Original:    		die '"jobs" above 1 is not supported on MSWin32: it needs a real fork(), and perl emulates one there with threads';
+   Mutant:      ;
+
+476. line 2071, in parallel (2023-2193): 1 changed
+   Original:    	if ($opt{jobs} == 1) { # one at a time, here, with nothing to fork
+   Mutant:      	if ($opt{jobs} == 0) { # one at a time, here, with nothing to fork
+
+477. line 2075, in parallel (2023-2193): deleted
+   Original:    				$records[$i] = $record;
+   Mutant:      ;
+
+478. line 2081, in parallel (2023-2193): deleted
+   Original:    		return @records if scalar @failures == 0;
+   Mutant:      ;
+
+479. line 2088, in parallel (2023-2193): deleted
+   Original:    	_flush($_) foreach values %handles;
+   Mutant:      ;
+
+480. line 2116, in parallel (2023-2193): //= -> =
+   Original:    			$interrupted //= $signal;
+   Mutant:      			$interrupted = $signal;
+
+481. line 2131, in parallel (2023-2193): deleted
+   Original:    					POSIX::sigprocmask(POSIX::SIG_SETMASK(), $caller_mask);
+   Mutant:      ;
+
+482. line 2132, in parallel (2023-2193): deleted
+   Original:    					die "fork() failed, so parallel() cannot start task $i: $error";
+   Mutant:      ;
+
+483. line 2141, in parallel (2023-2193): deleted
+   Original:    						$SIG{$_} = $caller_sig{$_} // 'DEFAULT' foreach @interrupts;
+   Mutant:      ;
+
+484. line 2142, in parallel (2023-2193): deleted
+   Original:    						local $REPORT_LOCK = $report_lock->filename;
+   Mutant:      ;
+
+485. line 2146, in parallel (2023-2193): '' -> 'x'
+   Original:    						Storable::nstore({ record => $record, error => (defined $record) ? '' : $error }, $result->filename);
+   Mutant:      						Storable::nstore({ record => $record, error => (defined $record) ? 'x' : $error }, $result->filename);
+
+486. line 2147, in parallel (2023-2193): deleted
+   Original:    						_flush($_) foreach values %handles;
+   Mutant:      ;
+
+487. line 2148, in parallel (2023-2193): 1 changed
+   Original:    						1;
+   Mutant:      						0;
+
+488. line 2148, in parallel (2023-2193): deleted
+   Original:    						1;
+   Mutant:      ;
+
+489. line 2149, in parallel (2023-2193): or -> and
+   Original:    					} or eval { print STDERR "parallel() could not return the record of task $i: $@" };
+   Mutant:      					} and eval { print STDERR "parallel() could not return the record of task $i: $@" };
+
+490. line 2152, in parallel (2023-2193): 0 changed
+   Original:    					POSIX::_exit(0);
+   Mutant:      					POSIX::_exit(1);
+
+491. line 2174, in parallel (2023-2193): 0.02 changed
+   Original:    				Time::HiRes::sleep(0.02);
+   Mutant:      				Time::HiRes::sleep(1.02);
+
+492. line 2174, in parallel (2023-2193): deleted
+   Original:    				Time::HiRes::sleep(0.02);
+   Mutant:      ;
+
+493. line 2175, in parallel (2023-2193): deleted
+   Original:    				next;
+   Mutant:      ;
+
+494. line 2182, in parallel (2023-2193): '' -> 'x'
+   Original:    				} elsif ((defined $got) && ($got->{error} ne '')) {
+   Mutant:      				} elsif ((defined $got) && ($got->{error} ne 'x')) {
+
+495. line 2196, in _parallel_failure (2194-2204): 0 changed
+   Original:    	my @sorted = sort { $a->[0] <=> $b->[0] } @$failures;
+   Mutant:      	my @sorted = sort { $a->[1] <=> $b->[0] } @$failures;
+
+496. line 2196, in _parallel_failure (2194-2204): <=> -> cmp
+   Original:    	my @sorted = sort { $a->[0] <=> $b->[0] } @$failures;
+   Mutant:      	my @sorted = sort { $a->[0] cmp $b->[0] } @$failures;
+
+497. line 2196, in _parallel_failure (2194-2204): 0 changed
+   Original:    	my @sorted = sort { $a->[0] <=> $b->[0] } @$failures;
+   Mutant:      	my @sorted = sort { $a->[0] <=> $b->[1] } @$failures;
+
+498. line 2198, in _parallel_failure (2194-2204): '' -> 'x'
+   Original:    		. join('', map {
+   Mutant:      		. join('x', map {
+
+499. line 2201, in _parallel_failure (2194-2204): if -> unless
+   Original:    			$cmd = join(' ', @$cmd) if ref $cmd eq 'ARRAY';
+   Mutant:      			$cmd = join(' ', @$cmd) unless ref $cmd eq 'ARRAY';
+
+500. line 2201, in _parallel_failure (2194-2204): eq -> ne
+   Original:    			$cmd = join(' ', @$cmd) if ref $cmd eq 'ARRAY';
+   Mutant:      			$cmd = join(' ', @$cmd) if ref $cmd ne 'ARRAY';
+
+501. line 2201, in _parallel_failure (2194-2204): deleted
+   Original:    			$cmd = join(' ', @$cmd) if ref $cmd eq 'ARRAY';
+   Mutant:      ;
+
+502. line 2202, in _parallel_failure (2194-2204): // -> &&
+   Original:    			"task $i (" . ($cmd // 'no cmd') . "): $error" . (($error =~ /\n\z/) ? '' : "\n")
+   Mutant:      			"task $i (" . ($cmd && 'no cmd') . "): $error" . (($error =~ /\n\z/) ? '' : "\n")
+
+503. line 2202, in _parallel_failure (2194-2204): =~ -> !~
+   Original:    			"task $i (" . ($cmd // 'no cmd') . "): $error" . (($error =~ /\n\z/) ? '' : "\n")
+   Mutant:      			"task $i (" . ($cmd // 'no cmd') . "): $error" . (($error !~ /\n\z/) ? '' : "\n")
+
+504. line 2202, in _parallel_failure (2194-2204): '' -> 'x'
+   Original:    			"task $i (" . ($cmd // 'no cmd') . "): $error" . (($error =~ /\n\z/) ? '' : "\n")
+   Mutant:      			"task $i (" . ($cmd // 'no cmd') . "): $error" . (($error =~ /\n\z/) ? 'x' : "\n")
+
+505. line 2215, in report (2205-2366): deleted
+   Original:    	local $SIG{__WARN__} = $SIG{__WARN__};
+   Mutant:      ;
+
+506. line 2216, in report (2205-2366): deleted
+   Original:    	local $Devel::Confess::OLD_SIG{__DIE__}  = $Devel::Confess::OLD_SIG{__DIE__};
+   Mutant:      ;
+
+507. line 2217, in report (2205-2366): deleted
+   Original:    	local $Devel::Confess::OLD_SIG{__WARN__} = $Devel::Confess::OLD_SIG{__WARN__};
+   Mutant:      ;
+
+508. line 2218, in report (2205-2366): deleted
+   Original:    	local $Devel::Confess::OPTIONS{color}    = $Devel::Confess::OPTIONS{color};
+   Mutant:      ;
+
+509. line 2219, in report (2205-2366): deleted
+   Original:    	_confess_here();
+   Mutant:      ;
+
+510. line 2250, in report (2205-2366): || -> &&
+   Original:    		if ((not defined $task) || (ref $task ne 'HASH')) {
+   Mutant:      		if ((not defined $task) && (ref $task ne 'HASH')) {
+
+511. line 2252, in report (2205-2366): deleted
+   Original:    			$why =~ s/ at \S+ line \d+.*//s;
+   Mutant:      ;
+
+512. line 2259, in report (2205-2366): deleted
+   Original:    	close $in;
+   Mutant:      ;
+
+513. line 2264, in report (2205-2366): '' -> 'x'
+   Original:    		$task->{_status} = $label{ $task->{'will.do'} // '' } // ($task->{'will.do'} // 'unknown');
+   Mutant:      		$task->{_status} = $label{ $task->{'will.do'} // 'x' } // ($task->{'will.do'} // 'unknown');
+
+514. line 2279, in report (2205-2366): 0 changed
+   Original:    	my @ran = grep { ($_->{'start.time'} // 0) > 0 } @tasks;
+   Mutant:      	my @ran = grep { ($_->{'start.time'} // 0) > 1 } @tasks;
+
+515. line 2280, in report (2205-2366): 0 changed
+   Original:    	my $first = min(map { $_->{'start.time'} } @ran) // 0;
+   Mutant:      	my $first = min(map { $_->{'start.time'} } @ran) // 1;
+
+516. line 2281, in report (2205-2366): 0 changed
+   Original:    	my $last  = max(map { $_->{'start.time'} + ($_->{duration} // 0) } @ran) // 0;
+   Mutant:      	my $last  = max(map { $_->{'start.time'} + ($_->{duration} // 1) } @ran) // 0;
+
+517. line 2281, in report (2205-2366): 0 changed
+   Original:    	my $last  = max(map { $_->{'start.time'} + ($_->{duration} // 0) } @ran) // 0;
+   Mutant:      	my $last  = max(map { $_->{'start.time'} + ($_->{duration} // 0) } @ran) // 1;
+
+518. line 2282, in report (2205-2366): > -> >=
+   Original:    	my $span  = ($last > $first) ? ($last - $first) : 1;
+   Mutant:      	my $span  = ($last >= $first) ? ($last - $first) : 1;
+
+519. line 2282, in report (2205-2366): 1 changed
+   Original:    	my $span  = ($last > $first) ? ($last - $first) : 1;
+   Mutant:      	my $span  = ($last > $first) ? ($last - $first) : 0;
+
+520. line 2286, in report (2205-2366): '' -> 'x'
+   Original:    		my $cmd = $t->{cmd} // '';
+   Mutant:      		my $cmd = $t->{cmd} // 'x';
+
+521. line 2287, in report (2205-2366): 0 changed
+   Original:    		my $started = (($t->{'start.time'} // 0) > 0)
+   Mutant:      		my $started = (($t->{'start.time'} // 0) > 1)
+
+522. line 2288, in report (2205-2366): '' -> 'x'
+   Original:    			? POSIX::strftime('%Y-%m-%d %H:%M:%S', localtime int $t->{'start.time'}) : '';
+   Mutant:      			? POSIX::strftime('%Y-%m-%d %H:%M:%S', localtime int $t->{'start.time'}) : 'x';
+
+523. line 2290, in report (2205-2366): 0 changed
+   Original:    		if (($t->{'start.time'} // 0) > 0) {
+   Mutant:      		if (($t->{'start.time'} // 0) > 1) {
+
+524. line 2295, in report (2205-2366): 0.5 changed
+   Original:    			my $width = sprintf '%.2f', max(0.5, 100 * ($t->{duration} // 0) / $span);
+   Mutant:      			my $width = sprintf '%.2f', max(1.5, 100 * ($t->{duration} // 0) / $span);
+
+525. line 2295, in report (2205-2366): // -> &&
+   Original:    			my $width = sprintf '%.2f', max(0.5, 100 * ($t->{duration} // 0) / $span);
+   Mutant:      			my $width = sprintf '%.2f', max(0.5, 100 * ($t->{duration} && 0) / $span);
+
+526. line 2295, in report (2205-2366): 0 changed
+   Original:    			my $width = sprintf '%.2f', max(0.5, 100 * ($t->{duration} // 0) / $span);
+   Mutant:      			my $width = sprintf '%.2f', max(0.5, 100 * ($t->{duration} // 1) / $span);
+
+527. line 2296, in report (2205-2366): 100 changed
+   Original:    			my $left  = sprintf '%.2f', min(100 - $width, 100 * ($t->{'start.time'} - $first) / $span);
+   Mutant:      			my $left  = sprintf '%.2f', min(100 - $width, 101 * ($t->{'start.time'} - $first) / $span);
+
+528. line 2296, in report (2205-2366): * -> +
+   Original:    			my $left  = sprintf '%.2f', min(100 - $width, 100 * ($t->{'start.time'} - $first) / $span);
+   Mutant:      			my $left  = sprintf '%.2f', min(100 - $width, 100 + ($t->{'start.time'} - $first) / $span);
+
+529. line 2296, in report (2205-2366): - -> +
+   Original:    			my $left  = sprintf '%.2f', min(100 - $width, 100 * ($t->{'start.time'} - $first) / $span);
+   Mutant:      			my $left  = sprintf '%.2f', min(100 - $width, 100 * ($t->{'start.time'} + $first) / $span);
+
+530. line 2296, in report (2205-2366): / -> *
+   Original:    			my $left  = sprintf '%.2f', min(100 - $width, 100 * ($t->{'start.time'} - $first) / $span);
+   Mutant:      			my $left  = sprintf '%.2f', min(100 - $width, 100 * ($t->{'start.time'} - $first) * $span);
+
+531. line 2300, in report (2205-2366): 0 changed
+   Original:    		my $cpu = sprintf '%.2f', ($t->{'cpu.user'} // 0) + ($t->{'cpu.system'} // 0);
+   Mutant:      		my $cpu = sprintf '%.2f', ($t->{'cpu.user'} // 1) + ($t->{'cpu.system'} // 0);
+
+532. line 2300, in report (2205-2366): + -> -
+   Original:    		my $cpu = sprintf '%.2f', ($t->{'cpu.user'} // 0) + ($t->{'cpu.system'} // 0);
+   Mutant:      		my $cpu = sprintf '%.2f', ($t->{'cpu.user'} // 0) - ($t->{'cpu.system'} // 0);
+
+533. line 2300, in report (2205-2366): 0 changed
+   Original:    		my $cpu = sprintf '%.2f', ($t->{'cpu.user'} // 0) + ($t->{'cpu.system'} // 0);
+   Mutant:      		my $cpu = sprintf '%.2f', ($t->{'cpu.user'} // 0) + ($t->{'cpu.system'} // 1);
+
+534. line 2302, in report (2205-2366): '' -> 'x'
+   Original:    			. join('', map { "<td>$_</td>" }
+   Mutant:      			. join('x', map { "<td>$_</td>" }
+
+535. line 2303, in report (2205-2366): + -> -
+   Original:    				$i + 1,
+   Mutant:      				$i - 1,
+
+536. line 2303, in report (2205-2366): 1 changed
+   Original:    				$i + 1,
+   Mutant:      				$i + 0,
+
+537. line 2306, in report (2205-2366): '' -> 'x'
+   Original:    					. ((($t->{note} // '') ne '') ? '<div class="note">' . _html($t->{note}) . '</div>' : ''),
+   Mutant:      					. ((($t->{note} // 'x') ne '') ? '<div class="note">' . _html($t->{note}) . '</div>' : ''),
+
+538. line 2306, in report (2205-2366): '' -> 'x'
+   Original:    					. ((($t->{note} // '') ne '') ? '<div class="note">' . _html($t->{note}) . '</div>' : ''),
+   Mutant:      					. ((($t->{note} // '') ne 'x') ? '<div class="note">' . _html($t->{note}) . '</div>' : ''),
+
+539. line 2306, in report (2205-2366): '' -> 'x'
+   Original:    					. ((($t->{note} // '') ne '') ? '<div class="note">' . _html($t->{note}) . '</div>' : ''),
+   Mutant:      					. ((($t->{note} // '') ne '') ? '<div class="note">' . _html($t->{note}) . '</div>' : 'x'),
+
+540. line 2308, in report (2205-2366): 0 changed
+   Original:    				sprintf('%.3f', $t->{duration} // 0),
+   Mutant:      				sprintf('%.3f', $t->{duration} // 1),
+
+541. line 2310, in report (2205-2366): // -> &&
+   Original:    				_html($t->{'exit'} // ''),
+   Mutant:      				_html($t->{'exit'} && ''),
+
+542. line 2310, in report (2205-2366): '' -> 'x'
+   Original:    				_html($t->{'exit'} // ''),
+   Mutant:      				_html($t->{'exit'} // 'x'),
+
+543. line 2311, in report (2205-2366): // -> &&
+   Original:    				_html($t->{signal} // ''),
+   Mutant:      				_html($t->{signal} && ''),
+
+544. line 2311, in report (2205-2366): '' -> 'x'
+   Original:    				_html($t->{signal} // ''),
+   Mutant:      				_html($t->{signal} // 'x'),
+
+545. line 2312, in report (2205-2366): // -> &&
+   Original:    				_html($t->{attempts} // ''),
+   Mutant:      				_html($t->{attempts} && ''),
+
+546. line 2312, in report (2205-2366): '' -> 'x'
+   Original:    				_html($t->{attempts} // ''),
+   Mutant:      				_html($t->{attempts} // 'x'),
+
+547. line 2313, in report (2205-2366): '' -> 'x'
+   Original:    				_html(($t->{'source.file'} // '') . ':' . ($t->{'source.line'} // '')),
+   Mutant:      				_html(($t->{'source.file'} // 'x') . ':' . ($t->{'source.line'} // '')),
+
+548. line 2313, in report (2205-2366): '' -> 'x'
+   Original:    				_html(($t->{'source.file'} // '') . ':' . ($t->{'source.line'} // '')),
+   Mutant:      				_html(($t->{'source.file'} // '') . ':' . ($t->{'source.line'} // 'x')),
+
+549. line 2388, in _write_utf8 (2367-2417): '' -> 'x'
+   Original:    		$dir = File::Spec->curdir if $dir eq '';
+   Mutant:      		$dir = File::Spec->curdir if $dir eq 'x';
+
+550. line 2388, in _write_utf8 (2367-2417): deleted
+   Original:    		$dir = File::Spec->curdir if $dir eq '';
+   Mutant:      ;
+
+551. line 2393, in _write_utf8 (2367-2417): last -> next
+   Original:    			last;
+   Mutant:      			next;
+
+552. line 2396, in _write_utf8 (2367-2417): 0 changed
+   Original:    		my $mode = (-e $file) ? ((stat _)[2] & 07777) : (0666 & ~(umask() // 0)); # umask is undef where unimplemented
+   Mutant:      		my $mode = (-e $file) ? ((stat _)[2] & 07777) : (0666 & ~(umask() // 1)); # umask is undef where unimplemented
+
+553. line 2397, in _write_utf8 (2367-2417): deleted
+   Original:    		binmode $fh;
+   Mutant:      ;
+
+554. line 2399, in _write_utf8 (2367-2417): deleted
+   Original:    			$error = "cannot write the $noun \"$file\": $!";
+   Mutant:      ;
+
+555. line 2400, in _write_utf8 (2367-2417): last -> next
+   Original:    			last;
+   Mutant:      			next;
+
+556. line 2400, in _write_utf8 (2367-2417): deleted
+   Original:    			last;
+   Mutant:      ;
+
+557. line 2404, in _write_utf8 (2367-2417): last -> next
+   Original:    		last if defined $error;
+   Mutant:      		next if defined $error;
+
+558. line 2407, in _write_utf8 (2367-2417): deleted
+   Original:    			$partial[$k] = undef;
+   Mutant:      ;
+
+559. line 2409, in _write_utf8 (2367-2417): deleted
+   Original:    			$error = "cannot write the $noun \"$file\": $!";
+   Mutant:      ;
+
+560. line 2416, in _write_utf8 (2367-2417): deleted
+   Original:    	return;
+   Mutant:      ;
+
+561. line 2441, in _flow_svg (2418-2594): 240 changed
+   Original:    	box_w  => 240, box_h => 44, # a task's box
+   Mutant:      	box_w  => 241, box_h => 44, # a task's box
+
+562. line 2441, in _flow_svg (2418-2594): 44 changed
+   Original:    	box_w  => 240, box_h => 44, # a task's box
+   Mutant:      	box_w  => 240, box_h => 45, # a task's box
+
+563. line 2442, in _flow_svg (2418-2594): 56 changed
+   Original:    	gap_x  => 56,  gap_y => 14, # between columns, and between boxes in one
+   Mutant:      	gap_x  => 57,  gap_y => 14, # between columns, and between boxes in one
+
+564. line 2442, in _flow_svg (2418-2594): 14 changed
+   Original:    	gap_x  => 56,  gap_y => 14, # between columns, and between boxes in one
+   Mutant:      	gap_x  => 56,  gap_y => 15, # between columns, and between boxes in one
+
+565. line 2445, in _flow_svg (2418-2594): 4 changed
+   Original:    	sweeps => 4,                # ordering passes, alternately forwards and back; more rarely helps
+   Mutant:      	sweeps => 5,                # ordering passes, alternately forwards and back; more rarely helps
+
+566. line 2457, in _flow_svg (2418-2594): 1 changed
+   Original:    	my @succs = map { [] } 1 .. $n;
+   Mutant:      	my @succs = map { [] } 0 .. $n;
+
+567. line 2458, in _flow_svg (2418-2594): - -> +
+   Original:    	foreach my $j (0 .. $n - 1) {
+   Mutant:      	foreach my $j (0 .. $n + 1) {
+
+568. line 2458, in _flow_svg (2418-2594): 1 changed
+   Original:    	foreach my $j (0 .. $n - 1) {
+   Mutant:      	foreach my $j (0 .. $n - 0) {
+
+569. line 2465, in _flow_svg (2418-2594): ++ -> --
+   Original:    			next if $seen{ $keys[0] }++;
+   Mutant:      			next if $seen{ $keys[0] }--;
+
+570. line 2467, in _flow_svg (2418-2594): next -> last
+   Original:    			next if not defined $i;
+   Mutant:      			last if not defined $i;
+
+571. line 2469, in _flow_svg (2418-2594): 1 changed
+   Original:    			$from{$i} = 1;
+   Mutant:      			$from{$i} = 0;
+
+572. line 2471, in _flow_svg (2418-2594): <=> -> cmp
+   Original:    		$preds[$j] = [sort { $a <=> $b } keys %from];
+   Mutant:      		$preds[$j] = [sort { $a cmp $b } keys %from];
+
+573. line 2472, in _flow_svg (2418-2594): deleted
+   Original:    		push @{ $succs[$_] }, $j foreach @{ $preds[$j] };
+   Mutant:      ;
+
+574. line 2480, in _flow_svg (2418-2594): 0 changed
+   Original:    	my $depth = max(0, @layer); # the last column
+   Mutant:      	my $depth = max(1, @layer); # the last column
+
+575. line 2486, in _flow_svg (2418-2594): 1 changed
+   Original:    	my @up   = map { [] } 1 .. $n;
+   Mutant:      	my @up   = map { [] } 0 .. $n;
+
+576. line 2487, in _flow_svg (2418-2594): 1 changed
+   Original:    	my @down = map { [] } 1 .. $n;
+   Mutant:      	my @down = map { [] } 0 .. $n;
+
+577. line 2488, in _flow_svg (2418-2594): 0 changed
+   Original:    	foreach my $edge (sort { ($a->[0] <=> $b->[0]) || ($a->[1] <=> $b->[1]) } map { [split / /] } keys %files) {
+   Mutant:      	foreach my $edge (sort { ($a->[1] <=> $b->[0]) || ($a->[1] <=> $b->[1]) } map { [split / /] } keys %files) {
+
+578. line 2488, in _flow_svg (2418-2594): <=> -> cmp
+   Original:    	foreach my $edge (sort { ($a->[0] <=> $b->[0]) || ($a->[1] <=> $b->[1]) } map { [split / /] } keys %files) {
+   Mutant:      	foreach my $edge (sort { ($a->[0] cmp $b->[0]) || ($a->[1] <=> $b->[1]) } map { [split / /] } keys %files) {
+
+579. line 2488, in _flow_svg (2418-2594): 0 changed
+   Original:    	foreach my $edge (sort { ($a->[0] <=> $b->[0]) || ($a->[1] <=> $b->[1]) } map { [split / /] } keys %files) {
+   Mutant:      	foreach my $edge (sort { ($a->[0] <=> $b->[1]) || ($a->[1] <=> $b->[1]) } map { [split / /] } keys %files) {
+
+580. line 2488, in _flow_svg (2418-2594): || -> &&
+   Original:    	foreach my $edge (sort { ($a->[0] <=> $b->[0]) || ($a->[1] <=> $b->[1]) } map { [split / /] } keys %files) {
+   Mutant:      	foreach my $edge (sort { ($a->[0] <=> $b->[0]) && ($a->[1] <=> $b->[1]) } map { [split / /] } keys %files) {
+
+581. line 2488, in _flow_svg (2418-2594): 1 changed
+   Original:    	foreach my $edge (sort { ($a->[0] <=> $b->[0]) || ($a->[1] <=> $b->[1]) } map { [split / /] } keys %files) {
+   Mutant:      	foreach my $edge (sort { ($a->[0] <=> $b->[0]) || ($a->[0] <=> $b->[1]) } map { [split / /] } keys %files) {
+
+582. line 2488, in _flow_svg (2418-2594): <=> -> cmp
+   Original:    	foreach my $edge (sort { ($a->[0] <=> $b->[0]) || ($a->[1] <=> $b->[1]) } map { [split / /] } keys %files) {
+   Mutant:      	foreach my $edge (sort { ($a->[0] <=> $b->[0]) || ($a->[1] cmp $b->[1]) } map { [split / /] } keys %files) {
+
+583. line 2488, in _flow_svg (2418-2594): 1 changed
+   Original:    	foreach my $edge (sort { ($a->[0] <=> $b->[0]) || ($a->[1] <=> $b->[1]) } map { [split / /] } keys %files) {
+   Mutant:      	foreach my $edge (sort { ($a->[0] <=> $b->[0]) || ($a->[1] <=> $b->[0]) } map { [split / /] } keys %files) {
+
+584. line 2491, in _flow_svg (2418-2594): + -> -
+   Original:    		foreach my $c ($layer[$i] + 1 .. $layer[$j] - 1) {
+   Mutant:      		foreach my $c ($layer[$i] - 1 .. $layer[$j] - 1) {
+
+585. line 2491, in _flow_svg (2418-2594): - -> +
+   Original:    		foreach my $c ($layer[$i] + 1 .. $layer[$j] - 1) {
+   Mutant:      		foreach my $c ($layer[$i] + 1 .. $layer[$j] + 1) {
+
+586. line 2491, in _flow_svg (2418-2594): 1 changed
+   Original:    		foreach my $c ($layer[$i] + 1 .. $layer[$j] - 1) {
+   Mutant:      		foreach my $c ($layer[$i] + 1 .. $layer[$j] - 0) {
+
+587. line 2496, in _flow_svg (2418-2594): 1 changed
+   Original:    		foreach my $k (1 .. $#path) {
+   Mutant:      		foreach my $k (0 .. $#path) {
+
+588. line 2497, in _flow_svg (2418-2594): 1 changed
+   Original:    			push @{ $up[ $path[$k] ] },       $path[$k - 1];
+   Mutant:      			push @{ $up[ $path[$k] ] },       $path[$k - 0];
+
+589. line 2497, in _flow_svg (2418-2594): deleted
+   Original:    			push @{ $up[ $path[$k] ] },       $path[$k - 1];
+   Mutant:      ;
+
+590. line 2498, in _flow_svg (2418-2594): 1 changed
+   Original:    			push @{ $down[ $path[$k - 1] ] }, $path[$k];
+   Mutant:      			push @{ $down[ $path[$k - 0] ] }, $path[$k];
+
+591. line 2498, in _flow_svg (2418-2594): deleted
+   Original:    			push @{ $down[ $path[$k - 1] ] }, $path[$k];
+   Mutant:      ;
+
+592. line 2508, in _flow_svg (2418-2594): 1 changed
+   Original:    	foreach my $sweep (1 .. $FLOW{sweeps}) {
+   Mutant:      	foreach my $sweep (0 .. $FLOW{sweeps}) {
+
+593. line 2509, in _flow_svg (2418-2594): 2 changed
+   Original:    		my $forward = $sweep % 2;
+   Mutant:      		my $forward = $sweep % 3;
+
+594. line 2510, in _flow_svg (2418-2594): 1 changed
+   Original:    		foreach my $c ($forward ? (1 .. $depth) : reverse(0 .. $depth - 1)) {
+   Mutant:      		foreach my $c ($forward ? (0 .. $depth) : reverse(0 .. $depth - 1)) {
+
+595. line 2510, in _flow_svg (2418-2594): 0 changed
+   Original:    		foreach my $c ($forward ? (1 .. $depth) : reverse(0 .. $depth - 1)) {
+   Mutant:      		foreach my $c ($forward ? (1 .. $depth) : reverse(1 .. $depth - 1)) {
+
+596. line 2510, in _flow_svg (2418-2594): - -> +
+   Original:    		foreach my $c ($forward ? (1 .. $depth) : reverse(0 .. $depth - 1)) {
+   Mutant:      		foreach my $c ($forward ? (1 .. $depth) : reverse(0 .. $depth + 1)) {
+
+597. line 2510, in _flow_svg (2418-2594): 1 changed
+   Original:    		foreach my $c ($forward ? (1 .. $depth) : reverse(0 .. $depth - 1)) {
+   Mutant:      		foreach my $c ($forward ? (1 .. $depth) : reverse(0 .. $depth - 0)) {
+
+598. line 2513, in _flow_svg (2418-2594): // -> &&
+   Original:    				my @near = @{ $forward ? ($up[$j] // []) : ($down[$j] // []) };
+   Mutant:      				my @near = @{ $forward ? ($up[$j] && []) : ($down[$j] // []) };
+
+599. line 2513, in _flow_svg (2418-2594): // -> &&
+   Original:    				my @near = @{ $forward ? ($up[$j] // []) : ($down[$j] // []) };
+   Mutant:      				my @near = @{ $forward ? ($up[$j] // []) : ($down[$j] && []) };
+
+600. line 2514, in _flow_svg (2418-2594): 0 changed
+   Original:    				$key{$j} = (scalar @near > 0) ? sum(map { $pos[$_] } @near) / scalar(@near) : $pos[$j];
+   Mutant:      				$key{$j} = (scalar @near > 1) ? sum(map { $pos[$_] } @near) / scalar(@near) : $pos[$j];
+
+601. line 2514, in _flow_svg (2418-2594): / -> *
+   Original:    				$key{$j} = (scalar @near > 0) ? sum(map { $pos[$_] } @near) / scalar(@near) : $pos[$j];
+   Mutant:      				$key{$j} = (scalar @near > 0) ? sum(map { $pos[$_] } @near) * scalar(@near) : $pos[$j];
+
+602. line 2516, in _flow_svg (2418-2594): <=> -> cmp
+   Original:    			$cols[$c] = [sort { ($key{$a} <=> $key{$b}) || ($pos[$a] <=> $pos[$b]) } @{ $cols[$c] }];
+   Mutant:      			$cols[$c] = [sort { ($key{$a} cmp $key{$b}) || ($pos[$a] <=> $pos[$b]) } @{ $cols[$c] }];
+
+603. line 2516, in _flow_svg (2418-2594): || -> &&
+   Original:    			$cols[$c] = [sort { ($key{$a} <=> $key{$b}) || ($pos[$a] <=> $pos[$b]) } @{ $cols[$c] }];
+   Mutant:      			$cols[$c] = [sort { ($key{$a} <=> $key{$b}) && ($pos[$a] <=> $pos[$b]) } @{ $cols[$c] }];
+
+604. line 2516, in _flow_svg (2418-2594): <=> -> cmp
+   Original:    			$cols[$c] = [sort { ($key{$a} <=> $key{$b}) || ($pos[$a] <=> $pos[$b]) } @{ $cols[$c] }];
+   Mutant:      			$cols[$c] = [sort { ($key{$a} <=> $key{$b}) || ($pos[$a] cmp $pos[$b]) } @{ $cols[$c] }];
+
+605. line 2516, in _flow_svg (2418-2594): deleted
+   Original:    			$cols[$c] = [sort { ($key{$a} <=> $key{$b}) || ($pos[$a] <=> $pos[$b]) } @{ $cols[$c] }];
+   Mutant:      ;
+
+606. line 2517, in _flow_svg (2418-2594): 0 changed
+   Original:    			$pos[ $cols[$c][$_] ] = $_ foreach 0 .. $#{ $cols[$c] };
+   Mutant:      			$pos[ $cols[$c][$_] ] = $_ foreach 1 .. $#{ $cols[$c] };
+
+607. line 2517, in _flow_svg (2418-2594): deleted
+   Original:    			$pos[ $cols[$c][$_] ] = $_ foreach 0 .. $#{ $cols[$c] };
+   Mutant:      ;
+
+608. line 2521, in _flow_svg (2418-2594): 0 changed
+   Original:    	my $columns = ($n > 0) ? $depth + 1 : 0; # an empty trace is a diagram of its margins
+   Mutant:      	my $columns = ($n > 1) ? $depth + 1 : 0; # an empty trace is a diagram of its margins
+
+609. line 2521, in _flow_svg (2418-2594): + -> -
+   Original:    	my $columns = ($n > 0) ? $depth + 1 : 0; # an empty trace is a diagram of its margins
+   Mutant:      	my $columns = ($n > 0) ? $depth - 1 : 0; # an empty trace is a diagram of its margins
+
+610. line 2521, in _flow_svg (2418-2594): 1 changed
+   Original:    	my $columns = ($n > 0) ? $depth + 1 : 0; # an empty trace is a diagram of its margins
+   Mutant:      	my $columns = ($n > 0) ? $depth + 0 : 0; # an empty trace is a diagram of its margins
+
+611. line 2522, in _flow_svg (2418-2594): + -> -
+   Original:    	my $width  = 2 * $FLOW{pad} + $columns * $FLOW{box_w} + max(0, $columns - 1) * $FLOW{gap_x};
+   Mutant:      	my $width  = 2 * $FLOW{pad} - $columns * $FLOW{box_w} + max(0, $columns - 1) * $FLOW{gap_x};
+
+612. line 2522, in _flow_svg (2418-2594): + -> -
+   Original:    	my $width  = 2 * $FLOW{pad} + $columns * $FLOW{box_w} + max(0, $columns - 1) * $FLOW{gap_x};
+   Mutant:      	my $width  = 2 * $FLOW{pad} + $columns * $FLOW{box_w} - max(0, $columns - 1) * $FLOW{gap_x};
+
+613. line 2522, in _flow_svg (2418-2594): 1 changed
+   Original:    	my $width  = 2 * $FLOW{pad} + $columns * $FLOW{box_w} + max(0, $columns - 1) * $FLOW{gap_x};
+   Mutant:      	my $width  = 2 * $FLOW{pad} + $columns * $FLOW{box_w} + max(0, $columns - 0) * $FLOW{gap_x};
+
+614. line 2523, in _flow_svg (2418-2594): + -> -
+   Original:    	my $height = 2 * $FLOW{pad} + $rows * $FLOW{box_h} + max(0, $rows - 1) * $FLOW{gap_y};
+   Mutant:      	my $height = 2 * $FLOW{pad} - $rows * $FLOW{box_h} + max(0, $rows - 1) * $FLOW{gap_y};
+
+615. line 2523, in _flow_svg (2418-2594): + -> -
+   Original:    	my $height = 2 * $FLOW{pad} + $rows * $FLOW{box_h} + max(0, $rows - 1) * $FLOW{gap_y};
+   Mutant:      	my $height = 2 * $FLOW{pad} + $rows * $FLOW{box_h} - max(0, $rows - 1) * $FLOW{gap_y};
+
+616. line 2523, in _flow_svg (2418-2594): 1 changed
+   Original:    	my $height = 2 * $FLOW{pad} + $rows * $FLOW{box_h} + max(0, $rows - 1) * $FLOW{gap_y};
+   Mutant:      	my $height = 2 * $FLOW{pad} + $rows * $FLOW{box_h} + max(0, $rows - 0) * $FLOW{gap_y};
+
+617. line 2526, in _flow_svg (2418-2594): - -> +
+   Original:    		my $center = ($rows - scalar @{ $cols[ $layer[$j] ] }) / 2; # a short column is centered
+   Mutant:      		my $center = ($rows + scalar @{ $cols[ $layer[$j] ] }) / 2; # a short column is centered
+
+618. line 2526, in _flow_svg (2418-2594): / -> *
+   Original:    		my $center = ($rows - scalar @{ $cols[ $layer[$j] ] }) / 2; # a short column is centered
+   Mutant:      		my $center = ($rows - scalar @{ $cols[ $layer[$j] ] }) * 2; # a short column is centered
+
+619. line 2526, in _flow_svg (2418-2594): 2 changed
+   Original:    		my $center = ($rows - scalar @{ $cols[ $layer[$j] ] }) / 2; # a short column is centered
+   Mutant:      		my $center = ($rows - scalar @{ $cols[ $layer[$j] ] }) / 3; # a short column is centered
+
+620. line 2527, in _flow_svg (2418-2594): * -> +
+   Original:    		$x[$j] = $FLOW{pad} + $layer[$j] * ($FLOW{box_w} + $FLOW{gap_x});
+   Mutant:      		$x[$j] = $FLOW{pad} + $layer[$j] + ($FLOW{box_w} + $FLOW{gap_x});
+
+621. line 2527, in _flow_svg (2418-2594): + -> -
+   Original:    		$x[$j] = $FLOW{pad} + $layer[$j] * ($FLOW{box_w} + $FLOW{gap_x});
+   Mutant:      		$x[$j] = $FLOW{pad} + $layer[$j] * ($FLOW{box_w} - $FLOW{gap_x});
+
+622. line 2528, in _flow_svg (2418-2594): * -> +
+   Original:    		$y[$j] = $FLOW{pad} + ($center + $pos[$j]) * ($FLOW{box_h} + $FLOW{gap_y});
+   Mutant:      		$y[$j] = $FLOW{pad} + ($center + $pos[$j]) + ($FLOW{box_h} + $FLOW{gap_y});
+
+623. line 2528, in _flow_svg (2418-2594): + -> -
+   Original:    		$y[$j] = $FLOW{pad} + ($center + $pos[$j]) * ($FLOW{box_h} + $FLOW{gap_y});
+   Mutant:      		$y[$j] = $FLOW{pad} + ($center + $pos[$j]) * ($FLOW{box_h} - $FLOW{gap_y});
+
+624. line 2540, in _flow_svg (2418-2594): 0 changed
+   Original:    	} 0, 1;
+   Mutant:      	} 1, 1;
+
+625. line 2540, in _flow_svg (2418-2594): 1 changed
+   Original:    	} 0, 1;
+   Mutant:      	} 0, 0;
+
+626. line 2545, in _flow_svg (2418-2594): 0 changed
+   Original:    		$css[0],
+   Mutant:      		$css[1],
+
+627. line 2549, in _flow_svg (2418-2594): 1 changed
+   Original:    		$css[1],
+   Mutant:      		$css[0],
+
+628. line 2563, in _flow_svg (2418-2594): 1 changed
+   Original:    		foreach my $k (@path[1 .. $#path]) {
+   Mutant:      		foreach my $k (@path[0 .. $#path]) {
+
+629. line 2565, in _flow_svg (2418-2594): + -> -
+   Original:    			my $mid = ($x1 + $x2) / 2;
+   Mutant:      			my $mid = ($x1 - $x2) / 2;
+
+630. line 2565, in _flow_svg (2418-2594): / -> *
+   Original:    			my $mid = ($x1 + $x2) / 2;
+   Mutant:      			my $mid = ($x1 + $x2) * 2;
+
+631. line 2565, in _flow_svg (2418-2594): 2 changed
+   Original:    			my $mid = ($x1 + $x2) / 2;
+   Mutant:      			my $mid = ($x1 + $x2) / 3;
+
+632. line 2567, in _flow_svg (2418-2594): + -> -
+   Original:    			($x1, $y1) = ($x2 + $FLOW{box_w}, $y2);
+   Mutant:      			($x1, $y1) = ($x2 - $FLOW{box_w}, $y2);
+
+633. line 2575, in _flow_svg (2418-2594): '' -> 'x'
+   Original:    		my $label = $t->{cmd} // '';
+   Mutant:      		my $label = $t->{cmd} // 'x';
+
+634. line 2578, in _flow_svg (2418-2594): 0 changed
+   Original:    		$label = substr($label, 0, $FLOW{chars} - 1) . "\x{2026}" if length($label) > $FLOW{chars};
+   Mutant:      		$label = substr($label, 1, $FLOW{chars} - 1) . "\x{2026}" if length($label) > $FLOW{chars};
+
+635. line 2578, in _flow_svg (2418-2594): > -> >=
+   Original:    		$label = substr($label, 0, $FLOW{chars} - 1) . "\x{2026}" if length($label) > $FLOW{chars};
+   Mutant:      		$label = substr($label, 0, $FLOW{chars} - 1) . "\x{2026}" if length($label) >= $FLOW{chars};
+
+636. line 2579, in _flow_svg (2418-2594): '' -> 'x'
+   Original:    		my @tip = ('#' . ($j + 1) . " $t->{_status}", $t->{cmd} // '');
+   Mutant:      		my @tip = ('#' . ($j + 1) . " $t->{_status}", $t->{cmd} // 'x');
+
+637. line 2583, in _flow_svg (2418-2594): > -> >=
+   Original:    			push @tip, "${way}s: " . join(', ', @names) if scalar @names > 0;
+   Mutant:      			push @tip, "${way}s: " . join(', ', @names) if scalar @names >= 0;
+
+638. line 2585, in _flow_svg (2418-2594): + -> -
+   Original:    		my ($tx, $ty) = ($x[$j] + 8, $y[$j]);
+   Mutant:      		my ($tx, $ty) = ($x[$j] - 8, $y[$j]);
+
+639. line 2585, in _flow_svg (2418-2594): 8 changed
+   Original:    		my ($tx, $ty) = ($x[$j] + 8, $y[$j]);
+   Mutant:      		my ($tx, $ty) = ($x[$j] + 9, $y[$j]);
+
+640. line 2589, in _flow_svg (2418-2594): + -> -
+   Original:    			. '<text class="sf-head" x="' . $tx . '" y="' . ($ty + 17) . '">#' . ($j + 1) . ' ' . _xml($t->{_status}) . '</text>'
+   Mutant:      			. '<text class="sf-head" x="' . $tx . '" y="' . ($ty - 17) . '">#' . ($j + 1) . ' ' . _xml($t->{_status}) . '</text>'
+
+641. line 2589, in _flow_svg (2418-2594): 17 changed
+   Original:    			. '<text class="sf-head" x="' . $tx . '" y="' . ($ty + 17) . '">#' . ($j + 1) . ' ' . _xml($t->{_status}) . '</text>'
+   Mutant:      			. '<text class="sf-head" x="' . $tx . '" y="' . ($ty + 18) . '">#' . ($j + 1) . ' ' . _xml($t->{_status}) . '</text>'
+
+642. line 2590, in _flow_svg (2418-2594): 34 changed
+   Original:    			. '<text x="' . $tx . '" y="' . ($ty + 34) . '">' . _xml($label) . '</text></g>';
+   Mutant:      			. '<text x="' . $tx . '" y="' . ($ty + 35) . '">' . _xml($label) . '</text></g>';
+
+643. line 2607, in _flow_keys (2595-2617): '' -> 'x'
+   Original:    	my $key = File::Spec->canonpath((defined $dir) && ($dir ne '') ? File::Spec->rel2abs($name, $dir) : $name);
+   Mutant:      	my $key = File::Spec->canonpath((defined $dir) && ($dir ne 'x') ? File::Spec->rel2abs($name, $dir) : $name);
+
+644. line 2613, in _flow_keys (2595-2617): '' -> 'x'
+   Original:    		last if ($up eq '') || ($up eq $keys[-1]);
+   Mutant:      		last if ($up eq 'x') || ($up eq $keys[-1]);
+
+645. line 2628, in _resolved (2618-2636): '' -> 'x'
+   Original:    		my $up = File::Spec->canonpath(File::Spec->catpath($volume, $dirs, ''));
+   Mutant:      		my $up = File::Spec->canonpath(File::Spec->catpath($volume, $dirs, 'x'));
+
+646. line 2629, in _resolved (2618-2636): if -> unless
+   Original:    		return $path if ($up eq '') || ($up eq $head);
+   Mutant:      		return $path unless ($up eq '') || ($up eq $head);
+
+647. line 2629, in _resolved (2618-2636): eq -> ne
+   Original:    		return $path if ($up eq '') || ($up eq $head);
+   Mutant:      		return $path if ($up ne '') || ($up eq $head);
+
+648. line 2629, in _resolved (2618-2636): '' -> 'x'
+   Original:    		return $path if ($up eq '') || ($up eq $head);
+   Mutant:      		return $path if ($up eq 'x') || ($up eq $head);
+
+649. line 2629, in _resolved (2618-2636): || -> &&
+   Original:    		return $path if ($up eq '') || ($up eq $head);
+   Mutant:      		return $path if ($up eq '') && ($up eq $head);
+
+650. line 2629, in _resolved (2618-2636): eq -> ne
+   Original:    		return $path if ($up eq '') || ($up eq $head);
+   Mutant:      		return $path if ($up eq '') || ($up ne $head);
+
+651. line 2629, in _resolved (2618-2636): deleted
+   Original:    		return $path if ($up eq '') || ($up eq $head);
+   Mutant:      ;
+
+652. line 2634, in _resolved (2618-2636): deleted
+   Original:    	return $path if not defined $real;
+   Mutant:      ;
+
+653. line 2635, in _resolved (2618-2636): > -> >=
+   Original:    	return (scalar @tail > 0) ? File::Spec->catfile($real, @tail) : File::Spec->canonpath($real);
+   Mutant:      	return (scalar @tail >= 0) ? File::Spec->catfile($real, @tail) : File::Spec->canonpath($real);
+
+654. line 2635, in _resolved (2618-2636): 0 changed
+   Original:    	return (scalar @tail > 0) ? File::Spec->catfile($real, @tail) : File::Spec->canonpath($real);
+   Mutant:      	return (scalar @tail > 1) ? File::Spec->catfile($real, @tail) : File::Spec->canonpath($real);
+
+655. line 2642, in _xml (2637-2645): '' -> 'x'
+   Original:    	$text = '' if not defined $text;
+   Mutant:      	$text = 'x' if not defined $text;
+
+656. line 2642, in _xml (2637-2645): deleted
+   Original:    	$text = '' if not defined $text;
+   Mutant:      ;
+
+657. line 2666, in _bad_trace_field (2646-2676): next -> last
+   Original:    		next if not defined $value;
+   Mutant:      		last if not defined $value;
+
+658. line 2671, in _bad_trace_field (2646-2676): >= -> >
+   Original:    		if (defined $task->{'start.time'}) && ($task->{'start.time'} >= 1e15);
+   Mutant:      		if (defined $task->{'start.time'}) && ($task->{'start.time'} > 1e15);
+
+659. line 2680, in _html (2677-2687): '' -> 'x'
+   Original:    	$text = '' if not defined $text;
+   Mutant:      	$text = 'x' if not defined $text;
+
+660. line 2680, in _html (2677-2687): deleted
+   Original:    	$text = '' if not defined $text;
+   Mutant:      ;
+
+661. line 2685, in _html (2677-2687): deleted
+   Original:    	$text =~ s/'/&#39;/g;
+   Mutant:      ;
+
+662. line 2705, in _json_decode (2688-2710): 0 changed
+   Original:    	my $value = _json_value(\$text, 0);
+   Mutant:      	my $value = _json_value(\$text, 1);
+
+663. line 2707, in _json_decode (2688-2710): 0 changed
+   Original:    	die 'unexpected text after the JSON value, at character ' . (pos($text) // 0) . "\n"
+   Mutant:      	die 'unexpected text after the JSON value, at character ' . (pos($text) // 1) . "\n"
+
+664. line 2708, in _json_decode (2688-2710): 0 changed
+   Original:    		if (pos($text) // 0) != length $text;
+   Mutant:      		if (pos($text) // 1) != length $text;
+
+665. line 2717, in _json_value (2711-2753): deleted
+   Original:    	$$t =~ /\G[ \t\n\r]*/gc;
+   Mutant:      ;
+
+666. line 2719, in _json_value (2711-2753): // -> &&
+   Original:    		die "the JSON nests deeper than $JSON_MAX_DEPTH, at character " . (pos($$t) // 0) . "\n"
+   Mutant:      		die "the JSON nests deeper than $JSON_MAX_DEPTH, at character " . (pos($$t) && 0) . "\n"
+
+667. line 2719, in _json_value (2711-2753): 0 changed
+   Original:    		die "the JSON nests deeper than $JSON_MAX_DEPTH, at character " . (pos($$t) // 0) . "\n"
+   Mutant:      		die "the JSON nests deeper than $JSON_MAX_DEPTH, at character " . (pos($$t) // 1) . "\n"
+
+668. line 2720, in _json_value (2711-2753): >= -> >
+   Original:    			if $depth >= $JSON_MAX_DEPTH;
+   Mutant:      			if $depth > $JSON_MAX_DEPTH;
+
+669. line 2723, in _json_value (2711-2753): deleted
+   Original:    			$$t =~ /\G[ \t\n\r]*/gc;
+   Mutant:      ;
+
+670. line 2726, in _json_value (2711-2753): 0 changed
+   Original:    				$$t =~ /\G[ \t\n\r]*"/gc or die 'expected a string for a key, at character ' . (pos($$t) // 0) . "\n";
+   Mutant:      				$$t =~ /\G[ \t\n\r]*"/gc or die 'expected a string for a key, at character ' . (pos($$t) // 1) . "\n";
+
+671. line 2728, in _json_value (2711-2753): 0 changed
+   Original:    				$$t =~ /\G[ \t\n\r]*:/gc or die 'expected ":" after a key, at character ' . (pos($$t) // 0) . "\n";
+   Mutant:      				$$t =~ /\G[ \t\n\r]*:/gc or die 'expected ":" after a key, at character ' . (pos($$t) // 1) . "\n";
+
+672. line 2729, in _json_value (2711-2753): + -> -
+   Original:    				$hash{$key} = _json_value($t, $depth + 1);
+   Mutant:      				$hash{$key} = _json_value($t, $depth - 1);
+
+673. line 2729, in _json_value (2711-2753): 1 changed
+   Original:    				$hash{$key} = _json_value($t, $depth + 1);
+   Mutant:      				$hash{$key} = _json_value($t, $depth + 0);
+
+674. line 2733, in _json_value (2711-2753): 0 changed
+   Original:    				die 'expected "," or "}" in an object, at character ' . (pos($$t) // 0) . "\n";
+   Mutant:      				die 'expected "," or "}" in an object, at character ' . (pos($$t) // 1) . "\n";
+
+675. line 2737, in _json_value (2711-2753): deleted
+   Original:    		$$t =~ /\G[ \t\n\r]*/gc;
+   Mutant:      ;
+
+676. line 2744, in _json_value (2711-2753): 0 changed
+   Original:    			die 'expected "," or "]" in an array, at character ' . (pos($$t) // 0) . "\n";
+   Mutant:      			die 'expected "," or "]" in an array, at character ' . (pos($$t) // 1) . "\n";
+
+677. line 2748, in _json_value (2711-2753): + -> -
+   Original:    	return $1 + 0 if $$t =~ /\G(-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][-+]?[0-9]+)?)/gc;
+   Mutant:      	return $1 - 0 if $$t =~ /\G(-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][-+]?[0-9]+)?)/gc;
+
+678. line 2752, in _json_value (2711-2753): // -> &&
+   Original:    	die 'expected a JSON value, at character ' . (pos($$t) // 0) . "\n";
+   Mutant:      	die 'expected a JSON value, at character ' . (pos($$t) && 0) . "\n";
+
+679. line 2752, in _json_value (2711-2753): 0 changed
+   Original:    	die 'expected a JSON value, at character ' . (pos($$t) // 0) . "\n";
+   Mutant:      	die 'expected a JSON value, at character ' . (pos($$t) // 1) . "\n";
+
+680. line 2769, in _json_string_body (2754-2783): <= -> <
+   Original:    			if (($code >= 0xD800) && ($code <= 0xDBFF)) {
+   Mutant:      			if (($code >= 0xD800) && ($code < 0xDBFF)) {
+
+681. line 2771, in _json_string_body (2754-2783): // -> &&
+   Original:    					or die 'an unpaired UTF-16 surrogate, at character ' . (pos($$t) // 0) . "\n";
+   Mutant:      					or die 'an unpaired UTF-16 surrogate, at character ' . (pos($$t) && 0) . "\n";
+
+682. line 2771, in _json_string_body (2754-2783): 0 changed
+   Original:    					or die 'an unpaired UTF-16 surrogate, at character ' . (pos($$t) // 0) . "\n";
+   Mutant:      					or die 'an unpaired UTF-16 surrogate, at character ' . (pos($$t) // 1) . "\n";
+
+683. line 2773, in _json_string_body (2754-2783): >= -> >
+   Original:    			} elsif (($code >= 0xDC00) && ($code <= 0xDFFF)) {
+   Mutant:      			} elsif (($code > 0xDC00) && ($code <= 0xDFFF)) {
+
+684. line 2773, in _json_string_body (2754-2783): <= -> <
+   Original:    			} elsif (($code >= 0xDC00) && ($code <= 0xDFFF)) {
+   Mutant:      			} elsif (($code >= 0xDC00) && ($code < 0xDFFF)) {
+
+685. line 2774, in _json_string_body (2754-2783): // -> &&
+   Original:    				die 'an unpaired UTF-16 surrogate, at character ' . (pos($$t) // 0) . "\n";
+   Mutant:      				die 'an unpaired UTF-16 surrogate, at character ' . (pos($$t) && 0) . "\n";
+
+686. line 2774, in _json_string_body (2754-2783): 0 changed
+   Original:    				die 'an unpaired UTF-16 surrogate, at character ' . (pos($$t) // 0) . "\n";
+   Mutant:      				die 'an unpaired UTF-16 surrogate, at character ' . (pos($$t) // 1) . "\n";
+
+687. line 2774, in _json_string_body (2754-2783): deleted
+   Original:    				die 'an unpaired UTF-16 surrogate, at character ' . (pos($$t) // 0) . "\n";
+   Mutant:      ;
+
+688. line 2778, in _json_string_body (2754-2783): // -> &&
+   Original:    			die 'a raw control character in a string, at character ' . (pos($$t) // 0) . "\n";
+   Mutant:      			die 'a raw control character in a string, at character ' . (pos($$t) && 0) . "\n";
+
+689. line 2778, in _json_string_body (2754-2783): 0 changed
+   Original:    			die 'a raw control character in a string, at character ' . (pos($$t) // 0) . "\n";
+   Mutant:      			die 'a raw control character in a string, at character ' . (pos($$t) // 1) . "\n";
+
+690. line 2780, in _json_string_body (2754-2783): 0 changed
+   Original:    			die 'a string is not closed, or has a bad escape, at character ' . (pos($$t) // 0) . "\n";
+   Mutant:      			die 'a string is not closed, or has a bad escape, at character ' . (pos($$t) // 1) . "\n";
+
+691. line 2787, in file-level code (2784-2788): deleted
+   Original:    1;
+   Mutant:      ;
+
+DID NOT COMPILE
+   line 23: : deleted
+   line 290: : =~ -> !~
+   line 291: : =~ -> !~
+   line 613: : deleted
+   line 716: : deleted
+   line 889: : deleted
+   line 1229: : deleted
+   line 1334: : deleted
+   line 1898: : deleted
+   line 2245: : deleted
+   line 2252: : =~ -> !~
+   line 2391: : =~ -> !~
+   line 2576: : =~ -> !~
+   line 2577: : =~ -> !~
+   line 2643: : =~ -> !~
+   line 2681: : =~ -> !~
+   line 2682: : =~ -> !~
+   line 2683: : =~ -> !~
+   line 2684: : =~ -> !~
+   line 2685: : =~ -> !~
+   line 2706: : =~ -> !~
+   line 2717: : =~ -> !~
+   line 2723: : =~ -> !~
+   line 2730: : =~ -> !~
+   line 2737: : =~ -> !~
+   line 2741: : =~ -> !~
+
+KILLED
+   line 24: t/04.fixes.t: | -> &
+   line 24: t/04.fixes.t: deleted
+   line 72: t/04.fixes.t: deleted
+   line 76: t/05.features.t: deleted
+   line 118: t/14.fixes.t: // -> &&
+   line 126: t/07.coverage.t: deleted
+   line 133: t/02.fixes.t: 0 changed
+   line 135: t/07.coverage.t: '' -> 'x'
+   line 135: t/07.coverage.t: if -> unless
+   line 135: t/07.coverage.t: not dropped
+   line 135: t/07.coverage.t: deleted
+   line 136: t/07.coverage.t: if -> unless
+   line 136: t/07.coverage.t: not dropped
+   line 139: t/02.fixes.t: deleted
+   line 140: t/07.coverage.t: deleted
+   line 141: t/07.coverage.t: deleted
+   line 142: t/07.coverage.t: deleted
+   line 143: t/07.coverage.t: deleted
+   line 157: t/02.fixes.t: 1 changed
+   line 157: t/02.fixes.t: deleted
+   line 158: t/07.coverage.t: deleted
+   line 184: t/02.fixes.t: eq -> ne
+   line 184: t/02.fixes.t: '' -> 'x'
+   line 185: t/02.fixes.t: - -> +
+   line 186: t/09.fixes.t: 0 changed
+   line 187: t/09.fixes.t: > -> >=
+   line 187: t/01.t: deleted
+   line 191: t/more.coverage.t: deleted
+   line 221: t/08.fixes.t: if -> unless
+   line 222: t/14.fixes.t: or -> and
+   line 222: t/14.fixes.t: deleted
+   line 223: t/14.fixes.t: or -> and
+   line 223: t/09.fixes.t: deleted
+   line 228: t/09.fixes.t: 0 changed
+   line 228: t/01.t: if -> unless
+   line 228: t/04.fixes.t: deleted
+   line 229: t/09.fixes.t: 0 changed
+   line 229: t/05.features.t: unless -> if
+   line 229: t/01.t: deleted
+   line 230: t/14.fixes.t: if -> unless
+   line 230: t/13.fixes.t: deleted
+   line 231: t/08.fixes.t: if -> unless
+   line 242: t/05.features.t: 1 changed
+   line 257: t/05.features.t: deleted
+   line 258: t/13.fixes.t: deleted
+   line 262: t/13.fixes.t: if -> unless
+   line 262: t/13.fixes.t: not dropped
+   line 263: t/13.fixes.t: if -> unless
+   line 263: t/13.fixes.t: eq -> ne
+   line 264: t/13.fixes.t: deleted
+   line 266: t/13.fixes.t: if -> unless
+   line 266: t/13.fixes.t: eq -> ne
+   line 268: t/13.fixes.t: deleted
+   line 270: t/05.features.t: || -> &&
+   line 270: t/05.features.t: || -> &&
+   line 270: t/05.features.t: 1 changed
+   line 273: t/13.fixes.t: if -> unless
+   line 273: t/05.features.t: =~ -> !~
+   line 273: t/05.features.t: deleted
+   line 274: t/13.fixes.t: deleted
+   line 289: t/05.features.t: deleted
+   line 290: t/06.pipeline.t: deleted
+   line 292: t/13.fixes.t: deleted
+   line 303: t/09.fixes.t: if -> unless
+   line 303: t/09.fixes.t: ne -> eq
+   line 303: t/09.fixes.t: deleted
+   line 305: t/09.fixes.t: && -> ||
+   line 305: t/09.fixes.t: eq -> ne
+   line 305: t/09.fixes.t: '' -> 'x'
+   line 305: t/09.fixes.t: && -> ||
+   line 305: t/09.fixes.t: not dropped
+   line 305: t/09.fixes.t: deleted
+   line 314: t/07.coverage.t: if -> unless
+   line 314: t/09.fixes.t: eq -> ne
+   line 314: t/09.fixes.t: && -> ||
+   line 314: t/09.fixes.t: 0 changed
+   line 317: t/09.fixes.t: if -> unless
+   line 317: t/09.fixes.t: deleted
+   line 319: t/09.fixes.t: deleted
+   line 321: t/14.fixes.t: deleted
+   line 328: t/07.coverage.t: deleted
+   line 346: t/04.fixes.t: if -> unless
+   line 346: t/04.fixes.t: not dropped
+   line 350: t/04.fixes.t: if -> unless
+   line 350: t/14.fixes.t: && -> ||
+   line 350: t/04.fixes.t: eq -> ne
+   line 351: t/more.coverage.t: deleted
+   line 352: t/04.fixes.t: deleted
+   line 371: t/07.coverage.t: 9 changed
+   line 371: t/05.features.t: deleted
+   line 375: t/07.coverage.t: if -> unless
+   line 375: t/07.coverage.t: == -> !=
+   line 375: t/07.coverage.t: 0 changed
+   line 376: t/07.coverage.t: deleted
+   line 380: t/07.coverage.t: if -> unless
+   line 380: t/07.coverage.t: == -> !=
+   line 380: t/07.coverage.t: 0 changed
+   line 381: t/05.features.t: deleted
+   line 397: t/05.features.t: if -> unless
+   line 397: t/05.features.t: deleted
+   line 400: t/05.features.t: deleted
+   line 412: t/13.fixes.t: //= -> =
+   line 412: t/14.fixes.t: deleted
+   line 416: t/14.fixes.t: if -> unless
+   line 416: t/13.fixes.t: && -> ||
+   line 418: t/05.features.t: deleted
+   line 422: t/14.fixes.t: if -> unless
+   line 424: t/more.coverage.t: if -> unless
+   line 424: t/more.coverage.t: eq -> ne
+   line 425: t/more.coverage.t: deleted
+   line 426: t/01.t: eq -> ne
+   line 426: t/01.t: '' -> 'x'
+   line 427: t/more.coverage.t: deleted
+   line 430: t/more.coverage.t: deleted
+   line 435: t/13.fixes.t: if -> unless
+   line 435: t/13.fixes.t: ne -> eq
+   line 435: t/13.fixes.t: '' -> 'x'
+   line 437: t/02.fixes.t: deleted
+   line 439: t/13.fixes.t: deleted
+   line 441: t/13.fixes.t: not dropped
+   line 441: t/01.t: || -> &&
+   line 441: t/13.fixes.t: == -> !=
+   line 441: t/13.fixes.t: 0 changed
+   line 441: t/01.t: 0 changed
+   line 442: t/14.fixes.t: if -> unless
+   line 442: t/14.fixes.t: > -> >=
+   line 442: t/01.t: 0 changed
+   line 444: t/01.t: deleted
+   line 445: t/02.fixes.t: == -> !=
+   line 445: t/02.fixes.t: 1 changed
+   line 448: t/14.fixes.t: deleted
+   line 472: t/07.coverage.t: not dropped
+   line 473: t/09.fixes.t: not dropped
+   line 476: t/07.coverage.t: not dropped
+   line 476: t/09.fixes.t: deleted
+   line 479: t/09.fixes.t: <=> -> cmp
+   line 479: t/09.fixes.t: || -> &&
+   line 485: t/07.coverage.t: if -> unless
+   line 485: t/07.coverage.t: not dropped
+   line 486: t/07.coverage.t: deleted
+   line 490: t/07.coverage.t: if -> unless
+   line 491: t/07.coverage.t: deleted
+   line 496: t/07.coverage.t: deleted
+   line 502: t/07.coverage.t: deleted
+   line 510: t/07.coverage.t: 0 changed
+   line 510: t/07.coverage.t: if -> unless
+   line 510: t/07.coverage.t: <= -> <
+   line 510: t/07.coverage.t: deleted
+   line 512: t/09.fixes.t: if -> unless
+   line 512: t/09.fixes.t: ne -> eq
+   line 514: t/09.fixes.t: 1 changed
+   line 514: t/09.fixes.t: deleted
+   line 535: t/05.features.t: if -> unless
+   line 535: t/05.features.t: not dropped
+   line 537: t/05.features.t: deleted
+   line 540: t/05.features.t: && -> ||
+   line 541: t/05.features.t: && -> ||
+   line 542: t/05.features.t: 2 changed
+   line 543: t/05.features.t: 07777 changed
+   line 543: t/05.features.t: & -> |
+   line 543: t/05.features.t: 0222 changed
+   line 543: t/05.features.t: deleted
+   line 545: t/05.features.t: next -> last
+   line 566: t/07.coverage.t: if -> unless
+   line 566: t/07.coverage.t: not dropped
+   line 566: t/07.coverage.t: && -> ||
+   line 569: t/09.fixes.t: deleted
+   line 570: t/07.coverage.t: if -> unless
+   line 596: t/05.features.t: deleted
+   line 598: t/09.fixes.t: deleted
+   line 600: t/05.features.t: if -> unless
+   line 600: t/09.fixes.t: == -> !=
+   line 602: t/05.features.t: deleted
+   line 611: t/09.fixes.t: if -> unless
+   line 611: t/09.fixes.t: deleted
+   line 613: t/05.features.t: | -> &
+   line 613: t/05.features.t: | -> &
+   line 614: t/09.fixes.t: or -> and
+   line 615: t/09.fixes.t: if -> unless
+   line 615: t/05.features.t: not dropped
+   line 615: t/09.fixes.t: | -> &
+   line 616: t/09.fixes.t: deleted
+   line 617: t/05.features.t: or -> and
+   line 617: t/05.features.t: deleted
+   line 619: t/05.features.t: deleted
+   line 621: t/05.features.t: deleted
+   line 629: t/09.fixes.t: '' -> 'x'
+   line 632: t/09.fixes.t: if -> unless
+   line 636: t/05.features.t: deleted
+   line 643: t/13.fixes.t: deleted
+   line 648: t/09.fixes.t: ne -> eq
+   line 648: t/09.fixes.t: 0 changed
+   line 648: t/09.fixes.t: - -> +
+   line 648: t/09.fixes.t: deleted
+   line 700: t/08.fixes.t: > -> >=
+   line 700: t/02.fixes.t: 0 changed
+   line 700: t/08.fixes.t: 1 changed
+   line 700: t/08.fixes.t: 0 changed
+   line 701: t/more.coverage.t: eq -> ne
+   line 705: t/04.fixes.t: 0 changed
+   line 717: t/14.fixes.t: or -> and
+   line 718: t/09.fixes.t: deleted
+   line 719: t/14.fixes.t: or -> and
+   line 727: t/08.fixes.t: deleted
+   line 728: t/14.fixes.t: or -> and
+   line 729: t/14.fixes.t: if -> unless
+   line 729: t/14.fixes.t: deleted
+   line 731: t/14.fixes.t: if -> unless
+   line 731: t/14.fixes.t: not dropped
+   line 737: t/14.fixes.t: if -> unless
+   line 737: t/14.fixes.t: == -> !=
+   line 737: t/14.fixes.t: 0 changed
+   line 739: t/14.fixes.t: 0 changed
+   line 739: t/14.fixes.t: 0 changed
+   line 739: t/14.fixes.t: deleted
+   line 748: t/14.fixes.t: deleted
+   line 749: t/08.fixes.t: eq -> ne
+   line 750: t/14.fixes.t: 0 changed
+   line 754: t/04.fixes.t: 0 changed
+   line 754: t/03.fixes.t: deleted
+   line 755: t/03.fixes.t: deleted
+   line 766: t/14.fixes.t: if -> unless
+   line 766: t/14.fixes.t: && -> ||
+   line 766: t/14.fixes.t: > -> >=
+   line 766: t/04.fixes.t: 0 changed
+   line 771: t/04.fixes.t: 0 changed
+   line 771: t/04.fixes.t: deleted
+   line 772: t/04.fixes.t: deleted
+   line 776: t/14.fixes.t: not dropped
+   line 777: t/14.fixes.t: 0 changed
+   line 800: t/04.fixes.t: 1 changed
+   line 800: t/09.fixes.t: 1 changed
+   line 800: t/02.fixes.t: if -> unless
+   line 800: t/04.fixes.t: deleted
+   line 805: t/08.fixes.t: 1 changed
+   line 808: t/14.fixes.t: if -> unless
+   line 808: t/09.fixes.t: eq -> ne
+   line 808: t/14.fixes.t: || -> &&
+   line 808: t/14.fixes.t: eq -> ne
+   line 808: t/14.fixes.t: deleted
+   line 809: t/09.fixes.t: - -> +
+   line 809: t/14.fixes.t: deleted
+   line 815: t/14.fixes.t: deleted
+   line 816: t/09.fixes.t: if -> unless
+   line 816: t/09.fixes.t: deleted
+   line 817: t/08.fixes.t: 1 changed
+   line 819: t/08.fixes.t: deleted
+   line 836: t/02.fixes.t: 0 changed
+   line 836: t/10.ignored.signals.t: deleted
+   line 837: t/14.fixes.t: 1 changed
+   line 837: t/14.fixes.t: deleted
+   line 838: t/14.fixes.t: or -> and
+   line 841: t/02.fixes.t: 0 changed
+   line 849: t/08.fixes.t: if -> unless
+   line 849: t/08.fixes.t: == -> !=
+   line 852: t/08.fixes.t: == -> !=
+   line 856: t/02.fixes.t: - -> +
+   line 856: t/08.fixes.t: deleted
+   line 857: t/08.fixes.t: 0 changed
+   line 857: t/08.fixes.t: deleted
+   line 858: t/08.fixes.t: deleted
+   line 859: t/08.fixes.t: 0 changed
+   line 859: t/02.fixes.t: if -> unless
+   line 866: t/08.fixes.t: if -> unless
+   line 866: t/08.fixes.t: not dropped
+   line 873: t/04.fixes.t: deleted
+   line 874: t/05.features.t: '' -> 'x'
+   line 874: t/14.fixes.t: deleted
+   line 881: t/14.fixes.t: && -> ||
+   line 881: t/14.fixes.t: eq -> ne
+   line 881: t/14.fixes.t: 0 changed
+   line 881: t/14.fixes.t: deleted
+   line 889: t/14.fixes.t: or -> and
+   line 918: t/14.fixes.t: if -> unless
+   line 918: t/14.fixes.t: == -> !=
+   line 918: t/14.fixes.t: 0 changed
+   line 918: t/14.fixes.t: deleted
+   line 919: t/04.fixes.t: - -> +
+   line 919: t/04.fixes.t: - -> +
+   line 920: t/04.fixes.t: if -> unless
+   line 921: t/04.fixes.t: deleted
+   line 923: t/04.fixes.t: deleted
+   line 934: t/02.fixes.t: 1 changed
+   line 934: t/02.fixes.t: deleted
+   line 936: t/07.coverage.t: deleted
+   line 946: t/01.t: 0 changed
+   line 946: t/01.t: 0 changed
+   line 946: t/14.fixes.t: or -> and
+   line 946: t/09.fixes.t: deleted
+   line 951: t/03.fixes.t: if -> unless
+   line 951: t/03.fixes.t: deleted
+   line 952: t/01.t: '' -> 'x'
+   line 957: t/03.fixes.t: 1 changed
+   line 959: t/14.fixes.t: if -> unless
+   line 959: t/14.fixes.t: not dropped
+   line 988: t/09.fixes.t: //= -> =
+   line 997: t/03.fixes.t: if -> unless
+   line 1002: t/03.fixes.t: if -> unless
+   line 1002: t/03.fixes.t: not dropped
+   line 1003: t/03.fixes.t: deleted
+   line 1006: t/03.fixes.t: 1 changed
+   line 1010: t/14.fixes.t: 1 changed
+   line 1010: t/14.fixes.t: 2 changed
+   line 1012: t/14.fixes.t: if -> unless
+   line 1012: t/14.fixes.t: not dropped
+   line 1013: t/14.fixes.t: deleted
+   line 1014: t/14.fixes.t: next -> last
+   line 1014: t/14.fixes.t: deleted
+   line 1016: t/09.fixes.t: if -> unless
+   line 1016: t/09.fixes.t: not dropped
+   line 1017: t/05.features.t: deleted
+   line 1018: t/09.fixes.t: or -> and
+   line 1020: t/05.features.t: deleted
+   line 1024: t/03.fixes.t: deleted
+   line 1029: t/14.fixes.t: 1 changed
+   line 1029: t/14.fixes.t: 2 changed
+   line 1030: t/14.fixes.t: deleted
+   line 1031: t/14.fixes.t: if -> unless
+   line 1031: t/14.fixes.t: not dropped
+   line 1032: t/01.t: deleted
+   line 1033: t/14.fixes.t: or -> and
+   line 1035: t/14.fixes.t: deleted
+   line 1036: t/14.fixes.t: 1 changed
+   line 1044: t/08.fixes.t: deleted
+   line 1047: t/03.fixes.t: deleted
+   line 1048: t/14.fixes.t: if -> unless
+   line 1048: t/14.fixes.t: not dropped
+   line 1049: t/14.fixes.t: 1 changed
+   line 1049: t/03.fixes.t: 1 changed
+   line 1049: t/01.t: if -> unless
+   line 1049: t/01.t: not dropped
+   line 1049: t/09.fixes.t: 1 changed
+   line 1049: t/01.t: deleted
+   line 1050: t/14.fixes.t: 2 changed
+   line 1050: t/01.t: if -> unless
+   line 1050: t/01.t: not dropped
+   line 1050: t/09.fixes.t: 2 changed
+   line 1050: t/01.t: deleted
+   line 1051: t/14.fixes.t: deleted
+   line 1084: t/more.coverage.t: not dropped
+   line 1084: t/more.coverage.t: || -> &&
+   line 1084: t/09.fixes.t: == -> !=
+   line 1084: t/09.fixes.t: 0 changed
+   line 1086: t/08.fixes.t: if -> unless
+   line 1086: t/08.fixes.t: eq -> ne
+   line 1086: t/03.fixes.t: && -> ||
+   line 1089: t/08.fixes.t: if -> unless
+   line 1090: t/08.fixes.t: deleted
+   line 1091: t/14.fixes.t: or -> and
+   line 1093: t/02.fixes.t: deleted
+   line 1094: t/14.fixes.t: or -> and
+   line 1095: t/03.fixes.t: eq -> ne
+   line 1098: t/09.fixes.t: if -> unless
+   line 1098: t/09.fixes.t: not dropped
+   line 1108: t/05.features.t: if -> unless
+   line 1108: t/05.features.t: || -> &&
+   line 1108: t/05.features.t: deleted
+   line 1110: t/05.features.t: if -> unless
+   line 1111: t/09.fixes.t: deleted
+   line 1113: t/05.features.t: deleted
+   line 1118: t/05.features.t: if -> unless
+   line 1118: t/05.features.t: deleted
+   line 1120: t/05.features.t: 1 changed
+   line 1120: t/14.fixes.t: if -> unless
+   line 1120: t/14.fixes.t: ne -> eq
+   line 1120: t/14.fixes.t: '' -> 'x'
+   line 1120: t/05.features.t: deleted
+   line 1121: t/09.fixes.t: 2 changed
+   line 1121: t/14.fixes.t: if -> unless
+   line 1121: t/14.fixes.t: ne -> eq
+   line 1121: t/14.fixes.t: '' -> 'x'
+   line 1121: t/05.features.t: deleted
+   line 1124: t/05.features.t: deleted
+   line 1133: t/14.fixes.t: deleted
+   line 1134: t/14.fixes.t: if -> unless
+   line 1134: t/14.fixes.t: ne -> eq
+   line 1153: t/14.fixes.t: 1 changed
+   line 1158: t/13.fixes.t: if -> unless
+   line 1158: t/09.fixes.t: eq -> ne
+   line 1158: t/13.fixes.t: && -> ||
+   line 1158: t/13.fixes.t: not dropped
+   line 1159: t/09.fixes.t: if -> unless
+   line 1166: t/more.coverage.t: eq -> ne
+   line 1167: t/08.fixes.t: if -> unless
+   line 1168: t/02.fixes.t: deleted
+   line 1169: t/14.fixes.t: or -> and
+   line 1172: t/more.coverage.t: deleted
+   line 1175: t/14.fixes.t: if -> unless
+   line 1175: t/14.fixes.t: not dropped
+   line 1176: t/09.fixes.t: - -> +
+   line 1182: t/06.pipeline.t: 2 changed
+   line 1182: t/13.fixes.t: 2 changed
+   line 1182: t/05.features.t: deleted
+   line 1183: t/14.fixes.t: 3 changed
+   line 1183: t/14.fixes.t: 3 changed
+   line 1188: t/04.fixes.t: //= -> =
+   line 1189: t/04.fixes.t: 1 changed
+   line 1189: t/14.fixes.t: 0 changed
+   line 1189: t/09.fixes.t: deleted
+   line 1196: t/08.fixes.t: if -> unless
+   line 1196: t/08.fixes.t: ! dropped
+   line 1196: t/03.fixes.t: || -> &&
+   line 1196: t/08.fixes.t: == -> !=
+   line 1197: t/03.fixes.t: deleted
+   line 1199: t/14.fixes.t: eq -> ne
+   line 1203: t/08.fixes.t: & -> |
+   line 1203: t/14.fixes.t: 127 changed
+   line 1203: t/14.fixes.t: deleted
+   line 1204: t/07.coverage.t: >> -> <<
+   line 1204: t/07.coverage.t: 8 changed
+   line 1204: t/07.coverage.t: deleted
+   line 1214: t/05.features.t: -- -> ++
+   line 1214: t/01.t: && -> ||
+   line 1214: t/01.t: - -> +
+   line 1214: t/01.t: =~ -> !~
+   line 1215: t/06.pipeline.t: '' -> 'x'
+   line 1220: t/04.fixes.t: deleted
+   line 1221: t/01.t: if -> unless
+   line 1221: t/05.features.t: ne -> eq
+   line 1221: t/05.features.t: '' -> 'x'
+   line 1221: t/05.features.t: && -> ||
+   line 1221: t/04.fixes.t: eq -> ne
+   line 1221: t/04.fixes.t: '' -> 'x'
+   line 1221: t/03.fixes.t: && -> ||
+   line 1221: t/04.fixes.t: eq -> ne
+   line 1221: t/04.fixes.t: '' -> 'x'
+   line 1222: t/14.fixes.t: deleted
+   line 1229: t/05.features.t: or -> and
+   line 1230: t/05.features.t: ! dropped
+   line 1232: t/05.features.t: == -> !=
+   line 1232: t/05.features.t: 0 changed
+   line 1232: t/05.features.t: 1 changed
+   line 1244: t/13.fixes.t: if -> unless
+   line 1244: t/13.fixes.t: eq -> ne
+   line 1247: t/07.coverage.t: deleted
+   line 1248: t/07.coverage.t: > -> >=
+   line 1249: t/07.coverage.t: ne -> eq
+   line 1249: t/07.coverage.t: '' -> 'x'
+   line 1250: t/07.coverage.t: ne -> eq
+   line 1250: t/07.coverage.t: '' -> 'x'
+   line 1253: t/14.fixes.t: if -> unless
+   line 1253: t/14.fixes.t: ne -> eq
+   line 1253: t/14.fixes.t: '' -> 'x'
+   line 1255: t/07.coverage.t: if -> unless
+   line 1255: t/05.features.t: eq -> ne
+   line 1255: t/07.coverage.t: || -> &&
+   line 1255: t/07.coverage.t: eq -> ne
+   line 1257: t/07.coverage.t: eq -> ne
+   line 1261: t/07.coverage.t: eq -> ne
+   line 1261: t/07.coverage.t: && -> ||
+   line 1271: t/05.features.t: deleted
+   line 1275: t/14.fixes.t: if -> unless
+   line 1275: t/14.fixes.t: ne -> eq
+   line 1275: t/14.fixes.t: '' -> 'x'
+   line 1278: t/07.coverage.t: deleted
+   line 1279: t/07.coverage.t: =~ -> !~
+   line 1281: t/07.coverage.t: deleted
+   line 1282: t/07.coverage.t: if -> unless
+   line 1282: t/07.coverage.t: == -> !=
+   line 1282: t/07.coverage.t: 0 changed
+   line 1282: t/03.fixes.t: deleted
+   line 1283: t/07.coverage.t: if -> unless
+   line 1283: t/07.coverage.t: eq -> ne
+   line 1283: t/07.coverage.t: deleted
+   line 1284: t/07.coverage.t: eq -> ne
+   line 1284: t/07.coverage.t: deleted
+   line 1304: t/05.features.t: eq -> ne
+   line 1305: t/05.features.t: deleted
+   line 1307: t/09.fixes.t: if -> unless
+   line 1307: t/09.fixes.t: ne -> eq
+   line 1310: t/09.fixes.t: - -> +
+   line 1311: t/09.fixes.t: if -> unless
+   line 1311: t/09.fixes.t: deleted
+   line 1313: t/09.fixes.t: if -> unless
+   line 1313: t/09.fixes.t: ne -> eq
+   line 1313: t/09.fixes.t: deleted
+   line 1316: t/07.coverage.t: deleted
+   line 1324: t/09.fixes.t: if -> unless
+   line 1324: t/09.fixes.t: deleted
+   line 1325: t/07.coverage.t: deleted
+   line 1332: t/07.coverage.t: if -> unless
+   line 1334: t/07.coverage.t: or -> and
+   line 1337: t/07.coverage.t: if -> unless
+   line 1337: t/07.coverage.t: not dropped
+   line 1338: t/05.features.t: deleted
+   line 1339: t/05.features.t: deleted
+   line 1345: t/07.coverage.t: '' -> 'x'
+   line 1346: t/07.coverage.t: deleted
+   line 1347: t/07.coverage.t: deleted
+   line 1356: t/07.coverage.t: && -> ||
+   line 1356: t/07.coverage.t: && -> ||
+   line 1357: t/07.coverage.t: if -> unless
+   line 1357: t/07.coverage.t: not dropped
+   line 1375: t/05.features.t: 6 changed
+   line 1380: t/05.features.t: if -> unless
+   line 1380: t/09.fixes.t: ne -> eq
+   line 1380: t/05.features.t: '' -> 'x'
+   line 1382: t/05.features.t: if -> unless
+   line 1384: t/09.fixes.t: 0 changed
+   line 1385: t/05.features.t: deleted
+   line 1386: t/05.features.t: // -> &&
+   line 1386: t/05.features.t: deleted
+   line 1391: t/05.features.t: - -> +
+   line 1391: t/14.fixes.t: if -> unless
+   line 1391: t/05.features.t: deleted
+   line 1392: t/05.features.t: deleted
+   line 1404: t/14.fixes.t: if -> unless
+   line 1405: t/02.fixes.t: deleted
+   line 1407: t/14.fixes.t: deleted
+   line 1409: t/04.fixes.t: deleted
+   line 1411: t/07.coverage.t: if -> unless
+   line 1411: t/07.coverage.t: == -> !=
+   line 1413: t/07.coverage.t: != -> ==
+   line 1413: t/02.fixes.t: 0 changed
+   line 1414: t/07.coverage.t: deleted
+   line 1416: t/05.features.t: if -> unless
+   line 1416: t/01.t: 0 changed
+   line 1417: t/04.fixes.t: deleted
+   line 1419: t/14.fixes.t: deleted
+   line 1425: t/07.coverage.t: deleted
+   line 1426: t/04.fixes.t: deleted
+   line 1430: t/04.fixes.t: deleted
+   line 1431: t/02.fixes.t: 0 changed
+   line 1436: t/14.fixes.t: if -> unless
+   line 1436: t/01.t: == -> !=
+   line 1436: t/01.t: 1 changed
+   line 1436: t/01.t: 0 changed
+   line 1436: t/01.t: eq -> ne
+   line 1437: t/01.t: 0 changed
+   line 1437: t/01.t: deleted
+   line 1438: t/14.fixes.t: 2 changed
+   line 1438: t/14.fixes.t: == -> !=
+   line 1438: t/14.fixes.t: 0 changed
+   line 1439: t/14.fixes.t: deleted
+   line 1449: t/14.fixes.t: ! dropped
+   line 1450: t/14.fixes.t: if -> unless
+   line 1450: t/14.fixes.t: > -> >=
+   line 1500: t/14.fixes.t: not dropped
+   line 1500: t/01.t: eq -> ne
+   line 1501: t/14.fixes.t: if -> unless
+   line 1501: t/14.fixes.t: > -> >=
+   line 1501: t/04.fixes.t: 0 changed
+   line 1502: t/04.fixes.t: deleted
+   line 1505: t/01.t: deleted
+   line 1509: t/05.features.t: not dropped
+   line 1509: t/05.features.t: eq -> ne
+   line 1509: t/05.features.t: || -> &&
+   line 1509: t/09.fixes.t: eq -> ne
+   line 1511: t/14.fixes.t: if -> unless
+   line 1511: t/14.fixes.t: > -> >=
+   line 1511: t/05.features.t: 0 changed
+   line 1513: t/05.features.t: deleted
+   line 1521: t/05.features.t: if -> unless
+   line 1521: t/05.features.t: not dropped
+   line 1521: t/05.features.t: deleted
+   line 1523: t/14.fixes.t: if -> unless
+   line 1523: t/07.coverage.t: eq -> ne
+   line 1523: t/07.coverage.t: && -> ||
+   line 1523: t/05.features.t: eq -> ne
+   line 1524: t/05.features.t: deleted
+   line 1527: t/14.fixes.t: if -> unless
+   line 1527: t/09.fixes.t: eq -> ne
+   line 1527: t/09.fixes.t: && -> ||
+   line 1527: t/09.fixes.t: eq -> ne
+   line 1528: t/09.fixes.t: deleted
+   line 1531: t/14.fixes.t: if -> unless
+   line 1531: t/14.fixes.t: && -> ||
+   line 1531: t/13.fixes.t: not dropped
+   line 1544: t/14.fixes.t: if -> unless
+   line 1544: t/more.coverage.t: ne -> eq
+   line 1544: t/more.coverage.t: '' -> 'x'
+   line 1544: t/14.fixes.t: && -> ||
+   line 1544: t/14.fixes.t: ne -> eq
+   line 1546: t/02.fixes.t: deleted
+   line 1548: t/more.coverage.t: if -> unless
+   line 1548: t/more.coverage.t: eq -> ne
+   line 1549: t/14.fixes.t: if -> unless
+   line 1549: t/14.fixes.t: == -> !=
+   line 1549: t/07.coverage.t: 0 changed
+   line 1551: t/02.fixes.t: deleted
+   line 1553: t/14.fixes.t: not dropped
+   line 1554: t/14.fixes.t: if -> unless
+   line 1554: t/14.fixes.t: > -> >=
+   line 1554: t/02.fixes.t: 0 changed
+   line 1556: t/02.fixes.t: deleted
+   line 1558: t/more.coverage.t: == -> !=
+   line 1558: t/02.fixes.t: 0 changed
+   line 1560: t/02.fixes.t: deleted
+   line 1566: t/13.fixes.t: eq -> ne
+   line 1568: t/14.fixes.t: if -> unless
+   line 1572: t/08.fixes.t: if -> unless
+   line 1572: t/08.fixes.t: !~ -> =~
+   line 1573: t/09.fixes.t: deleted
+   line 1574: t/04.fixes.t: deleted
+   line 1576: t/08.fixes.t: if -> unless
+   line 1576: t/08.fixes.t: && -> ||
+   line 1576: t/08.fixes.t: eq -> ne
+   line 1581: t/14.fixes.t: if -> unless
+   line 1581: t/14.fixes.t: && -> ||
+   line 1581: t/09.fixes.t: !~ -> =~
+   line 1583: t/05.features.t: deleted
+   line 1585: t/14.fixes.t: if -> unless
+   line 1585: t/14.fixes.t: && -> ||
+   line 1585: t/05.features.t: !~ -> =~
+   line 1587: t/05.features.t: deleted
+   line 1589: t/14.fixes.t: if -> unless
+   line 1590: t/07.coverage.t: if -> unless
+   line 1590: t/02.fixes.t: ne -> eq
+   line 1590: t/07.coverage.t: && -> ||
+   line 1590: t/07.coverage.t: ne -> eq
+   line 1592: t/02.fixes.t: deleted
+   line 1595: t/14.fixes.t: if -> unless
+   line 1596: t/07.coverage.t: if -> unless
+   line 1596: t/07.coverage.t: ne -> eq
+   line 1602: t/07.coverage.t: eq -> ne
+   line 1602: t/05.features.t: || -> &&
+   line 1603: t/07.coverage.t: ne -> eq
+   line 1603: t/07.coverage.t: '' -> 'x'
+   line 1604: t/07.coverage.t: if -> unless
+   line 1604: t/07.coverage.t: > -> >=
+   line 1604: t/05.features.t: 0 changed
+   line 1604: t/05.features.t: || -> &&
+   line 1604: t/07.coverage.t: > -> >=
+   line 1604: t/05.features.t: 0 changed
+   line 1606: t/05.features.t: deleted
+   line 1610: t/14.fixes.t: if -> unless
+   line 1612: t/09.fixes.t: if -> unless
+   line 1612: t/09.fixes.t: ne -> eq
+   line 1612: t/09.fixes.t: || -> &&
+   line 1612: t/09.fixes.t: not dropped
+   line 1612: t/09.fixes.t: || -> &&
+   line 1612: t/09.fixes.t: ne -> eq
+   line 1612: t/09.fixes.t: '' -> 'x'
+   line 1612: t/09.fixes.t: || -> &&
+   line 1612: t/09.fixes.t: eq -> ne
+   line 1612: t/09.fixes.t: '' -> 'x'
+   line 1612: t/09.fixes.t: || -> &&
+   line 1614: t/09.fixes.t: deleted
+   line 1618: t/14.fixes.t: if -> unless
+   line 1618: t/14.fixes.t: && -> ||
+   line 1618: t/05.features.t: ne -> eq
+   line 1620: t/05.features.t: deleted
+   line 1624: t/07.coverage.t: next -> last
+   line 1624: t/14.fixes.t: if -> unless
+   line 1624: t/14.fixes.t: not dropped
+   line 1624: t/14.fixes.t: deleted
+   line 1626: t/07.coverage.t: if -> unless
+   line 1626: t/07.coverage.t: ne -> eq
+   line 1627: t/07.coverage.t: || -> &&
+   line 1627: t/07.coverage.t: && -> ||
+   line 1627: t/07.coverage.t: == -> !=
+   line 1627: t/07.coverage.t: 0 changed
+   line 1628: t/07.coverage.t: || -> &&
+   line 1628: t/07.coverage.t: not dropped
+   line 1628: t/07.coverage.t: || -> &&
+   line 1628: t/07.coverage.t: ne -> eq
+   line 1628: t/07.coverage.t: '' -> 'x'
+   line 1629: t/07.coverage.t: deleted
+   line 1630: t/07.coverage.t: deleted
+   line 1631: t/07.coverage.t: eq -> ne
+   line 1645: t/05.features.t: next -> last
+   line 1645: t/14.fixes.t: if -> unless
+   line 1645: t/14.fixes.t: not dropped
+   line 1645: t/14.fixes.t: deleted
+   line 1646: t/07.coverage.t: if -> unless
+   line 1646: t/07.coverage.t: ne -> eq
+   line 1646: t/07.coverage.t: '' -> 'x'
+   line 1646: t/05.features.t: || -> &&
+   line 1646: t/07.coverage.t: !~ -> =~
+   line 1646: t/07.coverage.t: 0 changed
+   line 1648: t/05.features.t: deleted
+   line 1651: t/14.fixes.t: if -> unless
+   line 1651: t/14.fixes.t: && -> ||
+   line 1651: t/07.coverage.t: // -> &&
+   line 1651: t/07.coverage.t: eq -> ne
+   line 1652: t/07.coverage.t: deleted
+   line 1653: t/07.coverage.t: deleted
+   line 1655: t/14.fixes.t: if -> unless
+   line 1655: t/14.fixes.t: && -> ||
+   line 1655: t/07.coverage.t: not dropped
+   line 1656: t/07.coverage.t: deleted
+   line 1657: t/07.coverage.t: deleted
+   line 1660: t/07.coverage.t: next -> last
+   line 1660: t/14.fixes.t: if -> unless
+   line 1660: t/14.fixes.t: not dropped
+   line 1660: t/14.fixes.t: deleted
+   line 1661: t/13.fixes.t: if -> unless
+   line 1661: t/13.fixes.t: ne -> eq
+   line 1661: t/13.fixes.t: '' -> 'x'
+   line 1661: t/07.coverage.t: || -> &&
+   line 1661: t/13.fixes.t: == -> !=
+   line 1661: t/07.coverage.t: 0 changed
+   line 1662: t/07.coverage.t: deleted
+   line 1663: t/07.coverage.t: ne -> eq
+   line 1663: t/07.coverage.t: '' -> 'x'
+   line 1663: t/07.coverage.t: deleted
+   line 1670: t/14.fixes.t: if -> unless
+   line 1672: t/13.fixes.t: if -> unless
+   line 1672: t/13.fixes.t: not dropped
+   line 1675: t/05.features.t: deleted
+   line 1677: t/04.fixes.t: deleted
+   line 1678: t/04.fixes.t: or -> and
+   line 1678: t/04.fixes.t: deleted
+   line 1693: t/06.pipeline.t: 1 changed
+   line 1694: t/01.t: 2 changed
+   line 1699: t/14.fixes.t: // -> &&
+   line 1699: t/14.fixes.t: 1 changed
+   line 1699: t/14.fixes.t: deleted
+   line 1700: t/more.coverage.t: // -> &&
+   line 1700: t/14.fixes.t: 0 changed
+   line 1700: t/more.coverage.t: deleted
+   line 1704: t/14.fixes.t: // -> &&
+   line 1705: t/09.fixes.t: deleted
+   line 1706: t/07.coverage.t: deleted
+   line 1707: t/05.features.t: // -> &&
+   line 1707: t/05.features.t: 0 changed
+   line 1707: t/09.fixes.t: 1 changed
+   line 1707: t/05.features.t: 0 changed
+   line 1707: t/05.features.t: deleted
+   line 1708: t/01.t: // -> &&
+   line 1708: t/01.t: '' -> 'x'
+   line 1708: t/06.pipeline.t: deleted
+   line 1709: t/more.coverage.t: // -> &&
+   line 1709: t/07.coverage.t: 0 changed
+   line 1709: t/more.coverage.t: deleted
+   line 1710: t/05.features.t: // -> &&
+   line 1710: t/07.coverage.t: 0 changed
+   line 1710: t/05.features.t: 1 changed
+   line 1710: t/07.coverage.t: 0 changed
+   line 1710: t/05.features.t: deleted
+   line 1711: t/03.fixes.t: // -> &&
+   line 1711: t/07.coverage.t: 0 changed
+   line 1711: t/03.fixes.t: deleted
+   line 1712: t/14.fixes.t: // -> &&
+   line 1712: t/05.features.t: 0 changed
+   line 1712: t/14.fixes.t: deleted
+   line 1713: t/09.fixes.t: // -> &&
+   line 1713: t/05.features.t: 0 changed
+   line 1713: t/05.features.t: deleted
+   line 1714: t/07.coverage.t: // -> &&
+   line 1714: t/02.fixes.t: 0 changed
+   line 1714: t/07.coverage.t: deleted
+   line 1715: t/14.fixes.t: // -> &&
+   line 1715: t/01.t: '' -> 'x'
+   line 1715: t/14.fixes.t: deleted
+   line 1716: t/14.fixes.t: // -> &&
+   line 1716: t/14.fixes.t: deleted
+   line 1717: t/14.fixes.t: // -> &&
+   line 1717: t/01.t: '' -> 'x'
+   line 1717: t/14.fixes.t: deleted
+   line 1718: t/14.fixes.t: // -> &&
+   line 1718: t/09.fixes.t: 0 changed
+   line 1718: t/14.fixes.t: deleted
+   line 1719: t/07.coverage.t: // -> &&
+   line 1719: t/07.coverage.t: 0 changed
+   line 1719: t/07.coverage.t: 1 changed
+   line 1719: t/07.coverage.t: 0 changed
+   line 1719: t/07.coverage.t: deleted
+   line 1720: t/14.fixes.t: // -> &&
+   line 1720: t/14.fixes.t: deleted
+   line 1721: t/14.fixes.t: // -> &&
+   line 1721: t/14.fixes.t: '' -> 'x'
+   line 1721: t/14.fixes.t: deleted
+   line 1722: t/07.coverage.t: // -> &&
+   line 1722: t/05.features.t: ne -> eq
+   line 1722: t/05.features.t: '' -> 'x'
+   line 1722: t/05.features.t: '' -> 'x'
+   line 1722: t/07.coverage.t: deleted
+   line 1723: t/14.fixes.t: // -> &&
+   line 1723: t/07.coverage.t: deleted
+   line 1724: t/14.fixes.t: // -> &&
+   line 1724: t/14.fixes.t: '' -> 'x'
+   line 1724: t/14.fixes.t: deleted
+   line 1725: t/14.fixes.t: // -> &&
+   line 1725: t/14.fixes.t: deleted
+   line 1726: t/14.fixes.t: // -> &&
+   line 1726: t/07.coverage.t: deleted
+   line 1727: t/14.fixes.t: // -> &&
+   line 1727: t/07.coverage.t: 0 changed
+   line 1727: t/14.fixes.t: deleted
+   line 1728: t/07.coverage.t: // -> &&
+   line 1728: t/07.coverage.t: '' -> 'x'
+   line 1728: t/07.coverage.t: deleted
+   line 1729: t/07.coverage.t: // -> &&
+   line 1729: t/07.coverage.t: '' -> 'x'
+   line 1729: t/07.coverage.t: deleted
+   line 1736: t/05.features.t: '' -> 'x'
+   line 1736: t/more.coverage.t: deleted
+   line 1737: t/05.features.t: //= -> =
+   line 1737: t/14.fixes.t: deleted
+   line 1748: t/13.fixes.t: not dropped
+   line 1748: t/05.features.t: not dropped
+   line 1749: t/14.fixes.t: if -> unless
+   line 1749: t/14.fixes.t: > -> >=
+   line 1749: t/more.coverage.t: 0 changed
+   line 1750: t/more.coverage.t: if -> unless
+   line 1750: t/more.coverage.t: ! dropped
+   line 1753: t/04.fixes.t: deleted
+   line 1755: t/more.coverage.t: deleted
+   line 1758: t/01.t: deleted
+   line 1764: t/02.fixes.t: deleted
+   line 1765: t/02.fixes.t: deleted
+   line 1766: t/05.features.t: '' -> 'x'
+   line 1766: t/09.fixes.t: deleted
+   line 1767: t/05.features.t: '' -> 'x'
+   line 1767: t/05.features.t: deleted
+   line 1768: t/02.fixes.t: deleted
+   line 1769: t/01.t: 0 changed
+   line 1769: t/01.t: deleted
+   line 1770: t/05.features.t: 0 changed
+   line 1770: t/05.features.t: deleted
+   line 1771: t/05.features.t: deleted
+   line 1772: t/05.features.t: deleted
+   line 1773: t/05.features.t: deleted
+   line 1774: t/04.fixes.t: deleted
+   line 1775: t/07.coverage.t: 0 changed
+   line 1775: t/05.features.t: deleted
+   line 1777: t/07.coverage.t: if -> unless
+   line 1777: t/07.coverage.t: deleted
+   line 1778: t/13.fixes.t: if -> unless
+   line 1778: t/13.fixes.t: 0 changed
+   line 1779: t/13.fixes.t: deleted
+   line 1780: t/02.fixes.t: deleted
+   line 1784: t/05.features.t: unless -> if
+   line 1785: t/14.fixes.t: if -> unless
+   line 1790: t/05.features.t: && -> ||
+   line 1790: t/09.fixes.t: ! dropped
+   line 1802: t/07.coverage.t: 0 changed
+   line 1803: t/07.coverage.t: if -> unless
+   line 1803: t/02.fixes.t: && -> ||
+   line 1803: t/05.features.t: + -> -
+   line 1803: t/07.coverage.t: 0 changed
+   line 1803: t/02.fixes.t: && -> ||
+   line 1803: t/07.coverage.t: 0 changed
+   line 1806: t/07.coverage.t: if -> unless
+   line 1807: t/05.features.t: && -> ||
+   line 1808: t/05.features.t: && -> ||
+   line 1811: t/07.coverage.t: 1 changed
+   line 1811: t/07.coverage.t: deleted
+   line 1814: t/07.coverage.t: deleted
+   line 1828: t/07.coverage.t: if -> unless
+   line 1828: t/07.coverage.t: && -> ||
+   line 1828: t/07.coverage.t: 0 changed
+   line 1829: t/07.coverage.t: deleted
+   line 1830: t/07.coverage.t: deleted
+   line 1831: t/07.coverage.t: deleted
+   line 1832: t/07.coverage.t: && -> ||
+   line 1832: t/07.coverage.t: ne -> eq
+   line 1832: t/07.coverage.t: 1 changed
+   line 1832: t/09.fixes.t: 0 changed
+   line 1832: t/07.coverage.t: deleted
+   line 1833: t/09.fixes.t: 0 changed
+   line 1834: t/09.fixes.t: deleted
+   line 1835: t/09.fixes.t: deleted
+   line 1838: t/14.fixes.t: if -> unless
+   line 1839: t/more.coverage.t: ! dropped
+   line 1839: t/14.fixes.t: && -> ||
+   line 1840: t/07.coverage.t: ! dropped
+   line 1840: t/14.fixes.t: && -> ||
+   line 1841: t/07.coverage.t: ! dropped
+   line 1841: t/14.fixes.t: && -> ||
+   line 1842: t/14.fixes.t: > -> >=
+   line 1842: t/07.coverage.t: 0 changed
+   line 1842: t/14.fixes.t: && -> ||
+   line 1843: t/13.fixes.t: == -> !=
+   line 1845: t/07.coverage.t: deleted
+   line 1846: t/01.t: deleted
+   line 1849: t/05.features.t: deleted
+   line 1850: t/07.coverage.t: if -> unless
+   line 1850: t/07.coverage.t: && -> ||
+   line 1850: t/05.features.t: not dropped
+   line 1850: t/07.coverage.t: && -> ||
+   line 1850: t/05.features.t: ! dropped
+   line 1851: t/06.pipeline.t: deleted
+   line 1852: t/07.coverage.t: deleted
+   line 1854: t/02.fixes.t: deleted
+   line 1856: t/07.coverage.t: if -> unless
+   line 1857: t/07.coverage.t: deleted
+   line 1858: t/07.coverage.t: unless -> if
+   line 1860: t/07.coverage.t: if -> unless
+   line 1861: t/07.coverage.t: deleted
+   line 1862: t/07.coverage.t: unless -> if
+   line 1864: t/14.fixes.t: if -> unless
+   line 1865: t/07.coverage.t: unless -> if
+   line 1868: t/07.coverage.t: if -> unless
+   line 1868: t/07.coverage.t: ne -> eq
+   line 1868: t/07.coverage.t: deleted
+   line 1871: t/07.coverage.t: if -> unless
+   line 1871: t/07.coverage.t: 0 changed
+   line 1874: t/07.coverage.t: unless -> if
+   line 1874: t/07.coverage.t: deleted
+   line 1875: t/07.coverage.t: if -> unless
+   line 1875: t/07.coverage.t: deleted
+   line 1879: t/04.fixes.t: deleted
+   line 1880: t/04.fixes.t: deleted
+   line 1881: t/05.features.t: unless -> if
+   line 1882: t/07.coverage.t: deleted
+   line 1887: t/02.fixes.t: if -> unless
+   line 1888: t/05.features.t: && -> ||
+   line 1888: t/05.features.t: not dropped
+   line 1889: t/05.features.t: if -> unless
+   line 1889: t/05.features.t: > -> >=
+   line 1889: t/05.features.t: 0 changed
+   line 1891: t/05.features.t: deleted
+   line 1897: t/14.fixes.t: ne -> eq
+   line 1897: t/14.fixes.t: '' -> 'x'
+   line 1898: t/07.coverage.t: or -> and
+   line 1904: t/14.fixes.t: + -> -
+   line 1904: t/14.fixes.t: 1 changed
+   line 1905: t/09.fixes.t: 1 changed
+   line 1906: t/09.fixes.t: deleted
+   line 1916: t/13.fixes.t: not dropped
+   line 1916: t/05.features.t: not dropped
+   line 1916: t/01.t: deleted
+   line 1917: t/14.fixes.t: deleted
+   line 1918: t/13.fixes.t: > -> >=
+   line 1918: t/05.features.t: 0 changed
+   line 1918: t/07.coverage.t: || -> &&
+   line 1919: t/13.fixes.t: != -> ==
+   line 1919: t/13.fixes.t: 0 changed
+   line 1919: t/14.fixes.t: || -> &&
+   line 1920: t/14.fixes.t: || -> &&
+   line 1925: t/more.coverage.t: deleted
+   line 1926: t/01.t: deleted
+   line 1929: t/05.features.t: < -> <=
+   line 1929: t/05.features.t: && -> ||
+   line 1929: t/09.fixes.t: not dropped
+   line 1929: t/09.fixes.t: 1 changed
+   line 1929: t/09.fixes.t: 0 changed
+   line 1930: t/13.fixes.t: if -> unless
+   line 1930: t/13.fixes.t: eq -> ne
+   line 1934: t/09.fixes.t: deleted
+   line 1941: t/09.fixes.t: if -> unless
+   line 1942: t/09.fixes.t: ne -> eq
+   line 1943: t/09.fixes.t: deleted
+   line 1945: t/09.fixes.t: not dropped
+   line 1945: t/09.fixes.t: eq -> ne
+   line 1945: t/09.fixes.t: || -> &&
+   line 1945: t/09.fixes.t: deleted
+   line 1949: t/07.coverage.t: deleted
+   line 1950: t/07.coverage.t: deleted
+   line 1955: t/07.coverage.t: if -> unless
+   line 1958: t/05.features.t: last -> next
+   line 1958: t/01.t: if -> unless
+   line 1958: t/09.fixes.t: ne -> eq
+   line 1958: t/05.features.t: || -> &&
+   line 1958: t/05.features.t: not dropped
+   line 1958: t/01.t: deleted
+   line 1962: t/05.features.t: deleted
+   line 1963: t/05.features.t: if -> unless
+   line 1964: t/05.features.t: if -> unless
+   line 1964: t/05.features.t: 0 changed
+   line 1964: t/05.features.t: deleted
+   line 1966: t/01.t: deleted
+   line 1967: t/01.t: if -> unless
+   line 1967: t/01.t: > -> >=
+   line 1971: t/01.t: if -> unless
+   line 1974: t/01.t: if -> unless
+   line 1981: t/01.t: && -> ||
+   line 1981: t/more.coverage.t: == -> !=
+   line 1981: t/more.coverage.t: 0 changed
+   line 1983: t/more.coverage.t: if -> unless
+   line 1983: t/01.t: > -> >=
+   line 1983: t/more.coverage.t: 0 changed
+   line 1985: t/more.coverage.t: deleted
+   line 1988: t/01.t: if -> unless
+   line 1988: t/01.t: > -> >=
+   line 1988: t/05.features.t: 0 changed
+   line 1990: t/05.features.t: deleted
+   line 1992: t/07.coverage.t: if -> unless
+   line 1992: t/07.coverage.t: && -> ||
+   line 1992: t/05.features.t: eq -> ne
+   line 1992: t/05.features.t: deleted
+   line 1994: t/14.fixes.t: if -> unless
+   line 1994: t/13.fixes.t: && -> ||
+   line 1994: t/07.coverage.t: eq -> ne
+   line 1994: t/07.coverage.t: deleted
+   line 1998: t/13.fixes.t: deleted
+   line 2004: t/08.fixes.t: if -> unless
+   line 2004: t/08.fixes.t: deleted
+   line 2008: t/14.fixes.t: if -> unless
+   line 2008: t/14.fixes.t: ne -> eq
+   line 2009: t/13.fixes.t: if -> unless
+   line 2009: t/05.features.t: deleted
+   line 2010: t/13.fixes.t: deleted
+   line 2012: t/14.fixes.t: if -> unless
+   line 2012: t/05.features.t: deleted
+   line 2014: t/01.t: '' -> 'x'
+   line 2016: t/09.fixes.t: .= -> =
+   line 2016: t/05.features.t: '' -> 'x'
+   line 2016: t/09.fixes.t: if -> unless
+   line 2016: t/05.features.t: > -> >=
+   line 2016: t/09.fixes.t: 0 changed
+   line 2016: t/09.fixes.t: deleted
+   line 2017: t/14.fixes.t: if -> unless
+   line 2017: t/14.fixes.t: deleted
+   line 2020: t/08.fixes.t: deleted
+   line 2021: t/08.fixes.t: deleted
+   line 2035: t/07.coverage.t: deleted
+   line 2042: t/14.fixes.t: if -> unless
+   line 2042: t/14.fixes.t: 2 changed
+   line 2042: t/14.fixes.t: != -> ==
+   line 2042: t/14.fixes.t: 0 changed
+   line 2042: t/07.coverage.t: deleted
+   line 2049: t/14.fixes.t: not dropped
+   line 2049: t/06.pipeline.t: eq -> ne
+   line 2050: t/06.pipeline.t: deleted
+   line 2051: t/14.fixes.t: if -> unless
+   line 2051: t/14.fixes.t: > -> >=
+   line 2051: t/06.pipeline.t: 0 changed
+   line 2052: t/14.fixes.t: if -> unless
+   line 2052: t/14.fixes.t: not dropped
+   line 2052: t/06.pipeline.t: || -> &&
+   line 2052: t/14.fixes.t: !~ -> =~
+   line 2053: t/06.pipeline.t: deleted
+   line 2055: t/14.fixes.t: if -> unless
+   line 2055: t/14.fixes.t: ne -> eq
+   line 2056: t/06.pipeline.t: deleted
+   line 2059: t/14.fixes.t: ne -> eq
+   line 2059: t/06.pipeline.t: 0 changed
+   line 2060: t/14.fixes.t: if -> unless
+   line 2060: t/14.fixes.t: > -> >=
+   line 2060: t/06.pipeline.t: 0 changed
+   line 2061: t/06.pipeline.t: deleted
+   line 2064: t/14.fixes.t: if -> unless
+   line 2064: t/14.fixes.t: && -> ||
+   line 2064: t/14.fixes.t: eq -> ne
+   line 2067: t/06.pipeline.t: 1 changed
+   line 2067: t/07.coverage.t: 0 changed
+   line 2069: t/06.pipeline.t: 1 changed
+   line 2069: t/14.fixes.t: 2 changed
+   line 2069: t/06.pipeline.t: deleted
+   line 2071: t/07.coverage.t: if -> unless
+   line 2071: t/07.coverage.t: == -> !=
+   line 2072: t/07.coverage.t: 0 changed
+   line 2074: t/07.coverage.t: if -> unless
+   line 2077: t/07.coverage.t: deleted
+   line 2078: t/07.coverage.t: last -> next
+   line 2078: t/07.coverage.t: if -> unless
+   line 2078: t/07.coverage.t: not dropped
+   line 2078: t/07.coverage.t: deleted
+   line 2081: t/07.coverage.t: if -> unless
+   line 2081: t/07.coverage.t: == -> !=
+   line 2081: t/07.coverage.t: 0 changed
+   line 2082: t/06.pipeline.t: deleted
+   line 2109: t/14.fixes.t: not dropped
+   line 2109: t/14.fixes.t: && -> ||
+   line 2109: t/14.fixes.t: eq -> ne
+   line 2114: t/14.fixes.t: deleted
+   line 2116: t/14.fixes.t: deleted
+   line 2117: t/14.fixes.t: deleted
+   line 2119: t/14.fixes.t: 0 changed
+   line 2120: t/14.fixes.t: 1 changed
+   line 2121: t/14.fixes.t: not dropped
+   line 2121: t/07.coverage.t: && -> ||
+   line 2121: t/14.fixes.t: <= -> <
+   line 2121: t/14.fixes.t: && -> ||
+   line 2121: t/06.pipeline.t: < -> <=
+   line 2122: t/14.fixes.t: && -> ||
+   line 2122: t/14.fixes.t: || -> &&
+   line 2122: t/14.fixes.t: == -> !=
+   line 2122: t/14.fixes.t: 0 changed
+   line 2123: t/07.coverage.t: ++ -> --
+   line 2126: t/14.fixes.t: deleted
+   line 2127: t/14.fixes.t: or -> and
+   line 2129: t/14.fixes.t: if -> unless
+   line 2129: t/14.fixes.t: not dropped
+   line 2134: t/14.fixes.t: if -> unless
+   line 2134: t/14.fixes.t: == -> !=
+   line 2134: t/14.fixes.t: 0 changed
+   line 2141: t/14.fixes.t: // -> &&
+   line 2143: t/14.fixes.t: deleted
+   line 2146: t/14.fixes.t: deleted
+   line 2152: t/09.fixes.t: deleted
+   line 2154: t/14.fixes.t: deleted
+   line 2155: t/14.fixes.t: deleted
+   line 2157: t/14.fixes.t: if -> unless
+   line 2157: t/14.fixes.t: == -> !=
+   line 2157: t/14.fixes.t: 0 changed
+   line 2171: t/14.fixes.t: == -> !=
+   line 2171: t/14.fixes.t: == -> !=
+   line 2175: t/14.fixes.t: next -> last
+   line 2180: t/14.fixes.t: if -> unless
+   line 2180: t/14.fixes.t: && -> ||
+   line 2181: t/06.pipeline.t: deleted
+   line 2182: t/07.coverage.t: && -> ||
+   line 2182: t/14.fixes.t: ne -> eq
+   line 2183: t/14.fixes.t: deleted
+   line 2185: t/07.coverage.t: deleted
+   line 2190: t/14.fixes.t: if -> unless
+   line 2190: t/14.fixes.t: deleted
+   line 2191: t/14.fixes.t: if -> unless
+   line 2191: t/14.fixes.t: == -> !=
+   line 2191: t/14.fixes.t: 0 changed
+   line 2191: t/06.pipeline.t: deleted
+   line 2192: t/14.fixes.t: deleted
+   line 2214: t/07.coverage.t: deleted
+   line 2220: t/12.fixes.t: if -> unless
+   line 2220: t/12.fixes.t: 2 changed
+   line 2220: t/12.fixes.t: != -> ==
+   line 2220: t/12.fixes.t: 0 changed
+   line 2220: t/07.coverage.t: deleted
+   line 2228: t/12.fixes.t: not dropped
+   line 2228: t/07.coverage.t: eq -> ne
+   line 2229: t/12.fixes.t: if -> unless
+   line 2229: t/12.fixes.t: > -> >=
+   line 2229: t/07.coverage.t: 0 changed
+   line 2229: t/07.coverage.t: deleted
+   line 2231: t/12.fixes.t: if -> unless
+   line 2231: t/12.fixes.t: not dropped
+   line 2231: t/12.fixes.t: && -> ||
+   line 2231: t/12.fixes.t: not dropped
+   line 2231: t/11.flow.t: deleted
+   line 2233: t/12.fixes.t: if -> unless
+   line 2233: t/12.fixes.t: not dropped
+   line 2233: t/11.flow.t: || -> &&
+   line 2233: t/12.fixes.t: ne -> eq
+   line 2233: t/12.fixes.t: '' -> 'x'
+   line 2233: t/11.flow.t: || -> &&
+   line 2233: t/12.fixes.t: eq -> ne
+   line 2233: t/11.flow.t: '' -> 'x'
+   line 2233: t/11.flow.t: deleted
+   line 2235: t/12.fixes.t: // -> &&
+   line 2241: t/09.fixes.t: if -> unless
+   line 2241: t/09.fixes.t: not dropped
+   line 2243: t/09.fixes.t: if -> unless
+   line 2243: t/09.fixes.t: deleted
+   line 2245: t/12.fixes.t: or -> and
+   line 2248: t/07.coverage.t: next -> last
+   line 2248: t/12.fixes.t: if -> unless
+   line 2248: t/12.fixes.t: !~ -> =~
+   line 2248: t/07.coverage.t: deleted
+   line 2250: t/12.fixes.t: if -> unless
+   line 2250: t/12.fixes.t: not dropped
+   line 2250: t/12.fixes.t: ne -> eq
+   line 2251: t/09.fixes.t: || -> &&
+   line 2253: t/09.fixes.t: deleted
+   line 2256: t/12.fixes.t: if -> unless
+   line 2256: t/11.flow.t: deleted
+   line 2257: t/12.fixes.t: deleted
+   line 2264: t/12.fixes.t: // -> &&
+   line 2264: t/12.fixes.t: // -> &&
+   line 2264: t/12.fixes.t: // -> &&
+   line 2264: t/12.fixes.t: deleted
+   line 2265: t/12.fixes.t: ++ -> --
+   line 2265: t/12.fixes.t: deleted
+   line 2273: t/12.fixes.t: not dropped
+   line 2274: t/12.fixes.t: // -> &&
+   line 2274: t/12.fixes.t: 0 changed
+   line 2274: t/12.fixes.t: // -> &&
+   line 2274: t/12.fixes.t: eq -> ne
+   line 2274: t/12.fixes.t: && -> ||
+   line 2274: t/12.fixes.t: != -> ==
+   line 2274: t/12.fixes.t: 1 changed
+   line 2274: t/12.fixes.t: '' -> 'x'
+   line 2275: t/12.fixes.t: ne -> eq
+   line 2275: t/12.fixes.t: || -> &&
+   line 2276: t/12.fixes.t: == -> !=
+   line 2276: t/12.fixes.t: 1 changed
+   line 2279: t/12.fixes.t: // -> &&
+   line 2279: t/12.fixes.t: 0 changed
+   line 2279: t/12.fixes.t: > -> >=
+   line 2280: t/12.fixes.t: // -> &&
+   line 2281: t/12.fixes.t: + -> -
+   line 2281: t/12.fixes.t: // -> &&
+   line 2281: t/12.fixes.t: // -> &&
+   line 2282: t/12.fixes.t: - -> +
+   line 2284: t/12.fixes.t: 0 changed
+   line 2286: t/12.fixes.t: // -> &&
+   line 2287: t/12.fixes.t: // -> &&
+   line 2287: t/12.fixes.t: 0 changed
+   line 2287: t/12.fixes.t: > -> >=
+   line 2289: t/07.coverage.t: '' -> 'x'
+   line 2290: t/12.fixes.t: if -> unless
+   line 2290: t/12.fixes.t: // -> &&
+   line 2290: t/12.fixes.t: 0 changed
+   line 2290: t/12.fixes.t: > -> >=
+   line 2295: t/12.fixes.t: 100 changed
+   line 2295: t/12.fixes.t: * -> +
+   line 2295: t/12.fixes.t: / -> *
+   line 2296: t/12.fixes.t: 100 changed
+   line 2296: t/12.fixes.t: - -> +
+   line 2297: t/12.fixes.t: // -> &&
+   line 2298: t/12.fixes.t: deleted
+   line 2300: t/12.fixes.t: // -> &&
+   line 2300: t/12.fixes.t: // -> &&
+   line 2301: t/12.fixes.t: // -> &&
+   line 2306: t/12.fixes.t: // -> &&
+   line 2306: t/06.pipeline.t: ne -> eq
+   line 2308: t/12.fixes.t: // -> &&
+   line 2313: t/12.fixes.t: // -> &&
+   line 2313: t/12.fixes.t: // -> &&
+   line 2362: t/12.fixes.t: if -> unless
+   line 2362: t/12.fixes.t: deleted
+   line 2363: t/12.fixes.t: if -> unless
+   line 2363: t/12.fixes.t: deleted
+   line 2364: t/12.fixes.t: deleted
+   line 2365: t/13.fixes.t: deleted
+   line 2385: t/13.fixes.t: deleted
+   line 2387: t/12.fixes.t: '' -> 'x'
+   line 2388: t/12.fixes.t: if -> unless
+   line 2388: t/12.fixes.t: eq -> ne
+   line 2389: t/12.fixes.t: 0 changed
+   line 2390: t/12.fixes.t: if -> unless
+   line 2390: t/12.fixes.t: not dropped
+   line 2392: t/12.fixes.t: deleted
+   line 2393: t/12.fixes.t: deleted
+   line 2395: t/12.fixes.t: deleted
+   line 2396: t/12.fixes.t: 2 changed
+   line 2396: t/12.fixes.t: & -> |
+   line 2396: t/12.fixes.t: 07777 changed
+   line 2396: t/12.fixes.t: 0666 changed
+   line 2396: t/12.fixes.t: & -> |
+   line 2396: t/12.fixes.t: // -> &&
+   line 2398: t/12.fixes.t: if -> unless
+   line 2398: t/12.fixes.t: not dropped
+   line 2398: t/12.fixes.t: && -> ||
+   line 2398: t/12.fixes.t: && -> ||
+   line 2403: t/12.fixes.t: 0 changed
+   line 2404: t/12.fixes.t: if -> unless
+   line 2404: t/12.fixes.t: deleted
+   line 2406: t/12.fixes.t: if -> unless
+   line 2412: t/12.fixes.t: if -> unless
+   line 2413: t/12.fixes.t: 0 changed
+   line 2413: t/12.fixes.t: deleted
+   line 2414: t/12.fixes.t: deleted
+   line 2443: t/11.flow.t: 12 changed
+   line 2444: t/11.flow.t: 33 changed
+   line 2458: t/12.fixes.t: 0 changed
+   line 2461: t/12.fixes.t: // -> &&
+   line 2465: t/12.fixes.t: next -> last
+   line 2465: t/12.fixes.t: if -> unless
+   line 2465: t/12.fixes.t: 0 changed
+   line 2465: t/12.fixes.t: deleted
+   line 2467: t/12.fixes.t: if -> unless
+   line 2467: t/12.fixes.t: not dropped
+   line 2467: t/11.flow.t: deleted
+   line 2468: t/12.fixes.t: deleted
+   line 2469: t/11.flow.t: deleted
+   line 2471: t/11.flow.t: deleted
+   line 2474: t/11.flow.t: 0 changed
+   line 2474: t/12.fixes.t: // -> &&
+   line 2474: t/12.fixes.t: deleted
+   line 2477: t/12.fixes.t: 0 changed
+   line 2477: t/11.flow.t: - -> +
+   line 2477: t/11.flow.t: 1 changed
+   line 2478: t/12.fixes.t: 1 changed
+   line 2478: t/13.fixes.t: + -> -
+   line 2478: t/12.fixes.t: deleted
+   line 2491: t/11.flow.t: 1 changed
+   line 2492: t/11.flow.t: deleted
+   line 2493: t/11.flow.t: deleted
+   line 2495: t/13.fixes.t: deleted
+   line 2497: t/12.fixes.t: - -> +
+   line 2498: t/12.fixes.t: - -> +
+   line 2500: t/12.fixes.t: deleted
+   line 2502: t/11.flow.t: 0 changed
+   line 2503: t/12.fixes.t: 0 changed
+   line 2503: t/12.fixes.t: deleted
+   line 2506: t/12.fixes.t: 0 changed
+   line 2506: t/12.fixes.t: deleted
+   line 2514: t/11.flow.t: > -> >=
+   line 2514: t/11.flow.t: deleted
+   line 2521: t/11.flow.t: > -> >=
+   line 2521: t/11.flow.t: 0 changed
+   line 2522: t/11.flow.t: 2 changed
+   line 2522: t/11.flow.t: * -> +
+   line 2522: t/11.flow.t: * -> +
+   line 2522: t/11.flow.t: 0 changed
+   line 2522: t/11.flow.t: - -> +
+   line 2522: t/11.flow.t: * -> +
+   line 2523: t/11.flow.t: 2 changed
+   line 2523: t/11.flow.t: * -> +
+   line 2523: t/11.flow.t: * -> +
+   line 2523: t/11.flow.t: 0 changed
+   line 2523: t/11.flow.t: - -> +
+   line 2523: t/11.flow.t: * -> +
+   line 2525: t/12.fixes.t: 0 changed
+   line 2527: t/13.fixes.t: + -> -
+   line 2527: t/12.fixes.t: deleted
+   line 2528: t/11.flow.t: + -> -
+   line 2528: t/11.flow.t: + -> -
+   line 2528: t/12.fixes.t: deleted
+   line 2541: t/13.fixes.t: / -> *
+   line 2541: t/13.fixes.t: 2 changed
+   line 2561: t/13.fixes.t: 0 changed
+   line 2561: t/13.fixes.t: + -> -
+   line 2561: t/11.flow.t: 0 changed
+   line 2561: t/13.fixes.t: + -> -
+   line 2564: t/13.fixes.t: + -> -
+   line 2566: t/13.fixes.t: .= -> =
+   line 2566: t/13.fixes.t: deleted
+   line 2568: t/11.flow.t: .= -> =
+   line 2568: t/13.fixes.t: if -> unless
+   line 2568: t/11.flow.t: >= -> >
+   line 2568: t/11.flow.t: deleted
+   line 2570: t/12.fixes.t: deleted
+   line 2573: t/12.fixes.t: 0 changed
+   line 2573: t/12.fixes.t: - -> +
+   line 2573: t/12.fixes.t: 1 changed
+   line 2575: t/12.fixes.t: // -> &&
+   line 2576: t/12.fixes.t: deleted
+   line 2577: t/12.fixes.t: deleted
+   line 2578: t/11.flow.t: - -> +
+   line 2578: t/11.flow.t: 1 changed
+   line 2578: t/12.fixes.t: if -> unless
+   line 2578: t/11.flow.t: deleted
+   line 2579: t/13.fixes.t: + -> -
+   line 2579: t/13.fixes.t: 1 changed
+   line 2579: t/11.flow.t: // -> &&
+   line 2580: t/12.fixes.t: if -> unless
+   line 2580: t/12.fixes.t: // -> &&
+   line 2580: t/12.fixes.t: '' -> 'x'
+   line 2580: t/12.fixes.t: ne -> eq
+   line 2580: t/12.fixes.t: '' -> 'x'
+   line 2580: t/11.flow.t: deleted
+   line 2582: t/12.fixes.t: // -> &&
+   line 2583: t/11.flow.t: if -> unless
+   line 2583: t/11.flow.t: 0 changed
+   line 2583: t/11.flow.t: deleted
+   line 2586: t/12.fixes.t: // -> &&
+   line 2586: t/12.fixes.t: deleted
+   line 2589: t/12.fixes.t: + -> -
+   line 2589: t/12.fixes.t: 1 changed
+   line 2590: t/12.fixes.t: + -> -
+   line 2592: t/11.flow.t: deleted
+   line 2593: t/12.fixes.t: deleted
+   line 2607: t/11.flow.t: && -> ||
+   line 2607: t/13.fixes.t: ne -> eq
+   line 2608: t/13.fixes.t: if -> unless
+   line 2608: t/13.fixes.t: deleted
+   line 2610: t/11.flow.t: 1 changed
+   line 2612: t/11.flow.t: '' -> 'x'
+   line 2613: t/11.flow.t: eq -> ne
+   line 2613: t/11.flow.t: eq -> ne
+   line 2616: t/12.fixes.t: deleted
+   line 2626: t/13.fixes.t: not dropped
+   line 2630: t/12.fixes.t: deleted
+   line 2634: t/13.fixes.t: if -> unless
+   line 2634: t/13.fixes.t: not dropped
+   line 2635: t/12.fixes.t: deleted
+   line 2642: t/12.fixes.t: if -> unless
+   line 2642: t/12.fixes.t: not dropped
+   line 2643: t/11.flow.t: deleted
+   line 2644: t/12.fixes.t: deleted
+   line 2660: t/11.flow.t: next -> last
+   line 2660: t/12.fixes.t: if -> unless
+   line 2660: t/12.fixes.t: not dropped
+   line 2660: t/12.fixes.t: deleted
+   line 2661: t/11.flow.t: deleted
+   line 2662: t/12.fixes.t: if -> unless
+   line 2662: t/12.fixes.t: ne -> eq
+   line 2662: t/11.flow.t: || -> &&
+   line 2662: t/12.fixes.t: not dropped
+   line 2662: t/11.flow.t: || -> &&
+   line 2662: t/12.fixes.t: ne -> eq
+   line 2662: t/12.fixes.t: '' -> 'x'
+   line 2662: t/11.flow.t: || -> &&
+   line 2662: t/12.fixes.t: eq -> ne
+   line 2662: t/11.flow.t: '' -> 'x'
+   line 2666: t/12.fixes.t: if -> unless
+   line 2666: t/12.fixes.t: not dropped
+   line 2666: t/12.fixes.t: deleted
+   line 2667: t/09.fixes.t: deleted
+   line 2668: t/12.fixes.t: if -> unless
+   line 2668: t/12.fixes.t: ne -> eq
+   line 2668: t/12.fixes.t: '' -> 'x'
+   line 2668: t/09.fixes.t: || -> &&
+   line 2668: t/12.fixes.t: !~ -> =~
+   line 2668: t/09.fixes.t: || -> &&
+   line 2668: t/13.fixes.t: < -> <=
+   line 2668: t/12.fixes.t: 0 changed
+   line 2670: t/09.fixes.t: deleted
+   line 2671: t/12.fixes.t: if -> unless
+   line 2671: t/12.fixes.t: && -> ||
+   line 2673: t/12.fixes.t: if -> unless
+   line 2673: t/12.fixes.t: ne -> eq
+   line 2673: t/12.fixes.t: '' -> 'x'
+   line 2673: t/11.flow.t: deleted
+   line 2675: t/12.fixes.t: deleted
+   line 2680: t/12.fixes.t: if -> unless
+   line 2680: t/12.fixes.t: not dropped
+   line 2681: t/11.flow.t: deleted
+   line 2682: t/11.flow.t: deleted
+   line 2683: t/11.flow.t: deleted
+   line 2684: t/11.flow.t: deleted
+   line 2686: t/12.fixes.t: deleted
+   line 2701: t/09.fixes.t: 512 changed
+   line 2704: t/12.fixes.t: or -> and
+   line 2704: t/11.flow.t: deleted
+   line 2706: t/12.fixes.t: deleted
+   line 2707: t/07.coverage.t: // -> &&
+   line 2707: t/07.coverage.t: deleted
+   line 2708: t/12.fixes.t: if -> unless
+   line 2708: t/12.fixes.t: // -> &&
+   line 2708: t/12.fixes.t: != -> ==
+   line 2709: t/12.fixes.t: deleted
+   line 2718: t/12.fixes.t: if -> unless
+   line 2718: t/12.fixes.t: =~ -> !~
+   line 2719: t/09.fixes.t: deleted
+   line 2720: t/12.fixes.t: if -> unless
+   line 2721: t/12.fixes.t: if -> unless
+   line 2721: t/12.fixes.t: eq -> ne
+   line 2724: t/12.fixes.t: if -> unless
+   line 2724: t/12.fixes.t: =~ -> !~
+   line 2724: t/13.fixes.t: deleted
+   line 2725: t/12.fixes.t: 1 changed
+   line 2726: t/12.fixes.t: =~ -> !~
+   line 2726: t/12.fixes.t: or -> and
+   line 2726: t/07.coverage.t: // -> &&
+   line 2726: t/12.fixes.t: deleted
+   line 2728: t/12.fixes.t: =~ -> !~
+   line 2728: t/12.fixes.t: or -> and
+   line 2728: t/07.coverage.t: // -> &&
+   line 2728: t/12.fixes.t: deleted
+   line 2729: t/12.fixes.t: deleted
+   line 2730: t/07.coverage.t: deleted
+   line 2731: t/12.fixes.t: next -> last
+   line 2731: t/12.fixes.t: if -> unless
+   line 2731: t/12.fixes.t: =~ -> !~
+   line 2731: t/12.fixes.t: deleted
+   line 2732: t/12.fixes.t: if -> unless
+   line 2732: t/12.fixes.t: =~ -> !~
+   line 2732: t/12.fixes.t: deleted
+   line 2733: t/07.coverage.t: // -> &&
+   line 2733: t/07.coverage.t: deleted
+   line 2738: t/12.fixes.t: if -> unless
+   line 2738: t/12.fixes.t: =~ -> !~
+   line 2738: t/13.fixes.t: deleted
+   line 2739: t/12.fixes.t: 1 changed
+   line 2740: t/09.fixes.t: + -> -
+   line 2740: t/09.fixes.t: 1 changed
+   line 2740: t/12.fixes.t: deleted
+   line 2741: t/07.coverage.t: deleted
+   line 2742: t/12.fixes.t: next -> last
+   line 2742: t/12.fixes.t: if -> unless
+   line 2742: t/12.fixes.t: =~ -> !~
+   line 2742: t/12.fixes.t: deleted
+   line 2743: t/12.fixes.t: if -> unless
+   line 2743: t/12.fixes.t: =~ -> !~
+   line 2743: t/12.fixes.t: deleted
+   line 2744: t/07.coverage.t: // -> &&
+   line 2744: t/07.coverage.t: deleted
+   line 2747: t/12.fixes.t: if -> unless
+   line 2747: t/12.fixes.t: =~ -> !~
+   line 2747: t/12.fixes.t: deleted
+   line 2748: t/07.coverage.t: 0 changed
+   line 2748: t/12.fixes.t: if -> unless
+   line 2748: t/12.fixes.t: =~ -> !~
+   line 2748: t/12.fixes.t: deleted
+   line 2749: t/06.pipeline.t: 1 changed
+   line 2749: t/11.flow.t: if -> unless
+   line 2749: t/11.flow.t: =~ -> !~
+   line 2749: t/06.pipeline.t: deleted
+   line 2750: t/06.pipeline.t: 0 changed
+   line 2750: t/11.flow.t: if -> unless
+   line 2750: t/11.flow.t: =~ -> !~
+   line 2750: t/06.pipeline.t: deleted
+   line 2751: t/11.flow.t: if -> unless
+   line 2751: t/11.flow.t: =~ -> !~
+   line 2751: t/11.flow.t: deleted
+   line 2752: t/07.coverage.t: deleted
+   line 2757: t/12.fixes.t: '' -> 'x'
+   line 2758: t/12.fixes.t: 1 changed
+   line 2759: t/12.fixes.t: if -> unless
+   line 2759: t/12.fixes.t: =~ -> !~
+   line 2760: t/11.flow.t: .= -> =
+   line 2760: t/12.fixes.t: deleted
+   line 2761: t/12.fixes.t: =~ -> !~
+   line 2762: t/12.fixes.t: deleted
+   line 2763: t/12.fixes.t: =~ -> !~
+   line 2764: t/12.fixes.t: .= -> =
+   line 2764: t/11.flow.t: deleted
+   line 2765: t/11.flow.t: =~ -> !~
+   line 2769: t/11.flow.t: if -> unless
+   line 2769: t/09.fixes.t: >= -> >
+   line 2769: t/11.flow.t: && -> ||
+   line 2770: t/06.pipeline.t: =~ -> !~
+   line 2770: t/06.pipeline.t: deleted
+   line 2771: t/06.pipeline.t: or -> and
+   line 2772: t/06.pipeline.t: + -> -
+   line 2772: t/06.pipeline.t: - -> +
+   line 2772: t/06.pipeline.t: 10 changed
+   line 2772: t/06.pipeline.t: + -> -
+   line 2772: t/06.pipeline.t: - -> +
+   line 2772: t/06.pipeline.t: deleted
+   line 2773: t/11.flow.t: && -> ||
+   line 2776: t/11.flow.t: .= -> =
+   line 2776: t/11.flow.t: deleted
+   line 2777: t/07.coverage.t: =~ -> !~
+   line 2778: t/09.fixes.t: deleted
+   line 2780: t/07.coverage.t: // -> &&
+   line 2787: t/14.fixes.t: 1 changed
+
+TIMED OUT
+   line 757: t/14.fixes.t: deleted
+   line 768: t/04.fixes.t: deleted
+   line 820: t/14.fixes.t: last -> next
+   line 820: t/14.fixes.t: if -> unless
+   line 820: t/14.fixes.t: not dropped
+   line 820: t/14.fixes.t: && -> ||
+   line 820: t/14.fixes.t: deleted
+   line 960: t/14.fixes.t: last -> next
+   line 960: t/14.fixes.t: if -> unless
+   line 960: t/14.fixes.t: == -> !=
+   line 960: t/14.fixes.t: 0 changed
+   line 960: t/14.fixes.t: deleted
+   line 2157: t/14.fixes.t: last -> next
+   line 2157: t/14.fixes.t: deleted
+   line 2171: t/14.fixes.t: || -> &&
+   line 2173: t/14.fixes.t: if -> unless
+   line 2173: t/14.fixes.t: == -> !=
+   line 2173: t/14.fixes.t: 0 changed
+   line 2613: t/12.fixes.t: last -> next
+   line 2613: t/11.flow.t: if -> unless
+   line 2613: t/12.fixes.t: || -> &&
+   line 2613: t/12.fixes.t: deleted
+   line 2614: t/12.fixes.t: deleted
+   line 2631: t/12.fixes.t: deleted
+   line 2780: t/07.coverage.t: deleted

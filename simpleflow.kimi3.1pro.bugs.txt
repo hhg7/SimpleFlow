@@ -1,0 +1,416 @@
+Defects in SimpleFlow, as judged by moonshotai/kimi-k3.1-pro
+SimpleFlow 0.1962, /home/con/Scripts/SimpleFlow as it was at 2026-12-29 11:27
+5 request(s) at high effort: 384789 tokens in, 104845 out
+This script, not the model, looked up each quotation. The findings themselves are unverified, and
+no reproduction was run.
+17 findings
+
+1. A trailing slash makes a failed directory output move into itself, so the next run skips it
+   Kind:        wrong result, high, definite
+   Looked up:   confirmed, line 479
+   Code:        	foreach my $file (sort { (length $b <=> length $a) || ($a cmp $b) } @movable) {
+                		my $aside = "$file.failed";
+   Trigger:     Declare an existing directory output with a trailing slash, such as output_dir => 'out/', and have the step fail.
+   Why:         @unique keeps the caller's original spelling. For 'out/', the aside name becomes 'out/.failed', which is inside the directory being renamed. On Linux, renaming a directory into itself fails, so _move_aside only warns and leaves 'out/' in place. The next task call without overwrite sees that directory and reports done => 'before' without running the command, treating the failed step's output as complete.
+   Correction:  Remove insignificant trailing directory separators (or use a canonpath-normalised movable path) before appending '.failed', taking care to preserve filesystem roots. The destination for 'out/' must be 'out.failed', not 'out/.failed'.
+   Reproduce:   use strict;
+                use warnings;
+                use SimpleFlow qw(task);
+                use File::Temp qw(tempdir);
+                my $dir = tempdir(CLEANUP => 1);
+                chdir $dir or die $!;
+                mkdir 'out' or die $!;
+                open my $fh, '>', 'out/partial' or die $!;
+                print {$fh} 'partial';
+                close $fh;
+                task(cmd => 'exit 1', output_dir => 'out/', overwrite => 1, die => 0, quiet => 1);
+                my $r = task(cmd => 'touch ran', output_dir => 'out/', quiet => 1);
+                print "done=$r->{done}; command output exists=", (-e 'ran' ? 1 : 0), "\n";
+                # The failed output is still out/, so the second call is skipped with done=before.
+
+2. Array-form filenames accept references and silently stringify them as paths
+   Kind:        wrong result, medium, definite
+   Looked up:   confirmed, line 441
+   Code:        	my @bad = grep { (not defined $files[$_]) || (length $files[$_] == 0) } 0 .. $#files;
+                	if (scalar @bad > 0) {
+   Trigger:     Pass a reference as an element of input_files, input_dirs, output_files, or output_dirs, for example output_files => [ {} ].
+   Why:         Only undef and the empty string are rejected. A reference has a nonzero string length, so it passes validation and subsequent filetests silently use a name such as HASH(0x...). The singular forms reject references, but the array forms do not. A dry run even returns successfully with the reference in output_files instead of rejecting an argument that cannot be a filename.
+   Correction:  Include (ref $files[$_] ne '') in the invalid-element test, before calling length(), and reject every reference element in either the input or output list.
+   Reproduce:   use strict;
+                use warnings;
+                use SimpleFlow qw(task);
+                my $r = task(
+                    cmd => 'this is not run',
+                    output_files => [ {} ],
+                    dry_run => 1,
+                    quiet => 1,
+                );
+                print ref($r->{output_files}[0]), "\n"; # HASH: the reference was accepted as a filename
+
+3. Sorting unnormalised names can delete one colliding output while moving another aside
+   Kind:        lost data, medium, definite
+   Looked up:   confirmed, line 479
+   Code:        	foreach my $file (sort { (length $b <=> length $a) || ($a cmp $b) } @movable) {
+                		my $aside = "$file.failed";
+   Trigger:     Declare both 'out' (through a longer ./ alias) and 'out.failed' as outputs, then fail the step; for example output_files => ['././././out', 'out.failed'].
+   Why:         Collision avoidance depends on the longer original spelling being moved first. Here '././././out' is longer than 'out.failed', although its canonical path is shorter. It is therefore processed first. Its destination '././././out.failed' names the other existing output, which is unlinked as an old aside file. The rename then puts the first output there, and the second iteration moves that first output to 'out.failed.failed'. The original contents of 'out.failed' have been deleted, and one reported failed.outputs name does not exist.
+   Correction:  Determine collisions using canonical paths and order moves by the actual source/destination dependency (an output occupying another output's aside name must move first), rather than by the lengths of the caller's original strings.
+   Reproduce:   use strict;
+                use warnings;
+                use SimpleFlow qw(task);
+                use File::Temp qw(tempdir);
+                sub put {
+                    my ($path, $text) = @_;
+                    open my $fh, '>', $path or die $!;
+                    print {$fh} $text;
+                    close $fh;
+                }
+                my $dir = tempdir(CLEANUP => 1);
+                chdir $dir or die $!;
+                put('out', 'FIRST');
+                put('out.failed', 'SECOND');
+                task(
+                    cmd => 'exit 1',
+                    output_files => ['././././out', 'out.failed'],
+                    overwrite => 1,
+                    die => 0,
+                    quiet => 1,
+                );
+                for my $path (glob('out*')) {
+                    open my $fh, '<', $path or die $!;
+                    local $/;
+                    print "$path=", <$fh>, "\n";
+                }
+                # Only out.failed.failed=FIRST remains; SECOND was unlinked.
+
+4. devnull stdin is bypassed when STDIN is closed but descriptor 0 belongs to another handle
+   Kind:        wrong result, medium, definite
+   Looked up:   confirmed, line 1083
+   Code:        my $stdin_fd = fileno STDIN; # undef = closed, -1 = no descriptor, else the descriptor
+                	my $stdin_is_fd0 = ((not defined $stdin_fd) || ($stdin_fd == 0)) ? 1 : 0; # 1 = reopen the glob
+                	my ($saved_stdin, $saved_fd0); # $saved_fd0: undef = fd 0 was closed
+                	if (($r->{stdin} eq 'devnull') && $stdin_is_fd0) {
+                		# a caller may legitimately have closed STDIN: there is then nothing
+   Trigger:     Close the STDIN glob, then open another file so that it receives descriptor 0, and run task() with its default stdin => 'devnull'.
+   Why:         An undefined fileno(STDIN) says that the glob has no descriptor; it does not establish that descriptor 0 is closed. In this case the reopening branch opens /dev/null on some higher free descriptor because descriptor 0 is still occupied. The command therefore inherits the other handle's file as stdin instead of /dev/null. For example, 'cat' captures that file's contents, and the child also advances the open-file offset shared with the caller's handle.
+   Correction:  Determine the state of descriptor 0 independently of fileno(STDIN). If the STDIN glob is closed but descriptor 0 is open, save and replace descriptor 0 through the POSIX::dup/dup2 path, leaving the closed STDIN glob alone, then restore descriptor 0 afterwards.
+   Reproduce:   use strict;
+                use warnings FATAL => 'all';
+                use lib 'lib';
+                use SimpleFlow qw(task);
+                use File::Temp qw(tempdir);
+                my $dir = tempdir(CLEANUP => 1);
+                my $path = "$dir/input";
+                open my $out, '>', $path or die $!;
+                print {$out} "from-fd-zero\n";
+                close $out or die $!;
+                close STDIN or die $!;
+                open my $zero, '<', $path or die $!;
+                die "test setup did not use fd 0" unless fileno($zero) == 0;
+                my $t = task(cmd => 'cat', quiet => 1);
+                print "captured=<$t->{stdout}>; caller offset=" . tell($zero) . "\n";
+
+5. stale_cmd signature reads depend on the caller's input record separator
+   Kind:        wrong result, medium, definite
+   Looked up:   confirmed, line 1334
+   Code:        sysopen(my $fh, $file, Fcntl::O_RDONLY() | $O_NOFOLLOW) or return undef; # none on record
+                	my $signature = <$fh>;
+                	close $fh;
+                	return undef if not defined $signature;
+                	chomp $signature;
+   Trigger:     Run an unchanged stale_cmd step a second time while the caller has localized $/ to a separator that does not occur in the signature file, such as "\0".
+   Why:         The signature file contains one hexadecimal signature followed by a newline. With $/ set to "\0", <$fh> reads the whole file and chomp does not remove its newline, so _read_signature returns the digest with a trailing newline. It differs from the newly computed digest, setting cmd.changed to 1 and re-running a step that should have been skipped. Other non-default values of $/ can similarly truncate or alter the value read.
+   Correction:  Read the record with a locally fixed separator, for example local $/ = "\n" around the read and chomp, or use sysread and validate the fixed-length hexadecimal record without relying on global input state.
+   Reproduce:   use strict;
+                use warnings FATAL => 'all';
+                use lib 'lib';
+                use SimpleFlow qw(task);
+                use File::Temp qw(tempdir);
+                my $dir = tempdir(CLEANUP => 1);
+                chdir $dir or die $!;
+                local $/ = "\0";
+                task(cmd => 'printf x >> runs; : > out', output_file => 'out', stale_cmd => 1, quiet => 1);
+                my $second = task(cmd => 'printf x >> runs; : > out', output_file => 'out', stale_cmd => 1, quiet => 1);
+                print "done=$second->{done}; cmd.changed=$second->{'cmd.changed'}; attempts=$second->{attempts}\n";
+
+6. Reference elements in an array-ref cmd are silently stringified into arguments
+   Kind:        wrong result, medium, definite
+   Looked up:   confirmed, line 1553
+   Code:        		my @undefined_words = grep { not defined $args->{cmd}[$_] } 0 .. $#{ $args->{cmd} };
+                		if (scalar @undefined_words > 0) {
+                			_dump_args($args);
+                			die '"cmd" array ref holds undefined elements at index/indices ' . join(', ', @undefined_words);
+                		}
+   Trigger:     An array-ref command contains a defined reference as one of its words, such as task(cmd => [$^X, '-e', 'print $ARGV[0]', {}]).
+   Why:         The element validation rejects only undef. A hash or array reference therefore passes, after which join() records a string such as HASH(0x...) and the block-form exec in _run_forked passes that stringification to the child as its argument. The command consequently runs with an unintended argument instead of task rejecting the malformed command.
+   Correction:  Reject command elements for which ref $element ne '' as well as undefined elements, before constructing $cmd_string or executing the command.
+   Reproduce:   use strict;
+                use warnings;
+                use SimpleFlow 'task';
+                my $t = task(
+                    cmd => [$^X, '-e', 'print $ARGV[0]', {}],
+                    quiet => 1,
+                );
+                print "the child received: $t->{stdout}\n";
+
+7. task() clobbers the caller's $@ and $? on a successful run
+   Kind:        caller state, medium, definite
+   Looked up:   confirmed, line 1905
+   Code:        	foreach my $attempt (1 .. $attempts) {
+                		$r{attempts} = $attempt;
+                		($interrupted, $launch_error) = _run_once(\%r, $run_cmd, $run_cmd_ref, $cmd_string, \%command_env);
+   Trigger:     Any ordinary task that reaches _run_once, when the caller had a pre-existing $@ or nonzero $?.
+   Why:         _run_once and its callees use eval and wait for the command, overwriting $@ and $?. task neither localizes these variables nor restores their incoming values. After system($^X, '-e', 'exit 7') and an eval that leaves a sentinel in $@, task(cmd => [$^X, '-e', 'exit 0'], quiet => 1) returns with $? changed from the earlier status 1792 to 0 and the sentinel $@ cleared by the successful internal evals. The command's status is already available in the record, so this caller-state loss is unnecessary. $! is likewise left unlocalized.
+   Correction:  Localize $@, $!, and $? for the dynamic extent of task(), while allowing a die from task itself to propagate normally to its caller.
+   Reproduce:   use strict;
+                use warnings;
+                use SimpleFlow 'task';
+                system($^X, '-e', 'exit 7');
+                my $old_status = $?;
+                eval { die "caller sentinel\n" };
+                my $old_error = $@;
+                task(cmd => [$^X, '-e', 'exit 0'], quiet => 1);
+                print 'old status=', $old_status, '; status after task=', $?, "\n";
+                print(($@ eq $old_error) ? '$@ preserved' : '$@ changed', "\n");
+
+8. A failed fork leaves already-started workers running
+   Kind:        process or signal, medium, definite
+   Looked up:   confirmed, line 2128
+   Code:        				my $pid = fork();
+                				if (not defined $pid) {
+                					my $error = $!;
+                					POSIX::sigprocmask(POSIX::SIG_SETMASK(), $caller_mask);
+                					die "fork() failed, so parallel() cannot start task $i: $error";
+   Trigger:     With jobs > 1, at least one worker is already in %running and a later fork() returns undef, for example because the process limit is reached.
+   Why:         The inline die unwinds parallel() immediately. It neither waits for nor terminates the pids already in %running, so a caller that catches the exception is left with orphaned workers still running their commands and writing their logs or output files.
+   Correction:  On a scheduling failure, stop starting new tasks but drain every pid already in %running before propagating the saved error, or terminate and reap those workers according to a documented cleanup policy. Other parent-side exceptions while workers are active need the same cleanup guard.
+   Reproduce:   use strict;
+                use warnings;
+                my ($parent, $forks, $worker);
+                BEGIN {
+                    $parent = $$;
+                    *CORE::GLOBAL::fork = sub {
+                        if ($$ == $parent) {
+                            ++$forks;
+                            if ($forks == 2) { $! = 11; return undef; } # Linux EAGAIN
+                            my $pid = CORE::fork();
+                            $worker = $pid if defined $pid && $pid > 0;
+                            return $pid;
+                        }
+                        return CORE::fork();
+                    };
+                }
+                use SimpleFlow qw(parallel);
+                eval {
+                    parallel(jobs => 2, tasks => [
+                        { cmd => 'sleep 2', quiet => 1 },
+                        { cmd => ':',       quiet => 1 },
+                    ]);
+                };
+                my $alive = ($worker && kill 0, $worker) ? 1 : 0;
+                print "parallel error: $@";
+                print "first worker still present: $alive\n";
+                sleep 3;
+                waitpid($worker, 0) if $worker;
+
+9. parallel() overwrites the caller's $@ and $?
+   Kind:        caller state, medium, definite
+   Looked up:   confirmed, line 2169
+   Code:        			my @finished = grep {
+                				my $waited = waitpid($_, POSIX::WNOHANG());
+                				($waited == $_) || ($waited == -1);
+                			} keys %running;
+   Trigger:     Any successful forked parallel() run, after the caller has meaningful values in $@ or $?.
+   Why:         Each waitpid writes the worker's raw status to $?. Since workers always _exit(0), an ordinary successful run leaves $? as 0 rather than the caller's previous status. The successful eval around Storable::retrieve also clears $@; the jobs => 1 path likewise clears it with its eval around task(). These values are not saved or localized anywhere in parallel(). Internal operations can likewise disturb $!, which is not protected either.
+   Correction:  Save and restore $@, $! and $? around the public call, including exceptional exits (for example with suitable localization at entry), while still using their local values internally to construct errors.
+   Reproduce:   use strict;
+                use warnings;
+                use SimpleFlow qw(parallel);
+                $@ = 'caller exception';
+                $? = 7 << 8;
+                my @records = parallel(jobs => 2, tasks => [
+                    { cmd => ':', dry_run => 1, quiet => 1 },
+                ]);
+                print "records=", scalar(@records), "; exception=<$@>; raw status=$?\n";
+
+10. report() clears the caller's exception variable
+   Kind:        caller state, medium, definite
+   Looked up:   confirmed, line 2247
+   Code:        	while (my $line = <$in>) {
+                		next if $line !~ /\S/;
+                		my $task = eval { _json_decode($line) };
+                		if ((not defined $task) || (ref $task ne 'HASH')) {
+   Trigger:     A successful report() call made while the caller has a nonempty $@.
+   Why:         Every successful JSON-decoding eval sets the global $@ to the empty string, and report() neither localizes nor restores it. The successful File::Temp evals in _write_utf8 also clear it. Consequently report() can erase an exception that the caller had saved for inspection after making the report.
+   Correction:  Preserve and restore $@ at the report() boundary, and protect $! and $? as required as well, without losing the actual exception when report() itself dies.
+   Reproduce:   use strict;
+                use warnings;
+                use File::Temp qw(tempdir);
+                use SimpleFlow qw(report);
+                my $dir = tempdir(CLEANUP => 1);
+                my $trace = "$dir/trace.jsonl";
+                open my $fh, '>', $trace or die $!;
+                print {$fh} '{"cmd":":","will.do":"done"}', "\n";
+                close $fh or die $!;
+                $@ = 'caller exception';
+                report(trace => $trace, html => "$dir/report.html");
+                print "exception after report=<$@>\n";
+
+11. Naming the same file for html and svg silently destroys the HTML report
+   Kind:        lost data, medium, definite
+   Looked up:   confirmed, line 2361
+   Code:        	my @out;
+                	push @out, [$opt{html}, $html, 'report'] if defined $opt{html};
+                	push @out, [$opt{svg}, qq{<?xml version="1.0" encoding="UTF-8"?>\n$flow}, 'diagram'] if defined $opt{svg};
+                	_write_utf8(@out);
+   Trigger:     report(trace => 'trace.jsonl', html => 'result.out', svg => 'result.out').
+   Why:         Both temporary files are queued and written successfully. On Linux the first rename installs the HTML and the second rename replaces that same destination with the SVG. report() then returns normally, although no HTML report remains and the previously generated HTML has been discarded.
+   Correction:  Validate before writing that the html and svg destinations are distinct, rejecting identical paths (and, preferably, equivalent absolute paths) with a clear argument error.
+   Reproduce:   use strict;
+                use warnings;
+                use File::Temp qw(tempdir);
+                use SimpleFlow qw(report);
+                my $dir = tempdir(CLEANUP => 1);
+                my $trace = "$dir/trace.jsonl";
+                open my $fh, '>', $trace or die $!;
+                print {$fh} '{"cmd":":","will.do":"done"}', "\n";
+                close $fh or die $!;
+                my $out = "$dir/result.out";
+                report(trace => $trace, html => $out, svg => $out);
+                open my $in, '<', $out or die $!;
+                my $first = <$in>;
+                print "remaining file begins with: $first";
+
+12. A caller's ignored or reaping SIGCHLD disposition is treated as a child wait status
+   Kind:        process or signal, medium, possible
+   Looked up:   confirmed, line 817
+   Code:        while (1) {
+                		my $waited = waitpid $pid, POSIX::WUNTRACED();
+                		$status = $?;
+                		last if not (($waited == $pid) && POSIX::WIFSTOPPED(${^CHILD_ERROR_NATIVE}));
+                		my $stop = POSIX::WSTOPSIG(${^CHILD_ERROR_NATIVE});
+   Trigger:     Call task() with SIGCHLD set to IGNORE, or with a SIGCHLD handler that reaps the command before this waitpid does.
+   Why:         The loop handles only a return of the command's pid. If waitpid returns -1 because the kernel auto-reaped the child under SIGCHLD=IGNORE, or a caller handler reaped it, the loop still exits and decodes whatever $? contains. That can report exit -1 as though launch failed, or a stale zero status as success; if the failed wait returns before the command ends, it can also return while the command is still running. The exact visible record depends on Perl and the platform's waitpid/auto-reaping behavior, which is why certainty is possible.
+   Correction:  Do not accept a negative waitpid result as a completed command. Ensure this child remains waitable while preserving the caller's disposition on return, or otherwise obtain its real status through coordination with the caller's child reaper; at minimum, diagnose a failed wait instead of decoding stale $?.
+   Reproduce:   use strict;
+                use warnings FATAL => 'all';
+                use lib 'lib';
+                use SimpleFlow qw(task);
+                local $SIG{CHLD} = 'IGNORE';
+                my $t = task(cmd => 'exit 7', die => 0, quiet => 1);
+                print "exit=$t->{exit}; signal=$t->{signal}; will.do=$t->{'will.do'}\n";
+
+13. A NUL in a traced path can escape validation and crash in a filetest
+   Kind:        crash, medium, possible
+   Looked up:   confirmed, line 2660
+   Code:        		next if not defined $names;
+                		return "its \"$field\" is not a list of names"
+                			if (ref $names ne 'ARRAY') || grep { (not defined $_) || (ref $_ ne '') || ($_ eq '') } @$names;
+   Trigger:     A strict-JSON trace task with a normal absolute dir and an input or output name containing an escaped NUL, such as "bad\u0000name".
+   Why:         The name validation accepts embedded NULs. _flow_keys then makes an absolute key and _resolved applies -e to it. On perls that emit the usual "Invalid \0 character" warning for such a filetest, SimpleFlow's FATAL warnings turn that warning into an exception outside the trace-line error handling, so report() crashes instead of rejecting the record with its line number. The finding depends on that Perl filetest-warning behavior.
+   Correction:  Reject NUL in every traced file or directory name, and in dir, in _bad_trace_field so the existing line-specific trace error is used; no filesystem operation should be attempted with such a path.
+   Reproduce:   use strict;
+                use warnings;
+                use File::Temp qw(tempdir);
+                use SimpleFlow qw(report);
+                my $dir = tempdir(CLEANUP => 1);
+                my $trace = "$dir/trace.jsonl";
+                open my $fh, '>', $trace or die $!;
+                print {$fh} '{"cmd":"x","dir":"/tmp","will.do":"done","input_files":["bad\u0000name"]}', "\n";
+                close $fh or die $!;
+                eval { report(trace => $trace, html => "$dir/report.html") };
+                print $@ ? "report died: $@" : "report accepted the path\n";
+
+14. _realpath clobbers the caller's $@ even when path resolution succeeds
+   Kind:        caller state, low, definite
+   Looked up:   confirmed, line 640
+   Code:        sub _realpath {
+                	my $path = shift;
+                	no warnings; # a path it cannot resolve is an undef here, not a warning
+                	return eval { Cwd::realpath($path) };
+   Trigger:     Reach _realpath through a successful task call, such as a locked step whose existing output is skipped, while $@ holds a caller-owned value.
+   Why:         The eval is used to tolerate Cwd::realpath implementations that die, but it is not localised. Every eval replaces $@ with its own result, including clearing it on success. A task that takes output locks calls this helper for an existing parent directory, and the skipped task then returns with the caller's previous $@ cleared or replaced.
+   Correction:  Localise $@ around the eval, for example with local $@, so both successful resolution and a caught realpath exception leave the caller's value unchanged.
+   Reproduce:   use strict;
+                use warnings;
+                use SimpleFlow qw(task);
+                use File::Temp qw(tempdir);
+                my $dir = tempdir(CLEANUP => 1);
+                chdir $dir or die $!;
+                open my $fh, '>', 'out' or die $!;
+                print {$fh} "done\n";
+                close $fh;
+                $@ = 'caller-owned value';
+                task(cmd => 'exit 0', output_file => 'out', lock => 1, quiet => 1);
+                print(($@ eq '') ? "caller \$\@ was cleared\n" : "caller \$\@ survived: $@\n");
+
+15. Trace text validation contradicts report()'s documented string requirement
+   Kind:        documentation, low, definite
+   Looked up:   confirmed, line 2672
+   Code:        	foreach my $field (@TRACE_TEXTS) {
+                		return "its \"$field\" is not a single value" if ref $task->{$field} ne '';
+                	}
+   Trigger:     A trace line such as {"cmd":42,"will.do":"done"}, or one with a number in input_files.
+   Why:         The decoder turns a JSON number into an unreferenced scalar, and this check accepts every unreferenced scalar. report() therefore accepts and displays numeric cmd and dir values, and numeric entries in the file-name lists. The Reports POD says report() dies when a command or dir is not a string or when file and directory names are not a list of strings.
+   Correction:  Enforce the actual JSON string type for cmd, dir and file-name entries, retaining enough type information in the decoder to distinguish JSON strings from numbers and booleans. If arbitrary scalar values are intended instead, amend the POD to remove the explicit string guarantee.
+   Reproduce:   use strict;
+                use warnings;
+                use File::Temp qw(tempdir);
+                use SimpleFlow qw(report);
+                my $dir = tempdir(CLEANUP => 1);
+                my $trace = "$dir/trace.jsonl";
+                open my $fh, '>', $trace or die $!;
+                print {$fh} '{"cmd":42,"will.do":"done"}', "\n";
+                close $fh or die $!;
+                my $n = report(trace => $trace, html => "$dir/report.html");
+                print "numeric cmd accepted; report returned $n\n";
+
+16. The POD promises a full log record, but long fields are clipped in the log
+   Kind:        documentation, low, definite
+   Looked up:   confirmed, line 4434
+   Code:        The log filehandle still receives the full record, and error messages still go
+                to C<STDERR>: asking for less noise is not the same as asking to be kept in the
+                dark about a failure.
+   Trigger:     Pass log_fh and run a successful command whose captured stdout (or another scalar record field) exceeds 4096 characters.
+   Why:         For example, task(cmd => q{perl -e 'print "x" x 5000'}, log_fh => $log, quiet => 1) does not write the full captured stdout to $log. _report() first calls _clipped(), which truncates a scalar field to 4096 characters and appends a skipping marker, and then passes that same clipped copy both to the terminal and to p(..., output => $log_fh). The returned hash retains the full capture, but the log contains only 4096 x characters plus '(...skipping 904 chars...)'. This contradicts the full-record promise here and the similar log_fh descriptions; quiet does not alter that log path.
+   Correction:  Document that log_fh receives the same display-clipped record as the terminal, with scalar fields capped at 4096 characters, while the returned hash retains unclipped values. Alternatively, if a full log is intended, pass the original record rather than the clipped copy when writing to log_fh.
+   Reproduce:   use strict;
+                use warnings FATAL => 'all';
+                use SimpleFlow qw(task);
+                my $path = "simpleflow-log-$$.txt";
+                open my $log, '>', $path or die $!;
+                task(cmd => q{perl -e 'print "x" x 5000'}, log_fh => $log, quiet => 1);
+                close $log or die $!;
+                open my $in, '<', $path or die $!;
+                local $/;
+                my $text = <$in>;
+                close $in;
+                unlink $path;
+                if ($text =~ /\(\.\.\.skipping 904 chars\.\.\.\)/) {
+                    print "the log was clipped; it is not the full record\n";
+                } else {
+                    print "no clipping marker found\n";
+                }
+
+17. The bad-defaults error dump can disclose a task's env_secret value
+   Kind:        wrong result, medium, definite
+   Looked up:   NOT CONFIRMED: this code is not in what was sent for review
+   Code:        	if (scalar @bad_defaults > 0) {
+                		_dump_args($args);
+                		die '%SimpleFlow::DEFAULTS holds ' . join(', ', map { "\"$_\"" } @bad_defaults)
+   Trigger:     A task supplies a valid env_secret for a secret held in %DEFAULTS{env}, while %DEFAULTS also contains an unknown or per-step key.
+   Why:         For example, with %DEFAULTS containing env => { API_TOKEN => 's3cr3t' } and an unknown key, task(cmd => 'true', env_secret => ['API_TOKEN']) reaches this branch. _dump_args is given only %DEFAULTS, whose own env_secret is empty, so it prints API_TOKEN's real value. The task's secret list is not merged into $args until lines 1527-1529, after this dump. Thus a value explicitly named by the task's env_secret is exposed on STDERR.
+   Correction:  Redact this dump using the union of secret names from %DEFAULTS and $given, or perform the environment and secret-name merging before any argument dump.
+   Reproduce:   use strict;
+                use warnings;
+                use SimpleFlow 'task';
+                my $err = '';
+                open STDERR, '>', \$err or die $!;
+                {
+                    local %SimpleFlow::DEFAULTS = (
+                        unknown_option => 1,
+                        env => { API_TOKEN => 's3cr3t' },
+                    );
+                    eval { task(cmd => 'true', env_secret => ['API_TOKEN'], quiet => 1) };
+                }
+                print index($err, 's3cr3t') >= 0 ? "secret was dumped\n" : "secret stayed hidden\n";

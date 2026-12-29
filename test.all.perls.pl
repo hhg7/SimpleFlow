@@ -96,9 +96,10 @@ Run order is oldest perl first. 5.10.1 is the one that catches a use of syntax
 newer than the declared minimum, so it is the row that should report first and
 the one --stop-on-fail should stop on.
 
-A perl that is missing a prerequisite from dist.ini cannot run the suite; it is
-listed as SKIP, with the modules it wants, and does not change the exit status
-unless --no-skip-missing is given. --deps installs them with cpanm first.
+A perl that is missing a prerequisite from dist.ini, runtime or test, or has one
+older than the minimum dist.ini names, cannot run the suite; it is listed as
+SKIP, with the modules it wants, and does not change the exit status unless
+--no-skip-missing is given. --deps installs them with cpanm first.
 
 options:
   -p, --perl VERSION   only this perl (repeatable, comma-separated); accepts
@@ -107,7 +108,8 @@ options:
   -l, --list           list the perls that would be tested, in run order, with
                        each one's reported version and any missing
                        prerequisites, then exit
-      --deps           cpanm any missing prerequisite for that perl first
+      --deps           cpanm any prerequisite that is missing or below its
+                       minimum for that perl first
       --no-skip-missing  count a perl with missing prerequisites as a failure
                        rather than a skip
       --stop-on-fail   abort at the first perl that fails (with -P: launch no
@@ -208,34 +210,48 @@ sub reported {
 	return $reported{$version} = $r;
 }
 
-# The runtime prerequisites, read out of dist.ini so this cannot drift from the
-# distribution's own declaration.
+# The runtime and test prerequisites, as "Module=version", read out of dist.ini
+# so this cannot drift from the distribution's own declaration. There is no
+# Makefile.PL here for `cpanm --installdeps .` to read, which is what
+# ~/Scripts/stats switched to on 2026-11-20, so this does by hand what that
+# does: it reads [Prereqs / TestRequires] as well as [Prereqs], and it keeps the
+# minimum versions. Until 2026-11-21 it did neither, so a perl without
+# Test::Exception or JSON::PP (not core before 5.14), or with 5.10.1's core
+# Test::More 0.92 against the 0.96 that subtest needs, was reported ready and
+# then failed the suite instead of being skipped or fixed by --deps.
 sub prereqs {
 	open my $fh, '<', 'dist.ini' or die "$0: cannot read dist.ini: $!\n";
 	my ($in, @mods) = (0);
 	while (my $line = <$fh>) {
-		if ($line =~ /^\s*\[(.+?)\]/) { $in = $1 eq 'Prereqs'; next }
+		if ($line =~ /^\s*\[(.+?)\]/) {
+			$in = $1 =~ m{^Prereqs(?:\s*/\s*(?:Runtime|Test)Requires)?$};
+			next;
+		}
 		next unless $in;
-		next unless $line =~ /^\s*([A-Za-z_][\w:]*)\s*=/;
+		next unless $line =~ /^\s*([A-Za-z_][\w:]*)\s*=\s*(\S*)/;
 		next if $1 eq 'perl';                # a version, not a module
-		push @mods, $1;
+		push @mods, "$1=" . ($2 eq '' ? 0 : $2);
 	}
 	close $fh;
 	# DDP ships inside Data::Printer but is a separate file, and it is what
 	# lib/SimpleFlow.pm and t/01.t actually load, so a Data::Printer install
 	# that somehow lacks it has to show up here and not as a test failure.
-	push @mods, 'DDP';
+	push @mods, 'DDP=0';
 	return @mods;
 }
 my @prereqs = prereqs();
 
-# Which of @prereqs that perl cannot load, in one child rather than one child
-# per module. Load, not exists: the failure this guards against is a `use` in
-# the suite dying, and only requiring the file reproduces that.
+# Which of @prereqs that perl cannot load at the version dist.ini asks for, in
+# one child rather than one child per module, as cpanm targets: "Module~version",
+# or the bare name when any version will do. Load, not exists: the failure this
+# guards against is a `use` in the suite dying, and only requiring the file
+# reproduces that. The code runs under the perl being tested, so it is 5.10.
 sub missing_prereqs {
 	my $version = shift;
-	my $code = 'my @m; for my $m (@ARGV) { (my $f = $m) =~ s{::}{/}g;'
-		. ' eval { require "$f.pm"; 1 } or push @m, $m } print join " ", @m';
+	my $code = 'my @m; for (@ARGV) { my ($m, $v) = split /=/;'
+		. ' (my $f = $m) =~ s{::}{/}g;'
+		. ' eval { require "$f.pm"; $m->VERSION($v) if $v; 1 }'
+		. ' or push @m, $v ? "$m~$v" : $m } print join " ", @m';
 	open my $fh, '-|', perl_bin($version), '-e', $code, @prereqs
 		or return ('?');
 	my $out = do { local $/; <$fh> };

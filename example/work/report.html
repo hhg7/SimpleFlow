@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock RNA-seq, 3 samples</title>
+<style>
+:root { --bg: #ffffff; --fg: #1f2328; --muted: #656d76; --line: #d0d7de; --done: #1a7f37; --skipped: #8c959f; --failed: #cf222e; --dry: #9a6700; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0d1117; --fg: #e6edf3; --muted: #8d96a0; --line: #30363d; --done: #3fb950; --skipped: #6e7681; --failed: #f85149; --dry: #d29922; } }
+body { background: var(--bg); color: var(--fg); font: 14px/1.4 system-ui, sans-serif; margin: 16px; }
+h1 { font-size: 20px; margin: 0 0 4px; }
+p.summary { color: var(--muted); margin: 0 0 16px; }
+.table { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border-bottom: 1px solid var(--line); padding: 4px 8px; text-align: left; vertical-align: top; }
+th { color: var(--muted); font-weight: 600; white-space: nowrap; }
+td code { white-space: pre-wrap; word-break: break-all; }
+.note { color: var(--muted); }
+.status { font-weight: 600; }
+tr.done .status { color: var(--done); } tr.skipped .status { color: var(--skipped); }
+tr.failed .status { color: var(--failed); } tr.dry .status { color: var(--dry); }
+.lane { position: relative; min-width: 160px; height: 10px; margin-top: 4px; }
+.bar { height: 10px; border-radius: 2px; }
+.bar.done { background: var(--done); } .bar.failed { background: var(--failed); }
+h2 { font-size: 16px; margin: 24px 0 8px; }
+.flow { overflow: auto; max-height: 80vh; border: 1px solid var(--line); border-radius: 4px; }
+</style>
+</head>
+<body>
+<h1>Mock RNA-seq, 3 samples</h1>
+<p class="summary">17 tasks: 14 done, 1 skipped, 1 failed, 1 dry runs</p>
+<div class="table">
+<table>
+<thead><tr><th>#</th><th>status</th><th>command</th><th>started</th><th>seconds</th><th>CPU s</th><th>exit</th><th>signal</th><th>attempts</th><th>source</th><th>timeline</th></tr></thead>
+<tbody>
+<tr class="skipped"><td>1</td><td><span class="status">skipped</span></td><td><code>download ref/genes.gtf</code><div class="note">the annotation</div></td><td></td><td>0.000</td><td>0.00</td><td>0</td><td>0</td><td>0</td><td>pipeline.pl:42</td><td><div class="lane"></div></td></tr>
+<tr class="done"><td>2</td><td><span class="status">done</span></td><td><code>download ref/genome.fa</code><div class="note">the genome</div></td><td>2026-11-17 17:12:11</td><td>0.608</td><td>0.00</td><td>0</td><td>0</td><td>1</td><td>pipeline.pl:43</td><td><div class="lane"><div class="bar done" style="margin-left:0.00%;width:13.84%"></div></div></td></tr>
+<tr class="done"><td>3</td><td><span class="status">done</span></td><td><code>index ref/genome.idx ref/genome.fa</code></td><td>2026-11-17 17:12:11</td><td>0.815</td><td>0.00</td><td>0</td><td>0</td><td>1</td><td>pipeline.pl:44</td><td><div class="lane"><div class="bar done" style="margin-left:13.87%;width:18.55%"></div></div></td></tr>
+<tr class="done"><td>4</td><td><span class="status">done</span></td><td><code>fetch raw/s2.fq</code><div class="note">sample s2</div></td><td>2026-11-17 17:12:12</td><td>0.415</td><td>0.00</td><td>0</td><td>0</td><td>1</td><td>pipeline.pl:47</td><td><div class="lane"><div class="bar done" style="margin-left:32.54%;width:9.44%"></div></div></td></tr>
+<tr class="done"><td>5</td><td><span class="status">done</span></td><td><code>fetch raw/s3.fq</code><div class="note">sample s3</div></td><td>2026-11-17 17:12:12</td><td>0.414</td><td>0.00</td><td>0</td><td>0</td><td>1</td><td>pipeline.pl:47</td><td><div class="lane"><div class="bar done" style="margin-left:32.56%;width:9.42%"></div></div></td></tr>
+<tr class="done"><td>6</td><td><span class="status">done</span></td><td><code>fetch raw/s1.fq</code><div class="note">sample s1</div></td><td>2026-11-17 17:12:12</td><td>0.416</td><td>0.00</td><td>0</td><td>0</td><td>1</td><td>pipeline.pl:47</td><td><div class="lane"><div class="bar done" style="margin-left:32.52%;width:9.47%"></div></div></td></tr>
+<tr class="done"><td>7</td><td><span class="status">done</span></td><td><code>fastqc qc raw/s1.fq raw/s2.fq raw/s3.fq</code><div class="note">quality-check the raw reads</div></td><td>2026-11-17 17:12:13</td><td>0.313</td><td>0.01</td><td>0</td><td>0</td><td>1</td><td>pipeline.pl:50</td><td><div class="lane"><div class="bar done" style="margin-left:42.25%;width:7.13%"></div></div></td></tr>
+<tr class="done"><td>8</td><td><span class="status">done</span></td><td><code>trim trimmed/s1.fq raw/s1.fq</code></td><td>2026-11-17 17:12:13</td><td>0.413</td><td>0.00</td><td>0</td><td>0</td><td>1</td><td>pipeline.pl:52</td><td><div class="lane"><div class="bar done" style="margin-left:49.47%;width:9.39%"></div></div></td></tr>
+<tr class="done"><td>9</td><td><span class="status">done</span></td><td><code>trim trimmed/s3.fq raw/s3.fq</code></td><td>2026-11-17 17:12:13</td><td>0.411</td><td>0.00</td><td>0</td><td>0</td><td>1</td><td>pipeline.pl:52</td><td><div class="lane"><div class="bar done" style="margin-left:49.51%;width:9.35%"></div></div></td></tr>
+<tr class="done"><td>10</td><td><span class="status">done</span></td><td><code>trim trimmed/s2.fq raw/s2.fq</code></td><td>2026-11-17 17:12:13</td><td>0.412</td><td>0.00</td><td>0</td><td>0</td><td>1</td><td>pipeline.pl:52</td><td><div class="lane"><div class="bar done" style="margin-left:49.49%;width:9.38%"></div></div></td></tr>
+<tr class="done"><td>11</td><td><span class="status">done</span></td><td><code>align bam/s1.bam trimmed/s1.fq ref/genome.idx</code></td><td>2026-11-17 17:12:13</td><td>0.716</td><td>0.00</td><td>0</td><td>0</td><td>1</td><td>pipeline.pl:55</td><td><div class="lane"><div class="bar done" style="margin-left:59.56%;width:16.29%"></div></div></td></tr>
+<tr class="done"><td>12</td><td><span class="status">done</span></td><td><code>align bam/s3.bam trimmed/s3.fq ref/genome.idx</code></td><td>2026-11-17 17:12:13</td><td>0.713</td><td>0.00</td><td>0</td><td>0</td><td>1</td><td>pipeline.pl:55</td><td><div class="lane"><div class="bar done" style="margin-left:59.62%;width:16.24%"></div></div></td></tr>
+<tr class="done"><td>13</td><td><span class="status">done</span></td><td><code>align bam/s2.bam trimmed/s2.fq ref/genome.idx</code></td><td>2026-11-17 17:12:13</td><td>0.715</td><td>0.00</td><td>0</td><td>0</td><td>1</td><td>pipeline.pl:55</td><td><div class="lane"><div class="bar done" style="margin-left:59.59%;width:16.27%"></div></div></td></tr>
+<tr class="done"><td>14</td><td><span class="status">done</span></td><td><code>count counts.tsv ref/genes.gtf bam/s1.bam bam/s2.bam bam/s3.bam</code></td><td>2026-11-17 17:12:14</td><td>0.516</td><td>0.02</td><td>0</td><td>0</td><td>1</td><td>pipeline.pl:59</td><td><div class="lane"><div class="bar done" style="margin-left:76.19%;width:11.75%"></div></div></td></tr>
+<tr class="done"><td>15</td><td><span class="status">done</span></td><td><code>summarize summary.html counts.tsv</code><div class="note">QC and counts on one page</div></td><td>2026-11-17 17:12:15</td><td>0.314</td><td>0.00</td><td>0</td><td>0</td><td>1</td><td>pipeline.pl:60</td><td><div class="lane"><div class="bar done" style="margin-left:87.97%;width:7.14%"></div></div></td></tr>
+<tr class="failed"><td>16</td><td><span class="status">FAILED</span></td><td><code>plot plots.pdf counts.tsv</code></td><td>2026-11-17 17:12:15</td><td>0.214</td><td>0.02</td><td>3</td><td>0</td><td>1</td><td>pipeline.pl:63</td><td><div class="lane"><div class="bar failed" style="margin-left:95.14%;width:4.86%"></div></div></td></tr>
+<tr class="dry"><td>17</td><td><span class="status">dry run</span></td><td><code>publish published.txt summary.html</code><div class="note">a dry run</div></td><td></td><td>0.000</td><td>0.00</td><td>0</td><td>0</td><td>0</td><td>pipeline.pl:64</td><td><div class="lane"></div></td></tr>
+</tbody>
+</table>
+</div>
+<h2>Flow</h2>
+<div class="flow">
+<svg xmlns="http://www.w3.org/2000/svg" class="sf-flow" width="1744" height="358" viewBox="0 0 1744 358" role="img" aria-label="the flow of 17 tasks">
+<style>
+.sf-bg { fill: #ffffff; }
+.sf-task rect { fill: #ffffff; stroke: #656d76; stroke-width: 1.5; }
+.sf-done rect { stroke: #1a7f37; } .sf-done .sf-head { fill: #1a7f37; }
+.sf-failed rect { stroke: #cf222e; } .sf-failed .sf-head { fill: #cf222e; }
+.sf-dry rect { stroke: #9a6700; } .sf-dry .sf-head { fill: #9a6700; }
+.sf-skipped rect { stroke: #8c959f; } .sf-skipped .sf-head { fill: #8c959f; }
+.sf-task text { fill: #1f2328; }
+.sf-edge { fill: none; stroke: #8c959f; stroke-width: 1.5; }
+.sf-arrow { fill: #8c959f; }
+.sf-task text { font-family: ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace; font-size: 11px; }
+.sf-head { font-weight: bold; }
+@media (prefers-color-scheme: dark) {
+.sf-bg { fill: #0d1117; }
+.sf-task rect { fill: #0d1117; stroke: #8d96a0; stroke-width: 1.5; }
+.sf-done rect { stroke: #3fb950; } .sf-done .sf-head { fill: #3fb950; }
+.sf-failed rect { stroke: #f85149; } .sf-failed .sf-head { fill: #f85149; }
+.sf-dry rect { stroke: #d29922; } .sf-dry .sf-head { fill: #d29922; }
+.sf-skipped rect { stroke: #6e7681; } .sf-skipped .sf-head { fill: #6e7681; }
+.sf-task text { fill: #e6edf3; }
+.sf-edge { fill: none; stroke: #6e7681; stroke-width: 1.5; }
+.sf-arrow { fill: #6e7681; }
+}
+</style>
+<defs><marker id="sf-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="sf-arrow" d="M 0 0 L 10 5 L 0 10 z"/></marker></defs>
+<rect class="sf-bg" width="1744" height="358"/>
+<path class="sf-edge" d="M 252 63 C 280 63, 280 34, 308 34 L 548 34 C 576 34, 576 63, 604 63 L 844 63 C 872 63, 872 150, 900 150" marker-end="url(#sf-arrow)"><title>ref/genes.gtf</title></path>
+<path class="sf-edge" d="M 252 121 C 280 121, 280 150, 308 150" marker-end="url(#sf-arrow)"><title>ref/genome.fa</title></path>
+<path class="sf-edge" d="M 844 237 C 872 237, 872 150, 900 150" marker-end="url(#sf-arrow)"><title>bam/s1.bam</title></path>
+<path class="sf-edge" d="M 844 179 C 872 179, 872 150, 900 150" marker-end="url(#sf-arrow)"><title>bam/s3.bam</title></path>
+<path class="sf-edge" d="M 844 121 C 872 121, 872 150, 900 150" marker-end="url(#sf-arrow)"><title>bam/s2.bam</title></path>
+<path class="sf-edge" d="M 1140 150 C 1168 150, 1168 208, 1196 208" marker-end="url(#sf-arrow)"><title>counts.tsv</title></path>
+<path class="sf-edge" d="M 1140 150 C 1168 150, 1168 150, 1196 150" marker-end="url(#sf-arrow)"><title>counts.tsv</title></path>
+<path class="sf-edge" d="M 1436 208 C 1464 208, 1464 179, 1492 179" marker-end="url(#sf-arrow)"><title>summary.html</title></path>
+<path class="sf-edge" d="M 548 150 C 576 150, 576 237, 604 237" marker-end="url(#sf-arrow)"><title>ref/genome.idx</title></path>
+<path class="sf-edge" d="M 548 150 C 576 150, 576 179, 604 179" marker-end="url(#sf-arrow)"><title>ref/genome.idx</title></path>
+<path class="sf-edge" d="M 548 150 C 576 150, 576 121, 604 121" marker-end="url(#sf-arrow)"><title>ref/genome.idx</title></path>
+<path class="sf-edge" d="M 252 179 C 280 179, 280 324, 308 324" marker-end="url(#sf-arrow)"><title>raw/s2.fq</title></path>
+<path class="sf-edge" d="M 252 179 C 280 179, 280 92, 308 92" marker-end="url(#sf-arrow)"><title>raw/s2.fq</title></path>
+<path class="sf-edge" d="M 252 237 C 280 237, 280 324, 308 324" marker-end="url(#sf-arrow)"><title>raw/s3.fq</title></path>
+<path class="sf-edge" d="M 252 237 C 280 237, 280 208, 308 208" marker-end="url(#sf-arrow)"><title>raw/s3.fq</title></path>
+<path class="sf-edge" d="M 252 295 C 280 295, 280 324, 308 324" marker-end="url(#sf-arrow)"><title>raw/s1.fq</title></path>
+<path class="sf-edge" d="M 252 295 C 280 295, 280 266, 308 266" marker-end="url(#sf-arrow)"><title>raw/s1.fq</title></path>
+<path class="sf-edge" d="M 548 324 C 576 324, 576 295, 604 295 L 844 295 C 872 295, 872 208, 900 208 L 1140 208 C 1168 208, 1168 208, 1196 208" marker-end="url(#sf-arrow)"><title>qc</title></path>
+<path class="sf-edge" d="M 548 266 C 576 266, 576 237, 604 237" marker-end="url(#sf-arrow)"><title>trimmed/s1.fq</title></path>
+<path class="sf-edge" d="M 548 208 C 576 208, 576 179, 604 179" marker-end="url(#sf-arrow)"><title>trimmed/s3.fq</title></path>
+<path class="sf-edge" d="M 548 92 C 576 92, 576 121, 604 121" marker-end="url(#sf-arrow)"><title>trimmed/s2.fq</title></path>
+<g class="sf-task sf-skipped"><title>#1 skipped
+download ref/genes.gtf
+the annotation
+outputs: ref/genes.gtf</title><rect x="12" y="41" width="240" height="44" rx="4"/><text class="sf-head" x="20" y="58">#1 skipped</text><text x="20" y="75">download ref/genes.gtf</text></g>
+<g class="sf-task sf-done"><title>#2 done
+download ref/genome.fa
+the genome
+outputs: ref/genome.fa</title><rect x="12" y="99" width="240" height="44" rx="4"/><text class="sf-head" x="20" y="116">#2 done</text><text x="20" y="133">download ref/genome.fa</text></g>
+<g class="sf-task sf-done"><title>#3 done
+index ref/genome.idx ref/genome.fa
+inputs: ref/genome.fa
+outputs: ref/genome.idx</title><rect x="308" y="128" width="240" height="44" rx="4"/><text class="sf-head" x="316" y="145">#3 done</text><text x="316" y="162">index ref/genome.idx ref/genome.…</text></g>
+<g class="sf-task sf-done"><title>#4 done
+fetch raw/s2.fq
+sample s2
+outputs: raw/s2.fq</title><rect x="12" y="157" width="240" height="44" rx="4"/><text class="sf-head" x="20" y="174">#4 done</text><text x="20" y="191">fetch raw/s2.fq</text></g>
+<g class="sf-task sf-done"><title>#5 done
+fetch raw/s3.fq
+sample s3
+outputs: raw/s3.fq</title><rect x="12" y="215" width="240" height="44" rx="4"/><text class="sf-head" x="20" y="232">#5 done</text><text x="20" y="249">fetch raw/s3.fq</text></g>
+<g class="sf-task sf-done"><title>#6 done
+fetch raw/s1.fq
+sample s1
+outputs: raw/s1.fq</title><rect x="12" y="273" width="240" height="44" rx="4"/><text class="sf-head" x="20" y="290">#6 done</text><text x="20" y="307">fetch raw/s1.fq</text></g>
+<g class="sf-task sf-done"><title>#7 done
+fastqc qc raw/s1.fq raw/s2.fq raw/s3.fq
+quality-check the raw reads
+inputs: raw/s1.fq, raw/s2.fq, raw/s3.fq
+outputs: qc</title><rect x="308" y="302" width="240" height="44" rx="4"/><text class="sf-head" x="316" y="319">#7 done</text><text x="316" y="336">fastqc qc raw/s1.fq raw/s2.fq ra…</text></g>
+<g class="sf-task sf-done"><title>#8 done
+trim trimmed/s1.fq raw/s1.fq
+inputs: raw/s1.fq
+outputs: trimmed/s1.fq</title><rect x="308" y="244" width="240" height="44" rx="4"/><text class="sf-head" x="316" y="261">#8 done</text><text x="316" y="278">trim trimmed/s1.fq raw/s1.fq</text></g>
+<g class="sf-task sf-done"><title>#9 done
+trim trimmed/s3.fq raw/s3.fq
+inputs: raw/s3.fq
+outputs: trimmed/s3.fq</title><rect x="308" y="186" width="240" height="44" rx="4"/><text class="sf-head" x="316" y="203">#9 done</text><text x="316" y="220">trim trimmed/s3.fq raw/s3.fq</text></g>
+<g class="sf-task sf-done"><title>#10 done
+trim trimmed/s2.fq raw/s2.fq
+inputs: raw/s2.fq
+outputs: trimmed/s2.fq</title><rect x="308" y="70" width="240" height="44" rx="4"/><text class="sf-head" x="316" y="87">#10 done</text><text x="316" y="104">trim trimmed/s2.fq raw/s2.fq</text></g>
+<g class="sf-task sf-done"><title>#11 done
+align bam/s1.bam trimmed/s1.fq ref/genome.idx
+inputs: trimmed/s1.fq, ref/genome.idx
+outputs: bam/s1.bam</title><rect x="604" y="215" width="240" height="44" rx="4"/><text class="sf-head" x="612" y="232">#11 done</text><text x="612" y="249">align bam/s1.bam trimmed/s1.fq r…</text></g>
+<g class="sf-task sf-done"><title>#12 done
+align bam/s3.bam trimmed/s3.fq ref/genome.idx
+inputs: trimmed/s3.fq, ref/genome.idx
+outputs: bam/s3.bam</title><rect x="604" y="157" width="240" height="44" rx="4"/><text class="sf-head" x="612" y="174">#12 done</text><text x="612" y="191">align bam/s3.bam trimmed/s3.fq r…</text></g>
+<g class="sf-task sf-done"><title>#13 done
+align bam/s2.bam trimmed/s2.fq ref/genome.idx
+inputs: trimmed/s2.fq, ref/genome.idx
+outputs: bam/s2.bam</title><rect x="604" y="99" width="240" height="44" rx="4"/><text class="sf-head" x="612" y="116">#13 done</text><text x="612" y="133">align bam/s2.bam trimmed/s2.fq r…</text></g>
+<g class="sf-task sf-done"><title>#14 done
+count counts.tsv ref/genes.gtf bam/s1.bam bam/s2.bam bam/s3.bam
+inputs: ref/genes.gtf, bam/s1.bam, bam/s2.bam, bam/s3.bam
+outputs: counts.tsv</title><rect x="900" y="128" width="240" height="44" rx="4"/><text class="sf-head" x="908" y="145">#14 done</text><text x="908" y="162">count counts.tsv ref/genes.gtf b…</text></g>
+<g class="sf-task sf-done"><title>#15 done
+summarize summary.html counts.tsv
+QC and counts on one page
+inputs: counts.tsv, qc
+outputs: summary.html</title><rect x="1196" y="186" width="240" height="44" rx="4"/><text class="sf-head" x="1204" y="203">#15 done</text><text x="1204" y="220">summarize summary.html counts.tsv</text></g>
+<g class="sf-task sf-failed"><title>#16 FAILED
+plot plots.pdf counts.tsv
+inputs: counts.tsv
+outputs: plots.pdf</title><rect x="1196" y="128" width="240" height="44" rx="4"/><text class="sf-head" x="1204" y="145">#16 FAILED</text><text x="1204" y="162">plot plots.pdf counts.tsv</text></g>
+<g class="sf-task sf-dry"><title>#17 dry run
+publish published.txt summary.html
+a dry run
+inputs: summary.html
+outputs: published.txt</title><rect x="1492" y="157" width="240" height="44" rx="4"/><text class="sf-head" x="1500" y="174">#17 dry run</text><text x="1500" y="191">publish published.txt summary.ht…</text></g>
+</svg>
+</div>
+</body>
+</html>

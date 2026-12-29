@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" class="sf-flow" width="1744" height="358" viewBox="0 0 1744 358" role="img" aria-label="the flow of 17 tasks">
+<style>
+.sf-bg { fill: #ffffff; }
+.sf-task rect { fill: #ffffff; stroke: #656d76; stroke-width: 1.5; }
+.sf-done rect { stroke: #1a7f37; } .sf-done .sf-head { fill: #1a7f37; }
+.sf-failed rect { stroke: #cf222e; } .sf-failed .sf-head { fill: #cf222e; }
+.sf-dry rect { stroke: #9a6700; } .sf-dry .sf-head { fill: #9a6700; }
+.sf-skipped rect { stroke: #8c959f; } .sf-skipped .sf-head { fill: #8c959f; }
+.sf-task text { fill: #1f2328; }
+.sf-edge { fill: none; stroke: #8c959f; stroke-width: 1.5; }
+.sf-arrow { fill: #8c959f; }
+.sf-task text { font-family: ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace; font-size: 11px; }
+.sf-head { font-weight: bold; }
+@media (prefers-color-scheme: dark) {
+.sf-bg { fill: #0d1117; }
+.sf-task rect { fill: #0d1117; stroke: #8d96a0; stroke-width: 1.5; }
+.sf-done rect { stroke: #3fb950; } .sf-done .sf-head { fill: #3fb950; }
+.sf-failed rect { stroke: #f85149; } .sf-failed .sf-head { fill: #f85149; }
+.sf-dry rect { stroke: #d29922; } .sf-dry .sf-head { fill: #d29922; }
+.sf-skipped rect { stroke: #6e7681; } .sf-skipped .sf-head { fill: #6e7681; }
+.sf-task text { fill: #e6edf3; }
+.sf-edge { fill: none; stroke: #6e7681; stroke-width: 1.5; }
+.sf-arrow { fill: #6e7681; }
+}
+</style>
+<defs><marker id="sf-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="sf-arrow" d="M 0 0 L 10 5 L 0 10 z"/></marker></defs>
+<rect class="sf-bg" width="1744" height="358"/>
+<path class="sf-edge" d="M 252 63 C 280 63, 280 34, 308 34 L 548 34 C 576 34, 576 63, 604 63 L 844 63 C 872 63, 872 150, 900 150" marker-end="url(#sf-arrow)"><title>ref/genes.gtf</title></path>
+<path class="sf-edge" d="M 252 121 C 280 121, 280 150, 308 150" marker-end="url(#sf-arrow)"><title>ref/genome.fa</title></path>
+<path class="sf-edge" d="M 844 237 C 872 237, 872 150, 900 150" marker-end="url(#sf-arrow)"><title>bam/s1.bam</title></path>
+<path class="sf-edge" d="M 844 179 C 872 179, 872 150, 900 150" marker-end="url(#sf-arrow)"><title>bam/s3.bam</title></path>
+<path class="sf-edge" d="M 844 121 C 872 121, 872 150, 900 150" marker-end="url(#sf-arrow)"><title>bam/s2.bam</title></path>
+<path class="sf-edge" d="M 1140 150 C 1168 150, 1168 208, 1196 208" marker-end="url(#sf-arrow)"><title>counts.tsv</title></path>
+<path class="sf-edge" d="M 1140 150 C 1168 150, 1168 150, 1196 150" marker-end="url(#sf-arrow)"><title>counts.tsv</title></path>
+<path class="sf-edge" d="M 1436 208 C 1464 208, 1464 179, 1492 179" marker-end="url(#sf-arrow)"><title>summary.html</title></path>
+<path class="sf-edge" d="M 548 150 C 576 150, 576 237, 604 237" marker-end="url(#sf-arrow)"><title>ref/genome.idx</title></path>
+<path class="sf-edge" d="M 548 150 C 576 150, 576 179, 604 179" marker-end="url(#sf-arrow)"><title>ref/genome.idx</title></path>
+<path class="sf-edge" d="M 548 150 C 576 150, 576 121, 604 121" marker-end="url(#sf-arrow)"><title>ref/genome.idx</title></path>
+<path class="sf-edge" d="M 252 179 C 280 179, 280 324, 308 324" marker-end="url(#sf-arrow)"><title>raw/s2.fq</title></path>
+<path class="sf-edge" d="M 252 179 C 280 179, 280 92, 308 92" marker-end="url(#sf-arrow)"><title>raw/s2.fq</title></path>
+<path class="sf-edge" d="M 252 237 C 280 237, 280 324, 308 324" marker-end="url(#sf-arrow)"><title>raw/s3.fq</title></path>
+<path class="sf-edge" d="M 252 237 C 280 237, 280 208, 308 208" marker-end="url(#sf-arrow)"><title>raw/s3.fq</title></path>
+<path class="sf-edge" d="M 252 295 C 280 295, 280 324, 308 324" marker-end="url(#sf-arrow)"><title>raw/s1.fq</title></path>
+<path class="sf-edge" d="M 252 295 C 280 295, 280 266, 308 266" marker-end="url(#sf-arrow)"><title>raw/s1.fq</title></path>
+<path class="sf-edge" d="M 548 324 C 576 324, 576 295, 604 295 L 844 295 C 872 295, 872 208, 900 208 L 1140 208 C 1168 208, 1168 208, 1196 208" marker-end="url(#sf-arrow)"><title>qc</title></path>
+<path class="sf-edge" d="M 548 266 C 576 266, 576 237, 604 237" marker-end="url(#sf-arrow)"><title>trimmed/s1.fq</title></path>
+<path class="sf-edge" d="M 548 208 C 576 208, 576 179, 604 179" marker-end="url(#sf-arrow)"><title>trimmed/s3.fq</title></path>
+<path class="sf-edge" d="M 548 92 C 576 92, 576 121, 604 121" marker-end="url(#sf-arrow)"><title>trimmed/s2.fq</title></path>
+<g class="sf-task sf-skipped"><title>#1 skipped
+download ref/genes.gtf
+the annotation
+outputs: ref/genes.gtf</title><rect x="12" y="41" width="240" height="44" rx="4"/><text class="sf-head" x="20" y="58">#1 skipped</text><text x="20" y="75">download ref/genes.gtf</text></g>
+<g class="sf-task sf-done"><title>#2 done
+download ref/genome.fa
+the genome
+outputs: ref/genome.fa</title><rect x="12" y="99" width="240" height="44" rx="4"/><text class="sf-head" x="20" y="116">#2 done</text><text x="20" y="133">download ref/genome.fa</text></g>
+<g class="sf-task sf-done"><title>#3 done
+index ref/genome.idx ref/genome.fa
+inputs: ref/genome.fa
+outputs: ref/genome.idx</title><rect x="308" y="128" width="240" height="44" rx="4"/><text class="sf-head" x="316" y="145">#3 done</text><text x="316" y="162">index ref/genome.idx ref/genome.…</text></g>
+<g class="sf-task sf-done"><title>#4 done
+fetch raw/s2.fq
+sample s2
+outputs: raw/s2.fq</title><rect x="12" y="157" width="240" height="44" rx="4"/><text class="sf-head" x="20" y="174">#4 done</text><text x="20" y="191">fetch raw/s2.fq</text></g>
+<g class="sf-task sf-done"><title>#5 done
+fetch raw/s3.fq
+sample s3
+outputs: raw/s3.fq</title><rect x="12" y="215" width="240" height="44" rx="4"/><text class="sf-head" x="20" y="232">#5 done</text><text x="20" y="249">fetch raw/s3.fq</text></g>
+<g class="sf-task sf-done"><title>#6 done
+fetch raw/s1.fq
+sample s1
+outputs: raw/s1.fq</title><rect x="12" y="273" width="240" height="44" rx="4"/><text class="sf-head" x="20" y="290">#6 done</text><text x="20" y="307">fetch raw/s1.fq</text></g>
+<g class="sf-task sf-done"><title>#7 done
+fastqc qc raw/s1.fq raw/s2.fq raw/s3.fq
+quality-check the raw reads
+inputs: raw/s1.fq, raw/s2.fq, raw/s3.fq
+outputs: qc</title><rect x="308" y="302" width="240" height="44" rx="4"/><text class="sf-head" x="316" y="319">#7 done</text><text x="316" y="336">fastqc qc raw/s1.fq raw/s2.fq ra…</text></g>
+<g class="sf-task sf-done"><title>#8 done
+trim trimmed/s1.fq raw/s1.fq
+inputs: raw/s1.fq
+outputs: trimmed/s1.fq</title><rect x="308" y="244" width="240" height="44" rx="4"/><text class="sf-head" x="316" y="261">#8 done</text><text x="316" y="278">trim trimmed/s1.fq raw/s1.fq</text></g>
+<g class="sf-task sf-done"><title>#9 done
+trim trimmed/s3.fq raw/s3.fq
+inputs: raw/s3.fq
+outputs: trimmed/s3.fq</title><rect x="308" y="186" width="240" height="44" rx="4"/><text class="sf-head" x="316" y="203">#9 done</text><text x="316" y="220">trim trimmed/s3.fq raw/s3.fq</text></g>
+<g class="sf-task sf-done"><title>#10 done
+trim trimmed/s2.fq raw/s2.fq
+inputs: raw/s2.fq
+outputs: trimmed/s2.fq</title><rect x="308" y="70" width="240" height="44" rx="4"/><text class="sf-head" x="316" y="87">#10 done</text><text x="316" y="104">trim trimmed/s2.fq raw/s2.fq</text></g>
+<g class="sf-task sf-done"><title>#11 done
+align bam/s1.bam trimmed/s1.fq ref/genome.idx
+inputs: trimmed/s1.fq, ref/genome.idx
+outputs: bam/s1.bam</title><rect x="604" y="215" width="240" height="44" rx="4"/><text class="sf-head" x="612" y="232">#11 done</text><text x="612" y="249">align bam/s1.bam trimmed/s1.fq r…</text></g>
+<g class="sf-task sf-done"><title>#12 done
+align bam/s3.bam trimmed/s3.fq ref/genome.idx
+inputs: trimmed/s3.fq, ref/genome.idx
+outputs: bam/s3.bam</title><rect x="604" y="157" width="240" height="44" rx="4"/><text class="sf-head" x="612" y="174">#12 done</text><text x="612" y="191">align bam/s3.bam trimmed/s3.fq r…</text></g>
+<g class="sf-task sf-done"><title>#13 done
+align bam/s2.bam trimmed/s2.fq ref/genome.idx
+inputs: trimmed/s2.fq, ref/genome.idx
+outputs: bam/s2.bam</title><rect x="604" y="99" width="240" height="44" rx="4"/><text class="sf-head" x="612" y="116">#13 done</text><text x="612" y="133">align bam/s2.bam trimmed/s2.fq r…</text></g>
+<g class="sf-task sf-done"><title>#14 done
+count counts.tsv ref/genes.gtf bam/s1.bam bam/s2.bam bam/s3.bam
+inputs: ref/genes.gtf, bam/s1.bam, bam/s2.bam, bam/s3.bam
+outputs: counts.tsv</title><rect x="900" y="128" width="240" height="44" rx="4"/><text class="sf-head" x="908" y="145">#14 done</text><text x="908" y="162">count counts.tsv ref/genes.gtf b…</text></g>
+<g class="sf-task sf-done"><title>#15 done
+summarize summary.html counts.tsv
+QC and counts on one page
+inputs: counts.tsv, qc
+outputs: summary.html</title><rect x="1196" y="186" width="240" height="44" rx="4"/><text class="sf-head" x="1204" y="203">#15 done</text><text x="1204" y="220">summarize summary.html counts.tsv</text></g>
+<g class="sf-task sf-failed"><title>#16 FAILED
+plot plots.pdf counts.tsv
+inputs: counts.tsv
+outputs: plots.pdf</title><rect x="1196" y="128" width="240" height="44" rx="4"/><text class="sf-head" x="1204" y="145">#16 FAILED</text><text x="1204" y="162">plot plots.pdf counts.tsv</text></g>
+<g class="sf-task sf-dry"><title>#17 dry run
+publish published.txt summary.html
+a dry run
+inputs: summary.html
+outputs: published.txt</title><rect x="1492" y="157" width="240" height="44" rx="4"/><text class="sf-head" x="1500" y="174">#17 dry run</text><text x="1500" y="191">publish published.txt summary.ht…</text></g>
+</svg>

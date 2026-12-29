@@ -152,7 +152,7 @@ flat key/value list or a single hash reference; the only required key is `cmd`.
 | `output_files` | scalar or array  | `undef` | File(s) expected to exist **after** running; used both for the missing-output check and for [skip detection](#skipping-completed-work). |
 | `output_file`  | scalar           | `undef` | Convenience form of `output_files` for a **single** file. Must be a plain filename (not a reference). Cannot be combined with `output_files`. |
 | `lock`         | bool             | `0`     | Hold a lock on the outputs while the step runs, so that a second copy of the pipeline waits for this one. See [Locking](#locking). |
-| `log_fh`       | open filehandle  | `undef` | If given, the full result record is also written here. Must be a real, open filehandle; `task` switches it to autoflush. |
+| `log_fh`       | open filehandle  | `undef` | If given, the result record is also written here, with any text over 4,096 characters cut short. Must be a real, open filehandle; `task` switches it to autoflush. |
 | `mem`          | e.g. `'16G'`     | `undef` | Memory to ask the executor for. |
 | `note`         | scalar           | `''`    | Free-text note copied into the result and the log. |
 | `overwrite`    | bool             | `0`     | If false and all `output_files` already exist, the command is skipped. Set true to always run. |
@@ -174,7 +174,9 @@ flat key/value list or a single hash reference; the only required key is `cmd`.
 Any key but those naming a particular step can also be given once for the whole
 program; see [Defaults for a whole pipeline](#defaults-for-a-whole-pipeline).
 
-Passing an unrecognised key, an undefined or empty filename, a `cmd` that is
+Passing an unrecognised key, an undefined or empty filename, a reference as a
+filename or as a word of a list `cmd` (unless it is an object that stands for a
+string, as Path::Tiny's do), a `cmd` that is
 neither a string nor an array ref, or a non-filehandle `log_fh` causes `task`
 to die: these are usually mistakes worth catching early. Giving both
 `output_file` and `output_files` (or both `input_file` and `input_files`), or a
@@ -203,7 +205,7 @@ execution-only fields simply hold their empty values (`exit` and `signal` are
 | `signal`           | Signal number if the command process was killed by a signal, else `0`. A non-zero `signal` makes the step `"FAILED"`, even though `exit` is then `0`. Always `0` on Windows (no POSIX signals). |
 | `timed.out`        | `1` if the command was killed for exceeding its `timeout`, else `0`. |
 | `out.of.date`      | `1` if `stale` was set and an input was newer than an output, else `0`. |
-| `stdout`, `stderr` | Captured output, with trailing whitespace stripped; `''` for a stream sent to `stdout_file` or `stderr_file`. When the command could not be launched at all (`exit` is `-1`), `stderr` says why, e.g. `cannot run "x": No such file or directory`. |
+| `stdout`, `stderr` | Captured output, with trailing whitespace stripped; `''` for a stream sent to `stdout_file` or `stderr_file`. When the command could not be launched at all (`exit` is `-1`), `stderr` says why, e.g. `cannot run "x": No such file or directory`; with `stderr_file`, that file does. |
 | `conda_env`, `container`, `container_args`, `container_engine`, `die`, `dry_run`, `env`, `env_secret`, `executor`, `executor_args`, `lock`, `mem`, `note`, `overwrite`, `protect`, `quiet`, `retries`, `retry_delay`, `stale`, `stale_cmd`, `stderr_file`, `stdin`, `stdout_file`, `threads`, `timeout`, `walltime`, `wrapper` | The (defaulted) argument values used. A string option not given is `''`, a list `[]`, `env` is `{}`, and `threads` is `0`. The values `env_secret` names are `(secret)` in `env`. The hooks are not recorded: they are code. |
 | `output_files`     | Array ref of the output files (a scalar argument, or an `output_file`, is normalised to a one-element array). |
 | `output_dirs`      | Array ref of the output directories, normalised as `output_files` is. |
@@ -308,6 +310,10 @@ while your script has it to give.
 If one of your own signal handlers dies while a command runs, the command's
 group is killed and waited for before the exception reaches your code.
 Before 0.192 the command was left running.
+
+A `SIGCHLD` handler of yours is held back while a command runs, as it is under
+`system`, and called once afterwards, so that it cannot take the command's exit
+status. A `SIGCHLD` your script ignores stays ignored, by the command as well.
 
 An `alarm` your script already had pending is kept: it is put back when the
 command finishes, less the time the command took, and if it fell due while the
@@ -554,7 +560,9 @@ for docker, with your own user and group, so that the files the command makes
 are yours. `container_engine => 'singularity'` or `'apptainer'` runs
 `singularity exec` with the working directory bound instead. The variables
 `env` sets are passed into a docker or podman container by name; singularity
-and apptainer pass the whole environment through themselves.
+and apptainer pass the whole environment through themselves. An `undef` in `env`
+also removes a variable that a docker or podman image sets; podman has the option
+for that, `--unsetenv`, from 4.0.0.
 
 `conda_env` runs `conda run -n <name>`, or `-p <path>` for a path.
 
@@ -604,8 +612,9 @@ that is a lot of scrollback, so `quiet => 1` suppresses it:
         quiet    => 1,
     );
 
-The log filehandle still receives the full record, and error messages still go
-to `STDERR`: asking for less noise is not the same as asking to be kept in the
+The log filehandle still receives the record, and error messages still go to
+`STDERR`. The log, like the terminal, shows at most 4,096 characters of any one
+field, and says how long it was; the returned record holds all of it. Asking for less noise is not the same as asking to be kept in the
 dark about a failure.
 
 ## Standard input
@@ -634,12 +643,19 @@ that really does read the data your script was given — ask for it:
 
 `'inherit'` is the behaviour of 0.162 and earlier, and comes with its hazards:
 the command consumes input your own script can then no longer read, and a
-command that prompts will hang exactly as it used to. The caller's standard
-input is saved and restored around every run either way, including when the
-command dies, and a caller that had closed it keeps it closed. A `STDIN` that
-is not descriptor 0, such as one opened on an in-memory scalar, is not the
-command's standard input in any case: it is left alone, and descriptor 0 is
-pointed at the null device and put back instead.
+command that prompts will hang exactly as it used to.
+
+Unless you ask for `'inherit'`, your script's own `STDIN` is left alone, so a
+script can read its input a line at a time and run a task for each:
+
+    while (my $sample = <STDIN>) {
+        chomp $sample;
+        task(cmd => ['process', $sample]);
+    }
+
+From 0.17 to 0.1962 that loop ended after its first line when the input came
+from a pipe. On `MSWin32` the command's standard input is an empty pipe, and not
+the null device.
 
 ## Dry runs
 
@@ -652,6 +668,8 @@ Useful for inspecting a pipeline without executing anything expensive:
     );
 
 The command is printed (and logged) but not run; `will.do` is `"no: dry run"`.
+A step whose outputs are already made is skipped as in a real run, and its
+`will.do` is `"no"`.
 The record is printed and logged as for any other step.
 
 A dry run makes nothing, so a later step's input — an earlier step's output —
@@ -690,6 +708,17 @@ With `die => 0`, `task` instead warns and returns its result hash with
     if ($t->{'will.do'} eq 'FAILED') {
         ...   # $t->{'exit'}, $t->{signal}, $t->{stderr} and $t->{'timed.out'} say why
     }
+
+## Cleaning up in an END block
+
+A `task` or `parallel` in an `END` block leaves your script's exit code alone, so
+a pipeline that has failed and then cleans up still exits non-zero:
+
+    END { task(cmd => ['rm', '-rf', $scratch], die => 0) }
+
+perl can tell an `END` block from 5.14. On an older one, write
+`END { local $?; task(...) }`, as for `system`. Outside an `END` block, `$?` is
+left with a child's status, as `system` leaves it; read the record instead.
 
 ## Defaults for a whole pipeline
 
@@ -744,13 +773,18 @@ within a line.
 When a step fails, and `task` would die, no further step is started; those
 already running are left to finish, and then `parallel` dies with every
 failure. `'keep_going' => 1` runs every step regardless, and dies at the end if
-any failed, as Snakemake's `--keep-going` does. Under `die => 0` a failed step
+any failed, as Snakemake's `--keep-going` does. A step that cannot be started,
+because the system has no process to give it, stops the rest in the same way,
+with `keep_going` as well. Under `die => 0` a failed step
 is only a record with `will.do => "FAILED"`, and `parallel` returns.
 
 A `TERM`, `HUP`, `INT` or `QUIT` sent to your script while `parallel` runs is
 passed to every running step, which passes it to its command; once they have
 ended, the signal is passed on to your script. A signal your script ignores
-stays ignored, by `parallel` and by the commands.
+stays ignored, by `parallel` and by the commands. If a handler of your own dies
+while `parallel` runs, as one for `ALRM` may, the running steps are sent `TERM`,
+or `HUP` if your script ignores `TERM`, and waited for before the exception
+reaches you. If it ignores both, they run to their end first.
 
 `jobs` above 1 needs a real `fork()`, so it is refused on `MSWin32`, where perl
 emulates one with threads. `jobs => 1` runs the steps one after another, and
@@ -774,8 +808,8 @@ reader's light or dark setting, so that it can be mailed or archived as it
 is. `report` returns the number of tasks it read, and dies naming the line of
 the trace it could not read: one that is not strict JSON in UTF-8, nests more
 than 512 deep, or has a time that is not a number of seconds, a command or
-`dir` that is not a string, or file and directory names that are not a list of
-strings. A `title` may be a character string or UTF-8 bytes.
+`dir` that is a list or an object, file and directory names that are not a list
+of strings, or a name that holds a NUL. A `title` may be a character string or UTF-8 bytes.
 
 ## Flow diagrams
 
@@ -783,6 +817,8 @@ strings. A `title` may be a character string or UTF-8 bytes.
 `--dag` and Nextflow's `-with-dag`:
 
     report(trace => 'trace.jsonl', html => 'report.html', svg => 'flow.svg');
+
+The two must be different files.
 
 Each task is a box, numbered as in the page and colored by its status, showing
 its command, clipped to 33 characters. An arrow runs from a task to each later

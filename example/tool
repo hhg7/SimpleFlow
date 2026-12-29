@@ -1,0 +1,31 @@
+#!/usr/bin/env perl
+# One stand-in for every tool of ../pipeline.pl, which calls it by the names
+# it links to it under, in work/bin: "trim OUT IN...", "align OUT IN..." and so
+# on. It sleeps a while, so the report's timeline has something to show, then
+# writes OUT from its inputs. "fastqc" makes a directory, and "plot" fails.
+use strict;
+use warnings;
+use File::Basename 'basename';
+
+my $name = basename($0);
+my %secs = (fetch => 0.4, download => 0.6, index => 0.8, trim => 0.4, fastqc => 0.3,
+	align => 0.7, count => 0.5, summarize => 0.3, plot => 0.2, publish => 0.1); # made up
+select undef, undef, undef, $secs{$name} // 0.2;
+my ($out, @in) = @ARGV;
+if ($name eq 'plot') {
+	warn "plot: no plotting device\n";
+	exit 3;
+}
+if ($name eq 'fastqc') {
+	mkdir $out or die "fastqc: cannot make $out: $!\n";
+	foreach my $in (@in) {
+		open my $o, '>', "$out/" . basename($in) . '.html' or die "fastqc: $!\n";
+	}
+	exit 0;
+}
+open my $o, '>', $out or die "$name: cannot write $out: $!\n";
+foreach my $in (@in) {
+	open my $i, '<', $in or die "$name: cannot read $in: $!\n";
+	print {$o} <$i>;
+}
+print {$o} "$name\n";
